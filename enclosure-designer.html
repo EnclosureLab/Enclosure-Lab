@@ -512,28 +512,37 @@ function updateModel(){
   for(let i=1;i<driverPositions.length;i++){const copy=driver.clone(true);copy.position.set(driverPositions[i][0],driverPositions[i][1],0);boxGroup.add(copy)}
  }
  function sidePortFace(){
+  // Build the right wall in its own local (depth x height) plane. Local X maps
+  // to cabinet depth and the extrusion points inward, so the opening and duct
+  // share one exact centerline.
   const faceWidth=D,faceHeight=H;
   const shape=new THREE.Shape();
-  shape.moveTo(-faceWidth/2,-faceHeight/2);shape.lineTo(faceWidth/2,-faceHeight/2);shape.lineTo(faceWidth/2,faceHeight/2);shape.lineTo(-faceWidth/2,faceHeight/2);shape.closePath();
-  if(!round){
-   // Continuous right-side wall with only the intended rectangular slot cut out.
-   sideSlotOpeningW=Math.min(portW,faceWidth*.62);
+  shape.moveTo(-faceWidth/2,-faceHeight/2);
+  shape.lineTo(faceWidth/2,-faceHeight/2);
+  shape.lineTo(faceWidth/2,faceHeight/2);
+  shape.lineTo(-faceWidth/2,faceHeight/2);
+  shape.closePath();
+  if(round){
+   const opening=new THREE.Path();
+   opening.absarc(0,0,portR,0,Math.PI*2,true);
+   shape.holes.push(opening);
+   sideSlotCenterZ=0;
+   sideSlotOpeningW=portR*2;
+  }else{
+   sideSlotOpeningW=Math.min(portW,Math.max(0,faceWidth-2*t));
    sideSlotCenterZ=faceWidth/2-t-sideSlotOpeningW/2;
+   const halfW=sideSlotOpeningW/2,halfH=portH/2;
    const slotHole=new THREE.Path();
-   slotHole.moveTo(sideSlotCenterZ-sideSlotOpeningW/2,-portH/2);
-   slotHole.lineTo(sideSlotCenterZ-sideSlotOpeningW/2,portH/2);
-   slotHole.lineTo(sideSlotCenterZ+sideSlotOpeningW/2,portH/2);
-   slotHole.lineTo(sideSlotCenterZ+sideSlotOpeningW/2,-portH/2);
+   slotHole.moveTo(sideSlotCenterZ-halfW,-halfH);
+   slotHole.lineTo(sideSlotCenterZ-halfW,halfH);
+   slotHole.lineTo(sideSlotCenterZ+halfW,halfH);
+   slotHole.lineTo(sideSlotCenterZ+halfW,-halfH);
    slotHole.closePath();
    shape.holes.push(slotHole);
-  }else{
-   const opening=new THREE.Path();
-   opening.absarc(0,0,portR,0,Math.PI*2,false);
-   shape.holes.push(opening);
   }
-  const sideGeometry=normalizePanelUV(new THREE.ExtrudeGeometry(shape,{depth:t,bevelEnabled:false,curveSegments:64}),faceWidth,faceHeight);
-  // Rotate the continuous panel onto the right side of the enclosure.
-  add(sideGeometry,shellMat,W/2,0,0,0,-Math.PI/2,0);
+  const geometry=new THREE.ExtrudeGeometry(shape,{depth:t,bevelEnabled:false,curveSegments:96});
+  normalizePanelUV(geometry,faceWidth,faceHeight);
+  add(geometry,shellMat,W/2,0,0,0,-Math.PI/2,0);
  }
 function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH){
   const wall=Math.min(t*.72,openingWidth*.18,openingHeight*.12);
@@ -545,20 +554,22 @@ function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH
   panel(centerX+openingWidth/2-wall/2,0,ductZ,wall,openingHeight-2*wall,length,shellMat);
  }
  function slotTunnelSide(length){
-  const wall=Math.min(t*.72,sideSlotOpeningW*.18,portH*.18);
-  // Match the side-panel opening exactly and extend the duct inward from its inner face.
+  // The duct's mouth exactly matches the rectangular side-wall cutout.
+  const openingW=sideSlotOpeningW,openingH=portH;
+  const wall=Math.min(t*.72,openingW*.18,openingH*.18);
+  const innerH=Math.max(.1,openingH-2*wall);
   const cx=W/2-t-length/2,cz=sideSlotCenterZ;
-  panel(cx,portH/2-wall/2,cz,length,wall,sideSlotOpeningW,shellMat);
-  panel(cx,-portH/2+wall/2,cz,length,wall,sideSlotOpeningW,shellMat);
-  panel(cx,0,cz-sideSlotOpeningW/2+wall/2,length,portH-2*wall,wall,shellMat);
-  panel(cx,0,cz+sideSlotOpeningW/2-wall/2,length,portH-2*wall,wall,shellMat);
+  panel(cx,openingH/2-wall/2,cz,length,wall,openingW,shellMat);
+  panel(cx,-openingH/2+wall/2,cz,length,wall,openingW,shellMat);
+  panel(cx,0,cz-openingW/2+wall/2,length,innerH,wall,shellMat);
+  panel(cx,0,cz+openingW/2-wall/2,length,innerH,wall,shellMat);
  }
  function roundTunnelFront(length,centerX=0){
   // A hollow cylindrical duct centered directly behind the circular front-panel opening.
   const overlap=.035;
   const z=D/2+.012-t-(length-overlap)/2;
   add(new THREE.CylinderGeometry(portR,portR,length+overlap,48,1,true),shellMat,centerX,0,z,Math.PI/2);
-  add(new THREE.CylinderGeometry(Math.max(.1,portR-t*.62),Math.max(.1,portR-t*.62),length+overlap,48,1,true),darkMat,centerX,0,z,Math.PI/2);
+  add(new THREE.CylinderGeometry(Math.max(.1,portR-t),Math.max(.1,portR-t*.62),length+overlap,48,1,true),darkMat,centerX,0,z,Math.PI/2);
  }
  function roundTunnelSide(length){
   // The cylindrical duct shares the side-panel opening centerline and meets its inner face.
