@@ -24,8 +24,6 @@ const catalog: Record<string, {name:string; cents:number; category:string}> = {
   "knob-carbon": {name:"Carbon Series Bass Knob", cents:3499, category:"knobs"},
   "knob-color": {name:"Color Pop Custom Bass Knob", cents:3499, category:"knobs"},
   "kit-custom": {name:"DIY Subwoofer Box Kit", cents:16472, category:"kits"},
-  "kicker-c8-prefab": {name:"Kicker Comp C8 Prefab Box", cents:14000, category:"prefab"},
-  "skar-sdr10-prefab": {name:"Skar Audio SDR-10 D4 Prefab Subwoofer Box", cents:18000, category:"prefab"},
 };
 function json(data: unknown, status=200) {
   return new Response(JSON.stringify(data), {status, headers:{...cors,"Content-Type":"application/json"}});
