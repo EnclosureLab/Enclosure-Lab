@@ -569,14 +569,16 @@ function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH
   const overlap=.035;
   const z=D/2+.012-t-(length-overlap)/2;
   add(new THREE.CylinderGeometry(portR,portR,length+overlap,48,1,true),shellMat,centerX,0,z,Math.PI/2);
-  add(new THREE.CylinderGeometry(Math.max(.1,portR-t),Math.max(.1,portR-t*.62),length+overlap,48,1,true),darkMat,centerX,0,z,Math.PI/2);
+  const innerRadius=Math.max(.1,portR-t);
+  add(new THREE.CylinderGeometry(innerRadius,innerRadius,length+overlap,64,1,true),darkMat,centerX,0,z,Math.PI/2);
  }
  function roundTunnelSide(length){
   // The cylindrical duct shares the side-panel opening centerline and meets its inner face.
   const overlap=.035;
   const centerX=W/2-t-(length-overlap)/2;
   add(new THREE.CylinderGeometry(portR,portR,length+overlap,64,1,true),shellMat,centerX,0,0,0,0,Math.PI/2);
-  add(new THREE.CylinderGeometry(Math.max(.1,portR-t*.62),Math.max(.1,portR-t*.62),length+overlap,64,1,true),darkMat,centerX,0,0,0,0,Math.PI/2);
+  const innerRadius=Math.max(.1,portR-t);
+  add(new THREE.CylinderGeometry(innerRadius,innerRadius,length+overlap,64,1,true),darkMat,centerX,0,0,0,0,Math.PI/2);
  }
  function addCustomGraphicDecal(){
   if(finish!=="Paint"||$("paintDesign").value!=="Custom graphics / lettering")return;
@@ -608,7 +610,7 @@ function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH
  let portLengthInches=0;
  if(type==="Ported"){
   const targetHz=Number($("tuning").value)||32;
-  const portAreaIn2=round?Math.PI*Math.pow(portR/scale,2):(side?Math.max(1,portH/scale)*Math.max(1,Math.min(portW/scale,(D/scale)*.62)):Math.max(1,Math.min(W/scale*.16,Math.max(2,W/scale*.12)))*(H/scale-1.5));
+  const portAreaIn2=round?Math.PI*Math.pow(portR/scale,2):(side?Math.max(1,portH/scale)*Math.max(1,Math.min(portW/scale,(D-2*t)/scale)):Math.max(1,Math.min(W/scale*.16,Math.max(2,W/scale*.12)))*(H/scale-1.5));
   const grossVolumeIn3=Math.max(1,(w-1.5)*(h-1.5)*(d-1.5));
   let netVolumeIn3=grossVolumeIn3;
   for(let i=0;i<8;i++){portLengthInches=(13503*13503*portAreaIn2)/(4*Math.PI*Math.PI*targetHz*targetHz*netVolumeIn3)-.732*Math.sqrt(portAreaIn2);netVolumeIn3=Math.max(grossVolumeIn3-portAreaIn2*Math.max(0,portLengthInches),grossVolumeIn3*.35)}
