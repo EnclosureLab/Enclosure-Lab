@@ -416,10 +416,10 @@ function updateModel(){
   shape.moveTo(-faceWidth/2,-faceHeight/2);shape.lineTo(faceWidth/2,-faceHeight/2);shape.lineTo(faceWidth/2,faceHeight/2);shape.lineTo(-faceWidth/2,faceHeight/2);shape.closePath();
   // Create a separate cutout for every selected subwoofer.
   // Cut one mounting opening for each selected subwoofer.
-  driverPositions.forEach(([driverX,driverY])=>{const wooferHole=new THREE.Path();wooferHole.absarc(driverX,driverY,wooferRadius,0,Math.PI*2,false);shape.holes.push(wooferHole)});
+  driverPositions.forEach(([driverX,driverY])=>{const wooferHole=new THREE.Path();wooferHole.absarc(driverX,driverY,wooferRadius,0,Math.PI*2,true);shape.holes.push(wooferHole)});
   if(portKind==="round"){
    const portHole=new THREE.Path();
-   portHole.absarc(portX,portY,portR,0,Math.PI*2,false);
+   portHole.absarc(portX,portY,portR,0,Math.PI*2,true);
    shape.holes.push(portHole);
   }else if(portKind==="slot"){
    const slotHole=new THREE.Path();
