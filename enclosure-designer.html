@@ -414,9 +414,22 @@ function updateModel(){
  function frontFaceWithCutouts(faceWidth,faceHeight,x,y,z,portKind="",portX=0,portY=0,slotWidth=portW,slotHeight=portH){
   const shape=new THREE.Shape();
   shape.moveTo(-faceWidth/2,-faceHeight/2);shape.lineTo(faceWidth/2,-faceHeight/2);shape.lineTo(faceWidth/2,faceHeight/2);shape.lineTo(-faceWidth/2,faceHeight/2);shape.closePath();
-  // Create a separate cutout for every selected subwoofer.
-  // Cut one mounting opening for each selected subwoofer.
-  driverPositions.forEach(([driverX,driverY])=>{const wooferHole=new THREE.Path();wooferHole.absarc(driverX,driverY,wooferRadius,0,Math.PI*2,true);shape.holes.push(wooferHole)});
+  // Only cut subwoofer holes that are fully contained in the baffle.
+  // Out-of-bounds or overlapping cutouts can invalidate triangulation and make the
+  // entire front baffle disappear, so keep the panel intact and report the issue.
+  const acceptedDrivers=[];
+  driverPositions.forEach(([driverX,driverY],index)=>{
+   const inside=Math.abs(driverX)+wooferRadius<=faceWidth/2-t*.15&&Math.abs(driverY)+wooferRadius<=faceHeight/2-t*.15;
+   const overlaps=acceptedDrivers.some(([x,y])=>Math.hypot(driverX-x,driverY-y)<wooferRadius*2+t*.15);
+   if(!inside||overlaps){
+    modelWarnings.push("Subwoofer "+(index+1)+" cutout does not fit safely on the front baffle; adjust enclosure dimensions or driver spacing.");
+    return;
+   }
+   const wooferHole=new THREE.Path();
+   wooferHole.absarc(driverX,driverY,wooferRadius,0,Math.PI*2,true);
+   shape.holes.push(wooferHole);
+   acceptedDrivers.push([driverX,driverY]);
+  });
   if(portKind==="round"){
    const portHole=new THREE.Path();
    portHole.absarc(portX,portY,portR,0,Math.PI*2,true);
@@ -523,22 +536,27 @@ function updateModel(){
   shape.lineTo(-faceWidth/2,faceHeight/2);
   shape.closePath();
   if(round){
-   const opening=new THREE.Path();
-   opening.absarc(0,0,portR,0,Math.PI*2,true);
-   shape.holes.push(opening);
+   // Round side-port opening is centered in the side baffle.
    sideSlotCenterZ=0;
    sideSlotOpeningW=portR*2;
+   if(portR+t*.15<Math.min(faceWidth,faceHeight)/2){
+    const opening=new THREE.Path();
+    opening.absarc(0,0,portR,0,Math.PI*2,true);
+    shape.holes.push(opening);
+   }else modelWarnings.push("Round side-port opening does not fit inside the side panel.");
   }else{
    sideSlotOpeningW=Math.min(portW,Math.max(0,faceWidth-2*t));
    sideSlotCenterZ=faceWidth/2-t-sideSlotOpeningW/2;
    const halfW=sideSlotOpeningW/2,halfH=portH/2;
-   const slotHole=new THREE.Path();
-   slotHole.moveTo(sideSlotCenterZ-halfW,-halfH);
-   slotHole.lineTo(sideSlotCenterZ-halfW,halfH);
-   slotHole.lineTo(sideSlotCenterZ+halfW,halfH);
-   slotHole.lineTo(sideSlotCenterZ+halfW,-halfH);
-   slotHole.closePath();
-   shape.holes.push(slotHole);
+   if(sideSlotCenterZ-halfW>=-faceWidth/2+t*.15&&sideSlotCenterZ+halfW<=faceWidth/2-t*.15&&halfH<=faceHeight/2-t*.15){
+    const slotHole=new THREE.Path();
+    slotHole.moveTo(sideSlotCenterZ-halfW,-halfH);
+    slotHole.lineTo(sideSlotCenterZ-halfW,halfH);
+    slotHole.lineTo(sideSlotCenterZ+halfW,halfH);
+    slotHole.lineTo(sideSlotCenterZ+halfW,-halfH);
+    slotHole.closePath();
+    shape.holes.push(slotHole);
+   }else modelWarnings.push("Side-slot opening does not fit inside the side panel.");
   }
   const geometry=new THREE.ExtrudeGeometry(shape,{depth:t,bevelEnabled:false,curveSegments:96});
   normalizePanelUV(geometry,faceWidth,faceHeight);
