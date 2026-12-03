@@ -569,18 +569,20 @@ function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH
  function roundTunnelFront(length,centerX=0){
   // The tube crosses the entire baffle and overlaps its outer and inner faces slightly.
   const overlap=.035,ductLength=length+2*overlap;
-  const z=D/2+.012-length/2;
+  const z=D/2+.012-length/2,innerRadius=Math.max(.1,portR-t);
   add(new THREE.CylinderGeometry(portR,portR,ductLength,64,1,true),shellMat,centerX,0,z,Math.PI/2);
-  const innerRadius=Math.max(.1,portR-t);
   add(new THREE.CylinderGeometry(innerRadius,innerRadius,ductLength,64,1,true),darkMat,centerX,0,z,Math.PI/2);
+  // Close the annular rim so the visible tube lip meets the baffle cutout cleanly.
+  add(new THREE.RingGeometry(innerRadius,portR,64),shellMat,centerX,0,D/2+.014);
  }
  function roundTunnelSide(length){
   // The tube crosses the entire side wall and overlaps both faces to eliminate a visible seam.
-  const overlap=.035,ductLength=length+2*overlap;
-  const centerX=W/2-length/2;
-  add(new THREE.CylinderGeometry(portR,portR,ductLength,64,1,true),shellMat,centerX,0,0,0,0,Math.PI/2);
+  const overlap=.035,ductLength=length+2*overlap,centerX=W/2-length/2;
   const innerRadius=Math.max(.1,portR-t);
+  add(new THREE.CylinderGeometry(portR,portR,ductLength,64,1,true),shellMat,centerX,0,0,0,0,Math.PI/2);
   add(new THREE.CylinderGeometry(innerRadius,innerRadius,ductLength,64,1,true),darkMat,centerX,0,0,0,0,Math.PI/2);
+  // Ring lies in the side-panel plane and closes the annular edge at the opening.
+  add(new THREE.RingGeometry(innerRadius,portR,64),shellMat,W/2+.014,0,0,0,Math.PI/2,0);
  }
  function addCustomGraphicDecal(){
   if(finish!=="Paint"||$("paintDesign").value!=="Custom graphics / lettering")return;
@@ -612,7 +614,7 @@ function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH
  let portLengthInches=0;
  if(type==="Ported"){
   const targetHz=Number($("tuning").value)||32;
-  const portAreaIn2=round?Math.PI*Math.pow(Math.max(.1,portR/scale-.75),2):(side?Math.max(1,portH/scale-1.5)*Math.max(1,Math.min(sideSlotOpeningW/scale,(D-2*t)/scale)-1.5):Math.max(1,Math.min(W/scale*.16,Math.max(2,W/scale*.12)))*(H/scale-1.5));
+  const portAreaIn2=round?Math.PI*Math.pow(Math.max(.1,portR/scale-.75),2):(side?Math.max(1,portH/scale-1.5)*Math.max(1,Math.min(portW/scale,Math.max(0,(D-2*t)/scale))-1.5):Math.max(1,Math.min(W/scale*.16,Math.max(2,W/scale*.12)))*(H/scale-1.5));
   const grossVolumeIn3=Math.max(1,(w-1.5)*(h-1.5)*(d-1.5));
   let netVolumeIn3=grossVolumeIn3;
   for(let i=0;i<8;i++){portLengthInches=(13503*13503*portAreaIn2)/(4*Math.PI*Math.PI*targetHz*targetHz*netVolumeIn3)-.732*Math.sqrt(portAreaIn2);netVolumeIn3=Math.max(grossVolumeIn3-portAreaIn2*Math.max(0,portLengthInches),grossVolumeIn3*.35)}
