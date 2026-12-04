@@ -720,6 +720,51 @@ function updateModel(){
     const curve=new THREE.CatmullRomCurve3([p0,p1,p2,p3]);
     driver.add(new THREE.Mesh(new THREE.TubeGeometry(curve,32,r*.034,10,false),cast));
    }
+   // Exposed voice-coil assembly: former, copper windings and spider are
+   // placed between the cone neck and the motor so they remain identifiable
+   // from the rear when the driver is inverted.
+   const coilFormerMat=new THREE.MeshStandardMaterial({color:0x242b31,metalness:.32,roughness:.62,side:THREE.DoubleSide});
+   const copperMat=new THREE.MeshStandardMaterial({color:0xb66b35,metalness:.78,roughness:.3});
+   const spiderMat=new THREE.MeshStandardMaterial({color:0x8a7658,metalness:.08,roughness:.88,side:THREE.DoubleSide});
+   const coilZ=faceZ+r*.535;
+   const former=new THREE.Mesh(new THREE.CylinderGeometry(r*.145,r*.145,r*.235,64,1,true),coilFormerMat);
+   former.rotation.x=Math.PI/2;former.position.z=coilZ;driver.add(former);
+   // Fine copper turns around the lower section of the voice-coil former.
+   for(let n=0;n<7;n++)torus(r*.149,r*.008,faceZ+r*(.455+n*.014),copperMat);
+   // Corrugated spider represented by concentric raised fabric rings.
+   for(let n=0;n<5;n++)torus(r*(.205+n*.025),r*.009,faceZ+r*.385+(n%2)*r*.009,spiderMat);
+   // Positive and negative tinsel leads run from the coil toward the terminals.
+   for(const side of [-1,1]){
+    const leadCurve=new THREE.CatmullRomCurve3([
+     new THREE.Vector3(side*r*.13,-r*.055,faceZ+r*.455),
+     new THREE.Vector3(side*r*.22,-r*.18,faceZ+r*.34),
+     new THREE.Vector3(side*r*.39,-r*.34,faceZ+r*.22),
+     new THREE.Vector3(side*r*.57,-r*.48,faceZ+r*.16)
+    ]);
+    driver.add(new THREE.Mesh(new THREE.TubeGeometry(leadCurve,28,r*.009,8,false),copperMat));
+   }
+   // Terminal blocks and clearly marked polarity posts on the inverted rear.
+   const terminalRed=new THREE.MeshStandardMaterial({color:0xc62828,metalness:.18,roughness:.42});
+   const terminalBlack=new THREE.MeshStandardMaterial({color:0x20262d,metalness:.22,roughness:.48});
+   function polaritySprite(mark,color){
+    const c=document.createElement("canvas");c.width=128;c.height=128;
+    const ctx=c.getContext("2d");ctx.clearRect(0,0,128,128);
+    ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(64,64,53,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=color;ctx.lineWidth=8;ctx.stroke();
+    ctx.fillStyle=color;ctx.font="bold 82px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(mark,64,67);
+    const tex=new THREE.CanvasTexture(c);tex.needsUpdate=true;
+    const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:true}));
+    sprite.scale.set(r*.16,r*.16,1);return sprite;
+   }
+   for(const side of [-1,1]){
+    const tx=side*r*.59,ty=-r*.49,tz=faceZ+r*.145;
+    const block=new THREE.Mesh(new THREE.BoxGeometry(r*.15,r*.105,r*.075),cast);
+    block.position.set(tx,ty,tz);driver.add(block);
+    const post=new THREE.Mesh(new THREE.CylinderGeometry(r*.035,r*.035,r*.075,24),side>0?terminalRed:terminalBlack);
+    post.rotation.x=Math.PI/2;post.position.set(tx,ty,tz+r*.055);driver.add(post);
+    const label=polaritySprite(side>0?"+":"−",side>0?"#c62828":"#20262d");
+    label.position.set(tx,ty-r*.105,tz+r*.065);driver.add(label);
+   }
    // Realistic stepped magnet stack: top plate, magnet body, lower plate.
    cyl(motorR*1.13,r*.07,motorZ-r*.055,edgeMetal);
    cyl(motorR,r*.29,motorZ+r*.115,motorMat);
