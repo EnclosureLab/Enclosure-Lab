@@ -329,9 +329,11 @@ function renderModelSuggestions(){
  // nine alphabetically stored entries (which were all Sundown). Typing searches
  // the entire catalog and still returns the best nine matches.
  const featuredBrands=["Skar Audio","CT Sounds","Kicker","Pioneer","Sundown Audio","Resilient Sounds"];
- const starter=featuredBrands.map(brand=>matches.find(name=>name.startsWith(brand))).filter(Boolean);
+ const starter=featuredBrands.flatMap(brand=>matches.filter(name=>name.startsWith(brand)).slice(0,2));
  const remaining=matches.filter(name=>!starter.includes(name));
- visibleModelSuggestions=(query?matches:starter.concat(remaining)).slice(0,9);
+ // Show two models per available brand on first open; the full catalog remains
+ // searchable and scrollable by typing any brand, series, or model.
+ visibleModelSuggestions=(query?matches:starter.concat(remaining)).slice(0,12);
  modelSuggestions.replaceChildren();
  if(visibleModelSuggestions.length){
   visibleModelSuggestions.forEach((name,index)=>{const button=document.createElement("button");button.type="button";button.role="option";button.textContent=name;button.setAttribute("aria-selected",String(index===activeModelSuggestion));button.addEventListener("mousedown",event=>event.preventDefault());button.addEventListener("click",()=>chooseModelSuggestion(name));modelSuggestions.append(button)});
