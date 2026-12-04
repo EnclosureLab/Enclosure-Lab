@@ -519,10 +519,15 @@ function updateModel(){
  // sidePortFace() below creates the replacement side panel with a true opening.
  if(!side)panel(W/2-t/2,0,0,t,H-2*t,D);
  panel(0,0,-D/2+t/2,W-2*t,H-2*t,t,shellMat);
- // Use the same slim 12%-to-16% slot proportions on whichever face is selected.
- const portW=Math.min(D*.16,Math.max(2*scale,D*.12));
- const portH=Math.min((H-2*t)*.72,Math.max(3.6*scale,(H-2*t)*.50));
+ // Define each opening once, then use those exact dimensions for the cutout,
+ // duct walls, and port-area calculation. Front and side slots share proportions.
+ const frontSlotWidth=Math.min(W*.16,Math.max(2*scale,W*.12),W-2*t);
+ const frontSlotHeight=H-2*t;
+ const sideSlotOpeningW=Math.min(D*.16,Math.max(2*scale,D*.12),D-2*t);
+ const sideSlotOpeningH=H-2*t;
+ const sideSlotCenterZ=-(D/2-t-sideSlotOpeningW/2);
  const portR=Math.min((H-2*t)*.22,(D-2*t)*.18,2.7*scale);
+ let sideSlotOpeningWLive=sideSlotOpeningW,sideSlotOpeningHLive=sideSlotOpeningH;
  // The standalone size selector was removed; derive the driver size from the selected model or custom-size field. Use 12 in only as a temporary preview fallback until a custom size is entered.
  const selectedSubSize=getSelectedSubwooferSize()||12;
  const cutoutDiameter=Math.max(1,selectedSubSize-1);
@@ -660,8 +665,6 @@ function updateModel(){
   shape.closePath();
   if(round){
    // Round side-port opening is centered in the side baffle.
-   sideSlotCenterZ=0;
-   sideSlotOpeningW=portR*2;
    if(portR+t*.15<Math.min(faceWidth,faceHeight)/2){
     const opening=new THREE.Path();
     opening.absarc(0,0,portR,0,Math.PI*2,true);
@@ -669,11 +672,9 @@ function updateModel(){
    }else modelWarnings.push("Round side-port opening does not fit inside the side panel.");
   }else{
    // Match the front-slot proportions: a narrow opening that runs nearly the full panel height.
-   sideSlotOpeningW=Math.min(Math.min(faceWidth*.16,Math.max(2*scale,faceWidth*.12)),Math.max(0,faceWidth-2*t));
-   sideSlotOpeningH=faceHeight-2*t;
-   // Local panel X is mirrored by the +90 degree Y rotation; negate the center so the opening and world-space duct align.
-   sideSlotCenterZ=-(faceWidth/2-t-sideSlotOpeningW/2);
-   const halfW=sideSlotOpeningW/2,halfH=sideSlotOpeningH/2;
+   // Reuse the exact front-slot height and equivalent depth-based width.
+   // The side panel is rotated +90 degrees around Y, so local X is mirrored in world Z.
+   const halfW=sideSlotOpeningWLive/2,halfH=sideSlotOpeningHLive/2;
    if(sideSlotCenterZ-halfW>=-faceWidth/2+t*.15&&sideSlotCenterZ+halfW<=faceWidth/2-t*.15&&halfH<=faceHeight/2-t*.15){
     const slotHole=new THREE.Path();
     slotHole.moveTo(sideSlotCenterZ-halfW,-halfH);
@@ -700,7 +701,7 @@ function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH
  function slotTunnelSide(length){
   // Build the complete duct from just outside the side skin to its inner mouth.
   // This makes the duct walls visibly meet the cutout instead of starting behind it.
-  const openingW=sideSlotOpeningW,openingH=sideSlotOpeningH,wall=t,overlap=.035;
+  const openingW=sideSlotOpeningWLive,openingH=sideSlotOpeningHLive,wall=t,overlap=.035;
   const innerH=Math.max(.1,openingH-2*wall);
   const innerW=Math.max(.1,openingW-2*wall);
   const ductLength=length+t+2*overlap;
@@ -758,7 +759,8 @@ function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH
  let portLengthInches=0;
  if(type==="Ported"){
   const targetHz=Number($("tuning").value)||32;
-  const portAreaIn2=round?Math.PI*Math.pow(Math.max(.1,portR/scale-.75),2):(side?Math.max(1,portH/scale-1.5)*Math.max(1,Math.min(portW/scale,Math.max(0,(D-2*t)/scale))-1.5):Math.max(1,Math.min(W/scale*.16,Math.max(2,W/scale*.12)))*(H/scale-1.5));
+  const slotAreaIn2=side?(sideSlotOpeningWLive/scale)*(sideSlotOpeningHLive/scale):(frontSlotWidth/scale)*(frontSlotHeight/scale);
+  const portAreaIn2=round?Math.PI*Math.pow(portR/scale,2):slotAreaIn2;
   const grossVolumeIn3=Math.max(1,(w-1.5)*(h-1.5)*(d-1.5));
   let netVolumeIn3=grossVolumeIn3;
   for(let i=0;i<8;i++){portLengthInches=(13503*13503*portAreaIn2)/(4*Math.PI*Math.PI*targetHz*targetHz*netVolumeIn3)-.732*Math.sqrt(portAreaIn2);netVolumeIn3=Math.max(grossVolumeIn3-portAreaIn2*Math.max(0,portLengthInches),grossVolumeIn3*.35)}
@@ -776,8 +778,6 @@ function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH
   }
   else{
    // Front slot is a tall, narrow opening positioned at the right edge of the front panel.
-   const frontSlotWidth=Math.min(W*.16,Math.max(2*scale,W*.12));
-   const frontSlotHeight=H-2*t;
    const frontSlotX=W/2-t-frontSlotWidth/2;
    if(driverPositions.some(([x,y])=>x+wooferRadius>frontSlotX-frontSlotWidth/2&&x-wooferRadius<frontSlotX+frontSlotWidth/2&&Math.abs(y)<(H-2*t)/2+wooferRadius))modelWarnings.push("The front slot overlaps a subwoofer mounting area.");
    frontFaceWithCutouts(W,H,0,0,D/2+.012,"slot",frontSlotX,0,frontSlotWidth,frontSlotHeight);
