@@ -307,20 +307,80 @@ const verifiedSubwooferModels=[
  "Sundown Audio M-Series M15 15-inch Subwoofer",
  "Sundown Audio E-Series v.4 15-inch Subwoofer",
  "Sundown Audio Compact Neo v.3 15-inch Subwoofer",
- "Sundown Audio SDDN 15-inch Limited Edition Competition Subwoofer"
+ "Sundown Audio SDDN 15-inch Limited Edition Competition Subwoofer",
+ "Sundown Audio SDDN 10-inch Competition Subwoofer",
+ "Sundown Audio SDDN 12-inch Competition Subwoofer",
+ "Sundown Audio SDDN 18-inch Competition Subwoofer",
+ "Sundown Audio U-Series v.2 6.5-inch Subwoofer",
+ "Sundown Audio SA-Classic 6.5-inch Subwoofer",
+ "Skar Audio SVR-10 10-inch Subwoofer",
+ "Skar Audio SVR-15 15-inch Subwoofer",
+ "Skar Audio VXF-12 12-inch Subwoofer",
+ "Skar Audio VXF-18 18-inch Subwoofer",
+ "Skar Audio ZVX-15 v2 15-inch Subwoofer",
+ "CT Sounds TROPO-XL-15 15-inch Subwoofer",
+ "Kicker CompVR 10-inch Subwoofer",
+ "Kicker CompVR 12-inch Subwoofer",
+ "Kicker CompVR 15-inch Subwoofer",
+ "Kicker CompVX 10-inch Subwoofer",
+ "Kicker CompVX 12-inch Subwoofer",
+ "Kicker CompVX 15-inch Subwoofer",
+ "Kicker CompRT 8-inch Shallow Subwoofer",
+ "Kicker CompRT 10-inch Shallow Subwoofer",
+ "Kicker CompRT 12-inch Shallow Subwoofer",
+ "Rockford Fosgate P1S2-12 12-inch Subwoofer",
+ "Rockford Fosgate P2D4-12 12-inch Subwoofer",
+ "Rockford Fosgate P3D4-12 12-inch Subwoofer",
+ "Rockford Fosgate T1D2-12 12-inch Subwoofer",
+ "JL Audio 10W1v3 10-inch Subwoofer",
+ "JL Audio 12W3v3 12-inch Subwoofer",
+ "JL Audio 12W6v3 12-inch Subwoofer",
+ "JL Audio 12W7AE 12-inch Subwoofer",
+ "Alpine S2-W12D4 12-inch Subwoofer",
+ "Alpine R2-W12D4 12-inch Subwoofer",
+ "Pioneer TS-D10D2 10-inch Subwoofer",
+ "Pioneer TS-D12D4 12-inch Subwoofer",
+ "Pioneer TS-A120D4 12-inch Subwoofer",
+ "NVX VCW124v3 12-inch Subwoofer",
+ "NVX VCW152v3 15-inch Subwoofer",
+ "NVX VCW154v3 15-inch Subwoofer",
+ "American Bass XD-1244 12-inch Subwoofer",
+ "Deaf Bonce Apocalypse 3012 12-inch Subwoofer",
+ "DC Audio Level 4 12-inch Subwoofer",
+ "DS18 EXL-X12.2D 12-inch Subwoofer",
+ "Memphis Audio PRX1244 12-inch Subwoofer",
+ "MTX Thunder 12-inch Subwoofer",
+ "Cerwin-Vega Stroker 15-inch Subwoofer",
+ "JBL Club 1224 12-inch Subwoofer",
+ "Hertz Mille Pro MPS 300 12-inch Subwoofer",
+ "Infinity Kappa 1200W 12-inch Subwoofer",
+ "Rockville K6 12-inch Subwoofer",
+ "Fi Audio Q 15-inch Subwoofer",
+ "SSA Evil 15-inch Subwoofer",
+ "Audiofrog GB12 12-inch Subwoofer"
 ];
 const modelInput=$("model"),modelPickerDisplay=$("modelPickerDisplay"),modelPickerOptions=$("modelPickerOptions");
 const customModelField=$("customSubwooferModelField"),customModelInput=$("customSubwooferModel");
 const customSizeField=$("customSubwooferSizeField"),customSizeInput=$("customSubwooferSize");
-const catalogBrands=["Sundown Audio","Skar Audio","CT Sounds","Kicker","Pioneer","Resilient Sounds"];
+const catalogBrands=["Sundown Audio","Skar Audio","CT Sounds","Kicker","Rockford Fosgate","JL Audio","Alpine","Pioneer","NVX","American Bass","Deaf Bonce","DC Audio","DS18","Memphis Audio","MTX","Cerwin-Vega","JBL","Hertz","Infinity","Rockville","Resilient Sounds","Fi Audio","SSA","Audiofrog"];
 const catalogEntries=verifiedSubwooferModels.map(name=>({name,brand:catalogBrands.find(b=>name.startsWith(b))||"Other",size:getModelSize(name)}));
-let selectedBrand="",selectedSize=null,selectionStage="brand";
+let selectedBrand="",selectedSize=null,selectedExactModel="",selectedImpedance="",selectionStage="brand";
 function getModelSize(value){
  const text=String(value||"");
  const explicit=text.match(/(\d+(?:\.\d+)?)\s*(?:-?inch(?:es)?|in\b|[″”"])/i);
  if(explicit)return Number(explicit[1]);
  const named=text.match(/\b(?:Gold\s+|M)(\d{1,2}(?:\.\d+)?)\b/i);
  return named?Number(named[1]):null;
+}
+function getImpedanceOptions(modelName){
+ const n=String(modelName||"");
+ if(/Sundown Audio (?:E-Series|SA-Series|SA-Classic|U-Series)/i.test(n))return [{label:"Dual 2-ohm voice coils (D2)",value:"D2"},{label:"Dual 4-ohm voice coils (D4)",value:"D4"}];
+ if(/Sundown Audio SDDN/i.test(n))return [{label:"Dual 1-ohm voice coils (D1)",value:"D1"}];
+ if(/Kicker CompVR|Kicker CompVX/i.test(n))return [{label:"2-ohm version",value:"2Ω"},{label:"4-ohm version",value:"4Ω"}];
+ if(/Rockford Fosgate P1S2|Pioneer TS-D10D2|Pioneer TS-A120D4|NVX VCW124v3|NVX VCW152v3|NVX VCW154v3|Alpine S2-W12D4|Alpine R2-W12D4/i.test(n)){
+  const m=n.match(/(?:D|S)([124])(?:-|\\s|$)/i);return m?[{label:m[0].toUpperCase()+" version",value:m[0].toUpperCase()}]:[{label:"Impedance not specified — verify exact model",value:"Verify exact model"}];
+ }
+ return [{label:"Impedance not specified — verify exact model",value:"Verify exact model"}];
 }
 function getSelectedSubwooferSize(){
  if(selectedBrand==="Other / not listed"){
@@ -343,17 +403,27 @@ function renderModelPicker(){
   addOption("← Change brand","back",()=>{selectionStage="brand";selectedBrand="";selectedSize=null;modelPickerDisplay.value="";renderModelPicker()});
  }else if(selectionStage==="model"){
   catalogEntries.filter(x=>x.brand===selectedBrand&&x.size===selectedSize).forEach(x=>addOption(x.name,x.name,v=>{
-   modelInput.value=v;modelPickerDisplay.value=selectedBrand+" — "+selectedSize+' inch — '+v;
-   selectionStage="complete";modelPickerOptions.classList.add("hidden");modelPickerDisplay.setAttribute("aria-expanded","false");update();
+   selectedExactModel=v;selectedImpedance="";
+   modelPickerDisplay.value=selectedBrand+" — "+selectedSize+' inch — '+v;
+   selectionStage="impedance";renderModelPicker();
   }));
   addOption("← Change size","back",()=>{selectionStage="size";modelPickerDisplay.value=selectedBrand+" — "+selectedSize+' inch';renderModelPicker()});
+ }else if(selectionStage==="impedance"){
+  const opts=getImpedanceOptions(selectedExactModel);
+  opts.forEach(v=>addOption(v.label,v.value,choice=>{
+   selectedImpedance=choice;
+   modelInput.value=selectedExactModel+" — "+choice;
+   modelPickerDisplay.value=selectedBrand+" — "+selectedSize+' inch — '+selectedExactModel+" — "+choice;
+   selectionStage="complete";modelPickerOptions.classList.add("hidden");modelPickerDisplay.setAttribute("aria-expanded","false");update();
+  }));
+  addOption("← Change model","back",()=>{selectionStage="model";modelPickerDisplay.value=selectedBrand+" — "+selectedSize+' inch';renderModelPicker()});
  }else if(selectionStage==="complete"){
-  addOption("Change subwoofer selection","edit",()=>{selectedBrand="";selectedSize=null;modelInput.value="";modelPickerDisplay.value="";selectionStage="brand";renderModelPicker()});
+  addOption("Change subwoofer selection","edit",()=>{selectedBrand="";selectedSize=null;selectedExactModel="";selectedImpedance="";modelInput.value="";modelPickerDisplay.value="";selectionStage="brand";renderModelPicker()});
  }
  modelPickerOptions.classList.remove("hidden");modelPickerDisplay.setAttribute("aria-expanded","true");
 }
 modelPickerDisplay.addEventListener("click",()=>{
- if(selectionStage==="complete"||selectionStage==="custom"){selectedBrand="";selectedSize=null;modelInput.value="";modelPickerDisplay.value="";selectionStage="brand"}
+ if(selectionStage==="complete"||selectionStage==="custom"){selectedBrand="";selectedSize=null;selectedExactModel="";selectedImpedance="";modelInput.value="";modelPickerDisplay.value="";selectionStage="brand"}
  renderModelPicker();
 });
 modelPickerDisplay.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="ArrowDown"){e.preventDefault();renderModelPicker()}});
