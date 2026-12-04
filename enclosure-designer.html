@@ -332,7 +332,7 @@ function renderModelPicker(){
  modelPickerOptions.replaceChildren();
  const addOption=(label,value,action)=>{
   const b=document.createElement("button");b.type="button";b.setAttribute("role","option");b.textContent=label;
-  b.addEventListener("click",()=>action(value));modelPickerOptions.append(b);
+  b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();action(value)});modelPickerOptions.append(b);
  };
  if(selectionStage==="brand"){
   catalogBrands.forEach(b=>addOption(b,b,v=>{selectedBrand=v;selectedSize=null;modelInput.value="";modelPickerDisplay.value=v;selectionStage="size";renderModelPicker()}));
