@@ -325,11 +325,17 @@ function chooseModelSuggestion(value){
 function renderModelSuggestions(){
  const query=modelInput.value.trim().toLowerCase();
  const matches=verifiedSubwooferModels.filter(name=>!query||name.toLowerCase().includes(query));
- visibleModelSuggestions=matches.slice(0,9);
+ // With an empty search, show a brand-balanced starter list instead of the first
+ // nine alphabetically stored entries (which were all Sundown). Typing searches
+ // the entire catalog and still returns the best nine matches.
+ const featuredBrands=["Skar Audio","CT Sounds","Kicker","Pioneer","Sundown Audio","Resilient Sounds"];
+ const starter=featuredBrands.map(brand=>matches.find(name=>name.startsWith(brand))).filter(Boolean);
+ const remaining=matches.filter(name=>!starter.includes(name));
+ visibleModelSuggestions=(query?matches:starter.concat(remaining)).slice(0,9);
  modelSuggestions.replaceChildren();
  if(visibleModelSuggestions.length){
   visibleModelSuggestions.forEach((name,index)=>{const button=document.createElement("button");button.type="button";button.role="option";button.textContent=name;button.setAttribute("aria-selected",String(index===activeModelSuggestion));button.addEventListener("mousedown",event=>event.preventDefault());button.addEventListener("click",()=>chooseModelSuggestion(name));modelSuggestions.append(button)});
- }else{const empty=document.createElement("div");empty.className="no-model-match";empty.textContent="No catalog match. You can enter the exact brand and model manually.";modelSuggestions.append(empty)}
+ }else{const empty=document.createElement("div");empty.className="no-model-match";empty.textContent="No catalog match. Search another term or enter the exact brand and model manually.";modelSuggestions.append(empty)}
  const custom=document.createElement("button");custom.type="button";custom.className="custom-model-option";custom.textContent="Custom / not listed — enter model manually";custom.addEventListener("mousedown",event=>event.preventDefault());custom.addEventListener("click",()=>chooseModelSuggestion("__custom__"));modelSuggestions.append(custom);
  modelSuggestions.classList.remove("hidden");modelInput.setAttribute("aria-expanded","true");
 }
@@ -693,7 +699,7 @@ function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH
   const innerH=Math.max(.1,openingH-2*wall);
   const innerW=Math.max(.1,openingW-2*wall);
   const ductLength=length+t+2*overlap;
-  const cx=W/2-t/2-length/2,cz=sideSlotCenterZ;
+  const cx=W/2-t/2-length/2,cz=-sideSlotCenterZ;
   panel(cx,openingH/2-wall/2,cz,ductLength,wall,openingW,shellMat);
   panel(cx,-openingH/2+wall/2,cz,ductLength,wall,openingW,shellMat);
   panel(cx,0,cz-openingW/2+wall/2,ductLength,innerH,wall,shellMat);
