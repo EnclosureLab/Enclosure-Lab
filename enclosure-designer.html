@@ -127,11 +127,14 @@
    <section class="section">
     <h2>4. Subwoofer information</h2>
     <div class="field-grid">
-     <div class="field"><label for="subwooferBrand">1. Brand</label><select id="subwooferBrand"><option value="">Choose a brand</option></select></div>
-     <div class="field"><label for="subwooferSize">2. Size</label><select id="subwooferSize" disabled><option value="">Choose a size</option></select></div>
-     <div class="field full"><label for="subwooferExactModel">3. Exact model</label><select id="subwooferExactModel" disabled><option value="">Choose an exact model</option></select><div class="help">Choose a brand first, then a size to see the matching models.</div></div>
-     <div class="field full hidden" id="customSubwooferModelField"><label for="customSubwooferModel">Enter brand and exact model</label><input id="customSubwooferModel" maxlength="140" placeholder="Brand and exact model"></div>
+     <div class="field full model-search-field">
+      <label for="modelPickerDisplay">Subwoofer brand, size &amp; exact model</label>
+      <input id="modelPickerDisplay" type="text" placeholder="Select a brand to begin" autocomplete="off" readonly aria-expanded="false" aria-controls="modelPickerOptions">
+      <div id="modelPickerOptions" class="model-suggestions hidden" role="listbox" aria-label="Subwoofer selection options"></div>
+      <div class="help">Select a brand, then choose a size, then choose the exact model. Each choice fills this box.</div>
+     </div>
      <input id="model" type="hidden" value="">
+     <div class="field full hidden" id="customSubwooferModelField"><label for="customSubwooferModel">Enter brand and exact model</label><input id="customSubwooferModel" maxlength="140" placeholder="Brand and exact model"></div>
      <div class="field full hidden" id="customSubwooferSizeField"><label for="customSubwooferSize">Subwoofer size (inches)</label><input id="customSubwooferSize" type="number" min="4" max="34" step="0.25" inputmode="decimal" placeholder="Enter exact driver size"></div>
      <div class="field"><label for="quantity">Quantity of subwoofers</label><select id="quantity"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
      <div class="field full" id="tuningField"><label for="tuning">Target port tuning <span class="unit">(Hz)</span></label><input id="tuning" type="range" min="25" max="45" step="1" value="32" aria-label="Target port tuning frequency, lower on the left and higher on the right"><div class="tuning-scale"><span>25 Hz · Lower</span><output id="tuningValue" for="tuning">32 Hz</output><span>45 Hz · Higher</span></div><div class="help">Slide left for lower-frequency tuning or right for higher-frequency tuning. Required for ported boxes only.</div></div>
@@ -141,7 +144,7 @@
     <div class="weight"><strong>Estimated material weight: <span id="weight">—</span></strong></div>
     <div class="weight" style="margin-top:12px"><strong>Estimated build cost: <span id="buildCost">$—</span></strong></div>
    </section>
-   <div class="submit-row"><button class="add-button" type="submit">Add to Cart</button><p class="status" id="status" aria-live="polite">Your selections will be added to the same checkout cart as prebuilt products.</p></div>
+   <div class="submit-row"><button class="add-button" type="submit">Add to Cart</button><p class="status" id="status" aria-live="polite">Configure your enclosure, then add it to your cart.</p></div>
   </form>
   <aside class="panel preview-panel">
    <div class="preview-head"><div><div class="eyebrow">Live project preview</div><h2>Visualize your enclosure</h2></div><span class="live">● Live</span></div>
@@ -306,12 +309,12 @@ const verifiedSubwooferModels=[
  "Sundown Audio Compact Neo v.3 15-inch Subwoofer",
  "Sundown Audio SDDN 15-inch Limited Edition Competition Subwoofer"
 ];
-const modelInput=$("model");
-const brandSelect=$("subwooferBrand"),sizeSelect=$("subwooferSize"),exactModelSelect=$("subwooferExactModel");
+const modelInput=$("model"),modelPickerDisplay=$("modelPickerDisplay"),modelPickerOptions=$("modelPickerOptions");
 const customModelField=$("customSubwooferModelField"),customModelInput=$("customSubwooferModel");
-const customSizeField=$("customSubwooferSizeField");
+const customSizeField=$("customSubwooferSizeField"),customSizeInput=$("customSubwooferSize");
 const catalogBrands=["Sundown Audio","Skar Audio","CT Sounds","Kicker","Pioneer","Resilient Sounds"];
 const catalogEntries=verifiedSubwooferModels.map(name=>({name,brand:catalogBrands.find(b=>name.startsWith(b))||"Other",size:getModelSize(name)}));
+let selectedBrand="",selectedSize=null,selectionStage="brand";
 function getModelSize(value){
  const text=String(value||"");
  const explicit=text.match(/(\\d+(?:\\.\\d+)?)\\s*(?:-?inch(?:es)?|in\\b|[″”"])/i);
@@ -320,48 +323,44 @@ function getModelSize(value){
  return named?Number(named[1]):null;
 }
 function getSelectedSubwooferSize(){
- const selected=Number(sizeSelect.value);
- if(selected>=4&&selected<=34)return selected;
- const customSize=Number($("customSubwooferSize").value);
- return customSize>=4&&customSize<=34?customSize:null;
-}
-function fillSelect(select,placeholder,values){
- select.replaceChildren();const first=document.createElement("option");first.value="";first.textContent=placeholder;select.append(first);
- values.forEach(value=>{const o=document.createElement("option");o.value=String(value);o.textContent=String(value);select.append(o)});
-}
-fillSelect(brandSelect,"Choose a brand",catalogBrands.concat(["Other / not listed"]));
-function syncSelectedModel(){
- if(brandSelect.value==="Other / not listed"){
-  modelInput.value=customModelInput.value.trim();
-  customModelField.classList.remove("hidden");customSizeField.classList.remove("hidden");
- }else{
-  customModelField.classList.add("hidden");customSizeField.classList.add("hidden");
-  modelInput.value=exactModelSelect.value||"";
+ if(selectedBrand==="Other / not listed"){
+  const n=Number(customSizeInput.value);return n>=4&&n<=34?n:null;
  }
- modelInput.dataset.customModel=brandSelect.value==="Other / not listed"?"true":"false";
- update();
+ return selectedSize;
 }
-brandSelect.addEventListener("change",()=>{
- const brand=brandSelect.value;
- fillSelect(sizeSelect,"Choose a size",[]);
- fillSelect(exactModelSelect,"Choose an exact model",[]);
- sizeSelect.disabled=true;exactModelSelect.disabled=true;
- if(brand&&brand!=="Other / not listed"){
-  const sizes=[...new Set(catalogEntries.filter(x=>x.brand===brand&&x.size).map(x=>x.size))].sort((a,b)=>a-b);
-  fillSelect(sizeSelect,"Choose a size",sizes.map(n=>n+" inch"));sizeSelect.disabled=false;
+function renderModelPicker(){
+ modelPickerOptions.replaceChildren();
+ const addOption=(label,value,action)=>{
+  const b=document.createElement("button");b.type="button";b.setAttribute("role","option");b.textContent=label;
+  b.addEventListener("click",()=>action(value));modelPickerOptions.append(b);
+ };
+ if(selectionStage==="brand"){
+  catalogBrands.forEach(b=>addOption(b,b,v=>{selectedBrand=v;selectedSize=null;modelInput.value="";modelPickerDisplay.value=v;selectionStage="size";renderModelPicker()}));
+  addOption("Other / not listed","other",()=>{selectedBrand="Other / not listed";selectedSize=null;selectionStage="custom";modelPickerDisplay.value=selectedBrand;modelInput.value="";customModelField.classList.remove("hidden");customSizeField.classList.remove("hidden");modelPickerOptions.classList.add("hidden");modelPickerDisplay.setAttribute("aria-expanded","false");update()});
+ }else if(selectionStage==="size"){
+  const sizes=[...new Set(catalogEntries.filter(x=>x.brand===selectedBrand&&x.size).map(x=>x.size))].sort((a,b)=>a-b);
+  sizes.forEach(n=>addOption(n+' inch',n,v=>{selectedSize=v;modelPickerDisplay.value=selectedBrand+" — "+v+' inch';selectionStage="model";renderModelPicker()}));
+  addOption("← Change brand","back",()=>{selectionStage="brand";selectedBrand="";selectedSize=null;modelPickerDisplay.value="";renderModelPicker()});
+ }else if(selectionStage==="model"){
+  catalogEntries.filter(x=>x.brand===selectedBrand&&x.size===selectedSize).forEach(x=>addOption(x.name,x.name,v=>{
+   modelInput.value=v;modelPickerDisplay.value=selectedBrand+" — "+selectedSize+' inch — '+v;
+   selectionStage="complete";modelPickerOptions.classList.add("hidden");modelPickerDisplay.setAttribute("aria-expanded","false");update();
+  }));
+  addOption("← Change size","back",()=>{selectionStage="size";modelPickerDisplay.value=selectedBrand+" — "+selectedSize+' inch';renderModelPicker()});
+ }else if(selectionStage==="complete"){
+  addOption("Change subwoofer selection","edit",()=>{selectedBrand="";selectedSize=null;modelInput.value="";modelPickerDisplay.value="";selectionStage="brand";renderModelPicker()});
  }
- if(brand==="Other / not listed"){customModelField.classList.remove("hidden");customSizeField.classList.remove("hidden")}
- syncSelectedModel();
+ modelPickerOptions.classList.remove("hidden");modelPickerDisplay.setAttribute("aria-expanded","true");
+}
+modelPickerDisplay.addEventListener("click",()=>{
+ if(selectionStage==="complete"||selectionStage==="custom"){selectedBrand="";selectedSize=null;modelInput.value="";modelPickerDisplay.value="";selectionStage="brand"}
+ renderModelPicker();
 });
-sizeSelect.addEventListener("change",()=>{
- const brand=brandSelect.value,size=Number(sizeSelect.value.replace(" inch",""));
- const models=catalogEntries.filter(x=>x.brand===brand&&x.size===size).map(x=>x.name);
- fillSelect(exactModelSelect,"Choose an exact model",models);exactModelSelect.disabled=!models.length;
- syncSelectedModel();
-});
-exactModelSelect.addEventListener("change",syncSelectedModel);
-customModelInput.addEventListener("input",syncSelectedModel);
-$("customSubwooferSize").addEventListener("input",update);
+modelPickerDisplay.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="ArrowDown"){e.preventDefault();renderModelPicker()}});
+document.addEventListener("click",e=>{if(!e.target.closest(".model-search-field")){modelPickerOptions.classList.add("hidden");modelPickerDisplay.setAttribute("aria-expanded","false")}});
+function syncCustomModel(){modelInput.value=customModelInput.value.trim();update()}
+customModelInput.addEventListener("input",syncCustomModel);
+customSizeInput.addEventListener("input",update);
 // Explicit estimate inputs used by the live weight and material calculators.
 // MDF sheet price reflects the previously selected $49.98, 3/4-in 4x8 sheet.
 const MATERIAL_DENSITY_LB_SQFT={"Birch":1.80,"MDF (Suggested)":2.30,"Plywood":1.70};
@@ -779,7 +778,7 @@ function slotTunnelFront(length,centerX=0,openingWidth=frontSlotWidth,openingHei
   for(let i=0;i<8;i++){portLengthInches=(13503*13503*portAreaIn2)/(4*Math.PI*Math.PI*targetHz*targetHz*netVolumeIn3)-.732*Math.sqrt(portAreaIn2);netVolumeIn3=Math.max(grossVolumeIn3-portAreaIn2*Math.max(0,portLengthInches),grossVolumeIn3*.35)}
   const maxLengthInches=Math.max(1,(side?w:d)-1.5);
   const portLengthFits=Number.isFinite(portLengthInches)&&portLengthInches>0&&portLengthInches<=maxLengthInches;
-  if(!portLengthFits)modelWarnings.push("Estimated port length is "+Math.max(0,portLengthInches).toFixed(1)+" in; only about "+maxLengthInches.toFixed(1)+" in fits. This layout cannot confirm the selected tuning.");
+  
   const length=Math.max(t*2,Math.min(maxLengthInches*scale,Math.max(0,portLengthInches)*scale));
   if(side){subwooferFrontPanel();sidePortFace();if(round)roundTunnelSide(length);else slotTunnelSide(length)}
   else if(round){
