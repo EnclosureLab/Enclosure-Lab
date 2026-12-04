@@ -705,33 +705,35 @@ function updateModel(){
    torus(r*.207,r*.012,faceZ+r*.026,edgeMetal);
   }else{
    // Rear view of the same driver: one-piece cast basket and a single motor/magnet stack.
-   const rimZ=faceZ+r*.12, motorZ=faceZ+r*.78, motorR=r*.39;
-   torus(r*.82,r*.065,rimZ,cast);
-   torus(r*.765,r*.025,rimZ+r*.035,edgeMetal);
+   const rimZ=faceZ+r*.105, motorZ=faceZ+r*.77, motorR=r*.34;
+   // Rear mounting flange and gasket, visible from the inverted side.
+   torus(r*.82,r*.052,rimZ,cast);
+   torus(r*.775,r*.018,rimZ+r*.028,edgeMetal);
+   // Eight tapered cast basket ribs, narrowing toward the motor rather than
+   // looking like thick curved pipes.
    for(let n=0;n<8;n++){
     const a=n*Math.PI/4;
-    const p0=new THREE.Vector3(Math.cos(a)*r*.77,Math.sin(a)*r*.77,rimZ+r*.015);
-    const p1=new THREE.Vector3(Math.cos(a)*r*.70,Math.sin(a)*r*.70,faceZ+r*.34);
-    const p2=new THREE.Vector3(Math.cos(a)*r*.53,Math.sin(a)*r*.53,faceZ+r*.59);
-    const p3=new THREE.Vector3(Math.cos(a)*motorR,Math.sin(a)*motorR,motorZ);
+    const p0=new THREE.Vector3(Math.cos(a)*r*.765,Math.sin(a)*r*.765,rimZ+r*.018);
+    const p1=new THREE.Vector3(Math.cos(a)*r*.70,Math.sin(a)*r*.70,faceZ+r*.32);
+    const p2=new THREE.Vector3(Math.cos(a)*r*.49,Math.sin(a)*r*.49,faceZ+r*.56);
+    const p3=new THREE.Vector3(Math.cos(a)*motorR*1.02,Math.sin(a)*motorR*1.02,motorZ-r*.015);
     const curve=new THREE.CatmullRomCurve3([p0,p1,p2,p3]);
-    driver.add(new THREE.Mesh(new THREE.TubeGeometry(curve,36,r*.061,12,false),cast));
+    driver.add(new THREE.Mesh(new THREE.TubeGeometry(curve,32,r*.034,10,false),cast));
    }
-   // One substantial magnet stack with a flush rear plate—no projecting center shafts.
-   cyl(motorR*1.12,r*.075,motorZ-r*.035,edgeMetal);
-   cyl(motorR*1.04,r*.47,motorZ+r*.205,motorMat);
-   torus(motorR*1.015,r*.014,motorZ+r*.435,trim);
-   cyl(motorR*1.12,r*.085,motorZ+r*.475,edgeMetal);
-   // Recessed center vent sits within the rear plate and does not protrude.
-   const rearFaceZ=motorZ+r*.525;
-   const vent=new THREE.Mesh(new THREE.CircleGeometry(motorR*.23,64),rubber);
+   // Realistic stepped magnet stack: top plate, magnet body, lower plate.
+   cyl(motorR*1.13,r*.07,motorZ-r*.055,edgeMetal);
+   cyl(motorR,r*.29,motorZ+r*.115,motorMat);
+   torus(motorR*.99,r*.012,motorZ+r*.255,trim);
+   cyl(motorR*1.12,r*.065,motorZ+r*.29,edgeMetal);
+   // Recessed pole vent and a small center opening on the rear plate.
+   const rearFaceZ=motorZ+r*.325;
+   const vent=new THREE.Mesh(new THREE.CircleGeometry(motorR*.19,64),rubber);
    vent.position.z=rearFaceZ+.001;driver.add(vent);
-   const ventLip=new THREE.Mesh(new THREE.TorusGeometry(motorR*.24,r*.009,12,64),accent);
+   const ventLip=new THREE.Mesh(new THREE.TorusGeometry(motorR*.205,r*.008,12,64),accent);
    ventLip.position.z=rearFaceZ+.003;driver.add(ventLip);
-   // Plain dark motor detail band; no brand markings.
-   torus(motorR*1.045,r*.009,motorZ+r*.31,accent);
-   // Small recessed fasteners around the basket rim.
-   for(let n=0;n<8;n++){const a=n*Math.PI/4;bolt(Math.cos(a)*r*.925,Math.sin(a)*r*.925,faceZ+r*.07)}
+   // Neutral hardware detail, no logos or lettering.
+   torus(motorR*1.045,r*.008,motorZ+r*.19,accent);
+   for(let n=0;n<8;n++){const a=n*Math.PI/4;bolt(Math.cos(a)*r*.925,Math.sin(a)*r*.925,faceZ+r*.055)}
   }
   driver.position.set(driverPositions[0][0],driverPositions[0][1],0);
   for(let i=1;i<driverPositions.length;i++){const copy=driver.clone(true);copy.position.set(driverPositions[i][0],driverPositions[i][1],0);boxGroup.add(copy)}
