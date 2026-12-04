@@ -588,8 +588,9 @@ function updateModel(){
   const driver=new THREE.Group();boxGroup.add(driver);
   const cast=new THREE.MeshStandardMaterial({color:0x10151b,metalness:.24,roughness:.72});
   const edgeMetal=new THREE.MeshStandardMaterial({color:0x252d36,metalness:.38,roughness:.58});
-  const rubber=new THREE.MeshStandardMaterial({color:0x080a0d,metalness:.01,roughness:.94});
-  const coneMat=new THREE.MeshStandardMaterial({color:0x0b0e12,metalness:.04,roughness:.86,side:THREE.DoubleSide});
+  const rubber=new THREE.MeshStandardMaterial({color:0x05070a,metalness:.02,roughness:.82});
+  const coneMat=new THREE.MeshStandardMaterial({color:0x171c22,metalness:.16,roughness:.58,side:THREE.DoubleSide});
+  const coneInnerMat=new THREE.MeshStandardMaterial({color:0x252c34,metalness:.12,roughness:.68,side:THREE.DoubleSide});
   const motorMat=new THREE.MeshStandardMaterial({color:0x0b1017,metalness:.28,roughness:.68});
   const accent=new THREE.MeshStandardMaterial({color:0x1769aa,metalness:.42,roughness:.48});
   const trim=new THREE.MeshStandardMaterial({color:0x303a46,metalness:.38,roughness:.56});
@@ -604,26 +605,31 @@ function updateModel(){
   for(let n=0;n<12;n++){const a=n*Math.PI/6;bolt(Math.cos(a)*r*.925,Math.sin(a)*r*.925,faceZ+r*.058)}
   if(previewMount==="regular"){
    // Rounded high-roll surround; cone outer lip now overlaps its inner landing edge.
-   torus(r*.805,r*.082,faceZ+r*.105,rubber);
-   torus(r*.805,r*.048,faceZ+r*.145,rubber);
-   torus(r*.735,r*.018,faceZ+r*.165,cast);
+   // Deep, clearly defined high-roll surround with separate inner and outer lips.
+   torus(r*.805,r*.078,faceZ+r*.105,rubber);
+   torus(r*.805,r*.035,faceZ+r*.153,edgeMetal);
+   torus(r*.735,r*.016,faceZ+r*.17,cast);
+   // A deeper, gently curved cone profile avoids the flat-disc appearance.
    const profile=[
-    new THREE.Vector2(0,0),
-    new THREE.Vector2(r*.12,r*.008),
-    new THREE.Vector2(r*.25,r*.022),
-    new THREE.Vector2(r*.40,r*.045),
-    new THREE.Vector2(r*.55,r*.082),
-    new THREE.Vector2(r*.67,r*.125),
-    new THREE.Vector2(r*.745,r*.165),
-    new THREE.Vector2(r*.78,r*.17)
+    new THREE.Vector2(0,-r*.018),
+    new THREE.Vector2(r*.12,-r*.012),
+    new THREE.Vector2(r*.24,r*.006),
+    new THREE.Vector2(r*.38,r*.034),
+    new THREE.Vector2(r*.52,r*.075),
+    new THREE.Vector2(r*.64,r*.12),
+    new THREE.Vector2(r*.715,r*.158),
+    new THREE.Vector2(r*.755,r*.17)
    ];
-   const cone=new THREE.Mesh(new THREE.LatheGeometry(profile,128),coneMat);
-   cone.rotation.x=Math.PI/2;cone.position.z=faceZ+r*.025;driver.add(cone);
-   torus(r*.47,r*.008,faceZ+r*.071,edgeMetal);
-   torus(r*.285,r*.014,faceZ+r*.042,cast);
-   const cap=new THREE.Mesh(new THREE.SphereGeometry(r*.205,64,40),rubber);
-   cap.scale.z=.34;cap.position.set(0,0,faceZ+r*.055);driver.add(cap);
-   torus(r*.207,r*.012,faceZ+r*.065,cast);
+   const cone=new THREE.Mesh(new THREE.LatheGeometry(profile,160),coneMat);
+   cone.rotation.x=Math.PI/2;cone.position.z=faceZ+r*.035;driver.add(cone);
+   // Subtle concentric pressed-cone detail and inner landing ring.
+   torus(r*.69,r*.006,faceZ+r*.183,coneInnerMat);
+   torus(r*.48,r*.005,faceZ+r*.125,coneInnerMat);
+   torus(r*.285,r*.014,faceZ+r*.06,cast);
+   // Convex dust cap with a defined rolled seam.
+   const cap=new THREE.Mesh(new THREE.SphereGeometry(r*.205,72,48),coneInnerMat);
+   cap.scale.z=.48;cap.position.set(0,0,faceZ+r*.065);driver.add(cap);
+   torus(r*.207,r*.012,faceZ+r*.073,edgeMetal);
    if(enclosureLogoTexture){
     const badge=new THREE.Mesh(new THREE.CircleGeometry(r*.174,80),new THREE.MeshBasicMaterial({map:enclosureLogoTexture,side:THREE.DoubleSide,toneMapped:false}));
     badge.position.set(0,0,faceZ+r*.125);driver.add(badge);
@@ -644,17 +650,17 @@ function updateModel(){
    }
    // One substantial magnet stack with a flush rear plate—no projecting center shafts.
    cyl(motorR*1.12,r*.075,motorZ-r*.035,edgeMetal);
-   cyl(motorR,r*.39,motorZ+r*.185,motorMat);
-   torus(motorR*.99,r*.012,motorZ+r*.39,trim);
-   cyl(motorR*1.10,r*.075,motorZ+r*.425,edgeMetal);
+   cyl(motorR*1.04,r*.47,motorZ+r*.205,motorMat);
+   torus(motorR*1.015,r*.014,motorZ+r*.435,trim);
+   cyl(motorR*1.12,r*.085,motorZ+r*.475,edgeMetal);
    // Recessed center vent sits within the rear plate and does not protrude.
-   const rearFaceZ=motorZ+r*.465;
+   const rearFaceZ=motorZ+r*.525;
    const vent=new THREE.Mesh(new THREE.CircleGeometry(motorR*.23,64),rubber);
    vent.position.z=rearFaceZ+.001;driver.add(vent);
    const ventLip=new THREE.Mesh(new THREE.TorusGeometry(motorR*.24,r*.009,12,64),accent);
    ventLip.position.z=rearFaceZ+.003;driver.add(ventLip);
    // Thin Enclosure Lab blue identification band around the single motor body.
-   torus(motorR*1.006,r*.009,motorZ+r*.30,accent);
+   torus(motorR*1.045,r*.009,motorZ+r*.31,accent);
    // Small recessed fasteners around the basket rim.
    for(let n=0;n<8;n++){const a=n*Math.PI/4;bolt(Math.cos(a)*r*.925,Math.sin(a)*r*.925,faceZ+r*.07)}
   }
