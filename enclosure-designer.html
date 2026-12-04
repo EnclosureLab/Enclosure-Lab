@@ -592,7 +592,7 @@ function updateModel(){
   const coneMat=new THREE.MeshStandardMaterial({color:0x171c22,metalness:.16,roughness:.58,side:THREE.DoubleSide});
   const coneInnerMat=new THREE.MeshStandardMaterial({color:0x252c34,metalness:.12,roughness:.68,side:THREE.DoubleSide});
   const motorMat=new THREE.MeshStandardMaterial({color:0x0b1017,metalness:.28,roughness:.68});
-  const accent=new THREE.MeshStandardMaterial({color:0x1769aa,metalness:.42,roughness:.48});
+  const accent=new THREE.MeshStandardMaterial({color:0x171b20,metalness:.34,roughness:.62});
   const trim=new THREE.MeshStandardMaterial({color:0x303a46,metalness:.38,roughness:.56});
   const torus=(rad,tube,z,mat)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(rad,tube,18,120),mat);m.position.z=z;driver.add(m);return m};
   const cyl=(rad,len,z,mat)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,len,80),mat);m.rotation.x=Math.PI/2;m.position.z=z;driver.add(m);return m};
@@ -627,13 +627,11 @@ function updateModel(){
    torus(r*.48,r*.005,faceZ+r*.125,coneInnerMat);
    torus(r*.285,r*.014,faceZ+r*.06,cast);
    // Convex dust cap with a defined rolled seam.
-   const cap=new THREE.Mesh(new THREE.SphereGeometry(r*.205,72,48),coneInnerMat);
-   cap.scale.z=.48;cap.position.set(0,0,faceZ+r*.065);driver.add(cap);
+   // Dust cap is added below as a plain unbranded center.
+   // Plain, unbranded dust-cap center: no logo, lettering, or decal.
+   const dustCap=new THREE.Mesh(new THREE.SphereGeometry(r*.205,72,48),coneInnerMat);
+   dustCap.scale.z=.48;dustCap.position.set(0,0,faceZ+r*.065);driver.add(dustCap);
    torus(r*.207,r*.012,faceZ+r*.073,edgeMetal);
-   if(enclosureLogoTexture){
-    const badge=new THREE.Mesh(new THREE.CircleGeometry(r*.174,80),new THREE.MeshBasicMaterial({map:enclosureLogoTexture,side:THREE.DoubleSide,toneMapped:false}));
-    badge.position.set(0,0,faceZ+r*.125);driver.add(badge);
-   }else{torus(r*.13,r*.009,faceZ+r*.12,trim)}
   }else{
    // Rear view of the same driver: one-piece cast basket and a single motor/magnet stack.
    const rimZ=faceZ+r*.12, motorZ=faceZ+r*.78, motorR=r*.39;
@@ -659,7 +657,7 @@ function updateModel(){
    vent.position.z=rearFaceZ+.001;driver.add(vent);
    const ventLip=new THREE.Mesh(new THREE.TorusGeometry(motorR*.24,r*.009,12,64),accent);
    ventLip.position.z=rearFaceZ+.003;driver.add(ventLip);
-   // Thin Enclosure Lab blue identification band around the single motor body.
+   // Plain dark motor detail band; no brand markings.
    torus(motorR*1.045,r*.009,motorZ+r*.31,accent);
    // Small recessed fasteners around the basket rim.
    for(let n=0;n<8;n++){const a=n*Math.PI/4;bolt(Math.cos(a)*r*.925,Math.sin(a)*r*.925,faceZ+r*.07)}
