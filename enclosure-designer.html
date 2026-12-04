@@ -561,7 +561,7 @@ function updateModel(){
   }
   const geometry=new THREE.ExtrudeGeometry(shape,{depth:t,bevelEnabled:false,curveSegments:96});
   normalizePanelUV(geometry,faceWidth,faceHeight);
-  add(geometry,shellMat,W/2,0,0,0,-Math.PI/2,0);
+  add(geometry,shellMat,W/2-t,0,0,0,-Math.PI/2,0);
  }
 function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH){
   const wall=Math.min(t*.72,openingWidth*.18,openingHeight*.12);
@@ -578,8 +578,8 @@ function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH
   const openingW=sideSlotOpeningW,openingH=portH,wall=t,overlap=.035;
   const innerH=Math.max(.1,openingH-2*wall);
   const innerW=Math.max(.1,openingW-2*wall);
-  const ductLength=length+2*overlap;
-  const cx=W/2+overlap-ductLength/2,cz=sideSlotCenterZ;
+  const ductLength=length+t+2*overlap;
+  const cx=W/2-t/2-length/2,cz=sideSlotCenterZ;
   panel(cx,openingH/2-wall/2,cz,ductLength,wall,openingW,shellMat);
   panel(cx,-openingH/2+wall/2,cz,ductLength,wall,openingW,shellMat);
   panel(cx,0,cz-openingW/2+wall/2,ductLength,innerH,wall,shellMat);
@@ -596,7 +596,7 @@ function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH
  }
  function roundTunnelSide(length){
   // The tube crosses the entire side wall and overlaps both faces to eliminate a visible seam.
-  const overlap=.035,ductLength=length+2*overlap,centerX=W/2-length/2;
+  const overlap=.035,ductLength=length+t+2*overlap,centerX=W/2-t/2-length/2;
   const innerRadius=Math.max(.1,portR-t);
   add(new THREE.CylinderGeometry(portR,portR,ductLength,64,1,true),shellMat,centerX,0,0,0,0,Math.PI/2);
   add(new THREE.CylinderGeometry(innerRadius,innerRadius,ductLength,64,1,true),darkMat,centerX,0,0,0,0,Math.PI/2);
