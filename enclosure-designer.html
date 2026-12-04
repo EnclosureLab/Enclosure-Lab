@@ -519,7 +519,7 @@ function updateModel(){
  // sidePortFace() below creates the replacement side panel with a true opening.
  if(!side)panel(W/2-t/2,0,0,t,H-2*t,D);
  panel(0,0,-D/2+t/2,W-2*t,H-2*t,t,shellMat);
- const portW=Math.min(D*.62,Math.max(3.0*scale,D*.22));
+ // Side-slot width must stay a narrow duct opening, not consume most of the side panel.\n const portW=Math.min(D*.28,Math.max(3.0*scale,D*.16));
  const portH=Math.min((H-2*t)*.72,Math.max(3.6*scale,(H-2*t)*.50));
  const portR=Math.min((H-2*t)*.22,(D-2*t)*.18,2.7*scale);
  // The standalone size selector was removed; derive the driver size from the selected model or custom-size field. Use 12 in only as a temporary preview fallback until a custom size is entered.
