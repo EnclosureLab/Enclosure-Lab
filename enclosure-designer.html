@@ -561,7 +561,7 @@ function updateModel(){
   }
   const geometry=new THREE.ExtrudeGeometry(shape,{depth:t,bevelEnabled:false,curveSegments:96});
   normalizePanelUV(geometry,faceWidth,faceHeight);
-  add(geometry,shellMat,W/2-t,0,0,0,-Math.PI/2,0);
+  add(geometry,shellMat,W/2-t,0,0,0,Math.PI/2,0);
  }
 function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH){
   const wall=Math.min(t*.72,openingWidth*.18,openingHeight*.12);
