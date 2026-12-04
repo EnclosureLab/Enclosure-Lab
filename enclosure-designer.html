@@ -357,12 +357,41 @@ const verifiedSubwooferModels=[
  "Rockville K6 12-inch Subwoofer",
  "Fi Audio Q 15-inch Subwoofer",
  "SSA Evil 15-inch Subwoofer",
+ "DD Audio 1506B 6.5-inch Subwoofer",
+ "DD Audio 2508G 8-inch Subwoofer",
+ "DD Audio 4508 8-inch Subwoofer",
+ "DD Audio 9510L 10-inch Subwoofer",
+ "DD Audio 9912C 12-inch Subwoofer",
+ "DD Audio 9915C 15-inch Subwoofer",
+ "DD Audio 9918C 18-inch Subwoofer",
+ "DD Audio Z310 10-inch Subwoofer",
+ "DD Audio Z312 12-inch Subwoofer",
+ "DD Audio Z315 15-inch Subwoofer",
+ "DD Audio Z318 18-inch Subwoofer",
+ "DD Audio Z412 12-inch Subwoofer",
+ "DD Audio Z415 15-inch Subwoofer",
+ "DD Audio Z418 18-inch Subwoofer",
+ "Massive Audio BOA102R 10-inch Subwoofer",
+ "Massive Audio BOA121R 12-inch Subwoofer",
+ "Massive Audio BOA122R 12-inch Subwoofer",
+ "Massive Audio BOA151R 15-inch Subwoofer",
+ "Massive Audio BOA152R 15-inch Subwoofer",
+ "Massive Audio BOA182R 18-inch Subwoofer",
+ "Massive Audio BOOM88 8-inch Subwoofer",
+ "Massive Audio H84 8-inch Subwoofer",
+ "Massive Audio H84X 8-inch Subwoofer",
+ "Massive Audio H84XR 8-inch Subwoofer",
+ "Massive Audio H84XX 8-inch Subwoofer",
+ "Massive Audio HIPPOXL122R 12-inch Subwoofer",
+ "Massive Audio HIPPOXL152R 15-inch Subwoofer",
+ "Massive Audio REV84 8-inch Subwoofer",
+ "Massive Audio REV124 12-inch Subwoofer",
  "Audiofrog GB12 12-inch Subwoofer"
 ];
 const modelInput=$("model"),modelPickerDisplay=$("modelPickerDisplay"),modelPickerOptions=$("modelPickerOptions");
 const customModelField=$("customSubwooferModelField"),customModelInput=$("customSubwooferModel");
 const customSizeField=$("customSubwooferSizeField"),customSizeInput=$("customSubwooferSize");
-const catalogBrands=["Sundown Audio","Skar Audio","CT Sounds","Kicker","Rockford Fosgate","JL Audio","Alpine","Pioneer","NVX","American Bass","Deaf Bonce","DC Audio","DS18","Memphis Audio","MTX","Cerwin-Vega","JBL","Hertz","Infinity","Rockville","Resilient Sounds","Fi Audio","SSA","Audiofrog"];
+const catalogBrands=["Sundown Audio","Skar Audio","CT Sounds","Kicker","Rockford Fosgate","JL Audio","Alpine","Pioneer","NVX","American Bass","Deaf Bonce","DC Audio","DS18","Memphis Audio","MTX","Cerwin-Vega","JBL","Hertz","Infinity","Rockville","Resilient Sounds","Fi Audio","SSA","Audiofrog","DD Audio","Diamond Audio","Earthquake Sound","AudioControl","Kenwood","Hifonics","MB Quart","Orion","Belva","PRV Audio","Precision Power","Crunch","Jensen","Polk Audio","Sony","Soundstream","Wet Sounds","B2 Audio","Avatar","Pride","Ground Zero","Focal","Morel","Image Dynamics","Dayton Audio","PowerBass","Power Acoustik","Phoenix Gold","RE Audio","SoundQubed","Sky High Car Audio","Wolfram Audio","Incriminator Audio","Crossfire","Ampere Audio","Stereo Integrity","Trinity Audio Solutions","Audiopipe","Cadence","Boss Audio","Clarion","VIBE Audio","Eros","Timpano Audio","Bravox","GAS Audio Power","Gladen","Helix","DLS"];
 const catalogEntries=verifiedSubwooferModels.map(name=>({name,brand:catalogBrands.find(b=>name.startsWith(b))||"Other",size:getModelSize(name)}));
 let selectedBrand="",selectedSize=null,selectedExactModel="",selectedImpedance="",selectionStage="brand";
 function getModelSize(value){
@@ -383,7 +412,7 @@ function getImpedanceOptions(modelName){
  return [{label:"Impedance not specified — verify exact model",value:"Verify exact model"}];
 }
 function getSelectedSubwooferSize(){
- if(selectedBrand==="Other / not listed"){
+ if(selectedBrand==="Other / not listed"||selectionStage==="custom"){
   const n=Number(customSizeInput.value);return n>=4&&n<=34?n:null;
  }
  return selectedSize;
@@ -400,6 +429,7 @@ function renderModelPicker(){
  }else if(selectionStage==="size"){
   const sizes=[...new Set(catalogEntries.filter(x=>x.brand===selectedBrand&&x.size).map(x=>x.size))].sort((a,b)=>a-b);
   sizes.forEach(n=>addOption(n+' inch',n,v=>{selectedSize=v;modelPickerDisplay.value=selectedBrand+" — "+v+' inch';selectionStage="model";renderModelPicker()}));
+  addOption("Enter a model manually","manual",()=>{selectionStage="custom";customModelField.classList.remove("hidden");customSizeField.classList.remove("hidden");modelPickerOptions.classList.add("hidden");modelPickerDisplay.value=selectedBrand+" — Enter model manually";modelPickerDisplay.setAttribute("aria-expanded","false");customModelInput.value="";customSizeInput.value="";modelInput.value="";});
   addOption("← Change brand","back",()=>{selectionStage="brand";selectedBrand="";selectedSize=null;modelPickerDisplay.value="";renderModelPicker()});
  }else if(selectionStage==="model"){
   catalogEntries.filter(x=>x.brand===selectedBrand&&x.size===selectedSize).forEach(x=>addOption(x.name,x.name,v=>{
@@ -428,7 +458,7 @@ modelPickerDisplay.addEventListener("click",()=>{
 });
 modelPickerDisplay.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="ArrowDown"){e.preventDefault();renderModelPicker()}});
 document.addEventListener("click",e=>{if(!e.target.closest(".model-search-field")){modelPickerOptions.classList.add("hidden");modelPickerDisplay.setAttribute("aria-expanded","false")}});
-function syncCustomModel(){modelInput.value=customModelInput.value.trim();update()}
+function syncCustomModel(){const entered=customModelInput.value.trim();modelInput.value=selectedBrand&&selectedBrand!=="Other / not listed"?selectedBrand+" "+entered:entered;update()}
 customModelInput.addEventListener("input",syncCustomModel);
 customSizeInput.addEventListener("input",update);
 // Explicit estimate inputs used by the live weight and material calculators.
