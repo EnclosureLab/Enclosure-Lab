@@ -539,7 +539,7 @@ function updateModel(){
  const edgeClearance=t+selectedSubSize*scale*.49;
  driverPositions.forEach(([x,y],i)=>{if(Math.abs(x)+edgeClearance>W/2||Math.abs(y)+edgeClearance>H/2)modelWarnings.push("Subwoofer "+(i+1)+" does not fit on the front panel with safe edge clearance.");});
  function normalizePanelUV(geometry,width,height){const p=geometry.attributes.position,uv=geometry.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+width/2)/width,(p.getY(i)+height/2)/height);uv.needsUpdate=true;return geometry}
- function frontFaceWithCutouts(faceWidth,faceHeight,x,y,z,portKind="",portX=0,portY=0,slotWidth=portW,slotHeight=portH){
+ function frontFaceWithCutouts(faceWidth,faceHeight,x,y,z,portKind="",portX=0,portY=0,slotWidth=frontSlotWidth,slotHeight=frontSlotHeight){
   const shape=new THREE.Shape();
   shape.moveTo(-faceWidth/2,-faceHeight/2);shape.lineTo(faceWidth/2,-faceHeight/2);shape.lineTo(faceWidth/2,faceHeight/2);shape.lineTo(-faceWidth/2,faceHeight/2);shape.closePath();
   // Only cut subwoofer holes that are fully contained in the baffle.
@@ -692,7 +692,7 @@ function updateModel(){
   normalizePanelUV(geometry,faceWidth,faceHeight);
   add(geometry,shellMat,W/2-t,0,0,0,Math.PI/2,0);
  }
-function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH){
+function slotTunnelFront(length,centerX=0,openingWidth=frontSlotWidth,openingHeight=frontSlotHeight){
   const wall=Math.min(t*.72,openingWidth*.18,openingHeight*.12);
   const ductZ=D/2+.012-t-length/2;
   // Four open-ended duct walls line up with the vertical slot cut into the front face.
