@@ -686,14 +686,14 @@ function updateModel(){
   if(!previewSubwoofer)return;
   const r=selectedSubSize*scale*.49, faceZ=D/2+.035;
   const driver=new THREE.Group();boxGroup.add(driver);
-  const cast=new THREE.MeshStandardMaterial({color:0x10151b,metalness:.24,roughness:.72});
-  const edgeMetal=new THREE.MeshStandardMaterial({color:0x252d36,metalness:.38,roughness:.58});
+  const cast=new THREE.MeshStandardMaterial({color:0x080a0d,metalness:.16,roughness:.78});
+  const edgeMetal=new THREE.MeshStandardMaterial({color:0x171b20,metalness:.28,roughness:.66});
   const rubber=new THREE.MeshStandardMaterial({color:0x05070a,metalness:.02,roughness:.82});
-  const coneMat=new THREE.MeshStandardMaterial({color:0x171c22,metalness:.16,roughness:.58,side:THREE.DoubleSide});
-  const coneInnerMat=new THREE.MeshStandardMaterial({color:0x252c34,metalness:.12,roughness:.68,side:THREE.DoubleSide});
+  const coneMat=new THREE.MeshStandardMaterial({color:0x050608,metalness:.04,roughness:.82,side:THREE.DoubleSide});
+  const coneInnerMat=new THREE.MeshStandardMaterial({color:0x0b0d10,metalness:.04,roughness:.84,side:THREE.DoubleSide});
   const motorMat=new THREE.MeshStandardMaterial({color:0x0b1017,metalness:.28,roughness:.68});
-  const accent=new THREE.MeshStandardMaterial({color:0x171b20,metalness:.34,roughness:.62});
-  const trim=new THREE.MeshStandardMaterial({color:0x303a46,metalness:.38,roughness:.56});
+  const accent=new THREE.MeshStandardMaterial({color:0x090b0e,metalness:.16,roughness:.76});
+  const trim=new THREE.MeshStandardMaterial({color:0x101317,metalness:.2,roughness:.72});
   const torus=(rad,tube,z,mat)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(rad,tube,18,120),mat);m.position.z=z;driver.add(m);return m};
   const cyl=(rad,len,z,mat)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,len,80),mat);m.rotation.x=Math.PI/2;m.position.z=z;driver.add(m);return m};
   const bolt=(x,y,z)=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(r*.018,r*.018,r*.014,20),edgeMetal);b.rotation.x=Math.PI/2;b.position.set(x,y,z);driver.add(b)};
@@ -739,6 +739,26 @@ function updateModel(){
    // Rear mounting flange and gasket, visible from the inverted side.
    torus(r*.82,r*.052,rimZ,cast);
    torus(r*.775,r*.018,rimZ+r*.028,edgeMetal);
+   // The inverted driver must still have its complete cone: its underside
+   // sits behind the basket spokes and tapers from the outer surround to the
+   // voice-coil former at the center.
+   const rearConeProfile=[
+    new THREE.Vector2(0,r*.505),
+    new THREE.Vector2(r*.12,r*.495),
+    new THREE.Vector2(r*.22,r*.475),
+    new THREE.Vector2(r*.34,r*.435),
+    new THREE.Vector2(r*.47,r*.365),
+    new THREE.Vector2(r*.59,r*.285),
+    new THREE.Vector2(r*.69,r*.205),
+    new THREE.Vector2(r*.755,r*.145)
+   ];
+   const rearCone=new THREE.Mesh(new THREE.LatheGeometry(rearConeProfile,160),coneMat);
+   rearCone.rotation.x=Math.PI/2;rearCone.position.z=faceZ;driver.add(rearCone);
+   // Flexible black surround and inner cone landing, continuous with the rim.
+   torus(r*.805,r*.075,faceZ+r*.105,rubber);
+   torus(r*.755,r*.018,faceZ+r*.145,edgeMetal);
+   // Dark fabric spider below the cone neck; subtle concentric corrugations.
+   for(let n=0;n<5;n++)torus(r*(.19+n*.025),r*.008,faceZ+r*(.39+n*.012),spiderMat);
    // Eight tapered cast basket ribs, narrowing toward the motor rather than
    // looking like thick curved pipes.
    for(let n=0;n<8;n++){
@@ -748,14 +768,14 @@ function updateModel(){
     const p2=new THREE.Vector3(Math.cos(a)*r*.49,Math.sin(a)*r*.49,faceZ+r*.56);
     const p3=new THREE.Vector3(Math.cos(a)*motorR*1.02,Math.sin(a)*motorR*1.02,motorZ-r*.015);
     const curve=new THREE.CatmullRomCurve3([p0,p1,p2,p3]);
-    driver.add(new THREE.Mesh(new THREE.TubeGeometry(curve,32,r*.034,10,false),cast));
+    driver.add(new THREE.Mesh(new THREE.TubeGeometry(curve,32,r*.022,10,false),cast));
    }
    // Exposed voice-coil assembly: former, copper windings and spider are
    // placed between the cone neck and the motor so they remain identifiable
    // from the rear when the driver is inverted.
    const coilFormerMat=new THREE.MeshStandardMaterial({color:0x242b31,metalness:.32,roughness:.62,side:THREE.DoubleSide});
    const copperMat=new THREE.MeshStandardMaterial({color:0xb66b35,metalness:.78,roughness:.3});
-   const spiderMat=new THREE.MeshStandardMaterial({color:0x8a7658,metalness:.08,roughness:.88,side:THREE.DoubleSide});
+   const spiderMat=new THREE.MeshStandardMaterial({color:0x17191d,metalness:.04,roughness:.9,side:THREE.DoubleSide});
    const coilZ=faceZ+r*.535;
    const former=new THREE.Mesh(new THREE.CylinderGeometry(r*.145,r*.145,r*.235,64,1,true),coilFormerMat);
    former.rotation.x=Math.PI/2;former.position.z=coilZ;driver.add(former);
