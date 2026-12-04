@@ -547,7 +547,8 @@ function updateModel(){
    }else modelWarnings.push("Round side-port opening does not fit inside the side panel.");
   }else{
    sideSlotOpeningW=Math.min(portW,Math.max(0,faceWidth-2*t));
-   sideSlotCenterZ=faceWidth/2-t-sideSlotOpeningW/2;
+   // Local panel X is mirrored by the +90 degree Y rotation; negate the center so the opening and world-space duct align.
+   sideSlotCenterZ=-(faceWidth/2-t-sideSlotOpeningW/2);
    const halfW=sideSlotOpeningW/2,halfH=portH/2;
    if(sideSlotCenterZ-halfW>=-faceWidth/2+t*.15&&sideSlotCenterZ+halfW<=faceWidth/2-t*.15&&halfH<=faceHeight/2-t*.15){
     const slotHole=new THREE.Path();
