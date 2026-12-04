@@ -523,7 +523,7 @@ function updateModel(){
  // duct walls, and port-area calculation. Front and side slots share proportions.
  const frontSlotWidth=Math.min(W*.16,Math.max(2*scale,W*.12),W-2*t);
  const frontSlotHeight=H-2*t;
- const sideSlotOpeningW=Math.min(D*.16,Math.max(2*scale,D*.12),D-2*t);
+ const sideSlotOpeningW=Math.min(D*.25,Math.max(3.5*scale,D*.22),D-2*t);
  const sideSlotOpeningH=H-2*t;
  const sideSlotCenterZ=-(D/2-t-sideSlotOpeningW/2);
  const portR=Math.min((H-2*t)*.22,(D-2*t)*.18,2.7*scale);
