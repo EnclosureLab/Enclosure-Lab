@@ -519,7 +519,8 @@ function updateModel(){
  // sidePortFace() below creates the replacement side panel with a true opening.
  if(!side)panel(W/2-t/2,0,0,t,H-2*t,D);
  panel(0,0,-D/2+t/2,W-2*t,H-2*t,t,shellMat);
- // Side-slot width must stay a narrow duct opening, not consume most of the side panel.\n const portW=Math.min(D*.28,Math.max(3.0*scale,D*.16));
+ // Use the same slim 12%-to-16% slot proportions on whichever face is selected.
+ const portW=Math.min(D*.16,Math.max(2*scale,D*.12));
  const portH=Math.min((H-2*t)*.72,Math.max(3.6*scale,(H-2*t)*.50));
  const portR=Math.min((H-2*t)*.22,(D-2*t)*.18,2.7*scale);
  // The standalone size selector was removed; derive the driver size from the selected model or custom-size field. Use 12 in only as a temporary preview fallback until a custom size is entered.
@@ -667,10 +668,12 @@ function updateModel(){
     shape.holes.push(opening);
    }else modelWarnings.push("Round side-port opening does not fit inside the side panel.");
   }else{
-   sideSlotOpeningW=Math.min(portW,Math.max(0,faceWidth-2*t));
+   // Match the front-slot proportions: a narrow opening that runs nearly the full panel height.
+   sideSlotOpeningW=Math.min(Math.min(faceWidth*.16,Math.max(2*scale,faceWidth*.12)),Math.max(0,faceWidth-2*t));
+   sideSlotOpeningH=faceHeight-2*t;
    // Local panel X is mirrored by the +90 degree Y rotation; negate the center so the opening and world-space duct align.
    sideSlotCenterZ=-(faceWidth/2-t-sideSlotOpeningW/2);
-   const halfW=sideSlotOpeningW/2,halfH=portH/2;
+   const halfW=sideSlotOpeningW/2,halfH=sideSlotOpeningH/2;
    if(sideSlotCenterZ-halfW>=-faceWidth/2+t*.15&&sideSlotCenterZ+halfW<=faceWidth/2-t*.15&&halfH<=faceHeight/2-t*.15){
     const slotHole=new THREE.Path();
     slotHole.moveTo(sideSlotCenterZ-halfW,-halfH);
@@ -697,7 +700,7 @@ function slotTunnelFront(length,centerX=0,openingWidth=portW,openingHeight=portH
  function slotTunnelSide(length){
   // Build the complete duct from just outside the side skin to its inner mouth.
   // This makes the duct walls visibly meet the cutout instead of starting behind it.
-  const openingW=sideSlotOpeningW,openingH=portH,wall=t,overlap=.035;
+  const openingW=sideSlotOpeningW,openingH=sideSlotOpeningH,wall=t,overlap=.035;
   const innerH=Math.max(.1,openingH-2*wall);
   const innerW=Math.max(.1,openingW-2*wall);
   const ductLength=length+t+2*overlap;
