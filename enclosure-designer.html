@@ -621,17 +621,18 @@ function updateModel(){
     new THREE.Vector2(r*.755,r*.17)
    ];
    const cone=new THREE.Mesh(new THREE.LatheGeometry(profile,160),coneMat);
-   cone.rotation.x=Math.PI/2;cone.position.z=faceZ+r*.035;driver.add(cone);
-   // Subtle concentric pressed-cone detail and inner landing ring.
-   torus(r*.69,r*.006,faceZ+r*.183,coneInnerMat);
-   torus(r*.48,r*.005,faceZ+r*.125,coneInnerMat);
-   torus(r*.285,r*.014,faceZ+r*.06,cast);
-   // Convex dust cap with a defined rolled seam.
-   // Dust cap is added below as a plain unbranded center.
-   // Plain, unbranded dust-cap center: no logo, lettering, or decal.
+   // Recess the cone behind the high-roll rubber surround. The cone edge
+   // meets the surround's inner landing instead of sitting proud of the roll.
+   cone.rotation.x=Math.PI/2;cone.position.z=faceZ-r*.045;driver.add(cone);
+   // Subtle pressed-cone detail follows the recessed cone surface.
+   torus(r*.69,r*.006,faceZ+r*.125,coneInnerMat);
+   torus(r*.48,r*.005,faceZ+r*.075,coneInnerMat);
+   torus(r*.285,r*.014,faceZ+r*.025,cast);
+   // Plain, unbranded dust cap sits slightly forward of the cone center,
+   // while remaining visibly behind the outer rubber surround.
    const dustCap=new THREE.Mesh(new THREE.SphereGeometry(r*.205,72,48),coneInnerMat);
-   dustCap.scale.z=.48;dustCap.position.set(0,0,faceZ+r*.065);driver.add(dustCap);
-   torus(r*.207,r*.012,faceZ+r*.073,edgeMetal);
+   dustCap.scale.z=.48;dustCap.position.set(0,0,faceZ+r*.018);driver.add(dustCap);
+   torus(r*.207,r*.012,faceZ+r*.026,edgeMetal);
   }else{
    // Rear view of the same driver: one-piece cast basket and a single motor/magnet stack.
    const rimZ=faceZ+r*.12, motorZ=faceZ+r*.78, motorR=r*.39;
