@@ -884,12 +884,16 @@ function slotTunnelFront(length,centerX=0,openingWidth=frontSlotWidth,openingHei
   panel(centerX+openingWidth/2-wall/2,0,ductZ,wall,openingHeight-2*wall,length,shellMat);
  }
  function slotTunnelSide(length){
-  // Keep the side opening connected to the outer panel, but stop the inner
-  // duct wall slightly earlier so it clears the nearby front subwoofer cutout.
+  // Stop the side duct before its inner end reaches the rightmost edge
+  // of a front-mounted subwoofer cutout. Calculate clearance from actual
+  // driver size and spacing instead of trimming a fixed amount.
   const openingW=sideSlotOpeningWLive,openingH=sideSlotOpeningHLive,wall=t,overlap=.035;
   const innerH=Math.max(.1,openingH-2*wall);
   const innerW=Math.max(.1,openingW-2*wall);
-  const shortenedLength=Math.max(t*2,length-4.5*scale);
+  const rightmostDriverEdge=Math.max(...driverPositions.map(([driverX])=>driverX+wooferRadius));
+  const clearance=t*1.25;
+  const maxSafeLength=Math.max(t*2,W/2-rightmostDriverEdge-clearance);
+  const shortenedLength=Math.min(length,maxSafeLength);
   const ductLength=shortenedLength+t+2*overlap;
   const cx=W/2-t/2-shortenedLength/2,cz=-sideSlotCenterZ;
   panel(cx,openingH/2-wall/2,cz,ductLength,wall,openingW,shellMat);
@@ -1003,18 +1007,15 @@ document.querySelectorAll("input,select,textarea").forEach(el=>{el.addEventListe
 document.addEventListener("change",event=>{if(event.target.matches('input[name="finish"],input[name="boxType"]'))requestAnimationFrame(update)},true);
 document.addEventListener("input",event=>{if(event.target.matches('input[type="color"]')){requestAnimationFrame(update)}},true);$("paintColor").addEventListener("input",update);$("paintColor").addEventListener("change",update);$("wrapColor").addEventListener("input",update);$("wrapColor").addEventListener("change",update);
 $("boxForm").addEventListener("submit",function(e){e.preventDefault();const status=$("status");if(!$("model").value.trim()){status.textContent="Enter your subwoofer brand and model before adding the box.";status.classList.add("error");$("model").focus();return}if(!getSelectedSubwooferSize()){status.textContent="Enter the exact subwoofer size for this custom model.";status.classList.add("error");$("customSubwooferSize").focus();return}if($("modelWarnings").textContent.includes("does not fit")||$("modelWarnings").textContent.includes("overlaps")||$("modelWarnings").textContent.includes("cannot confirm")){status.textContent="This design needs adjustment before it can be added. Review the preview warnings.";status.classList.add("error");return}const q=config();const details="Custom subwoofer enclosure — "+q.type+" — "+q.quantity+" × "+q.size+" in ("+q.material+")";const item={name:details,category:"enclosure",price:Number(q.buildCost)||0,qty:1,weightLb:q.weightLb,configuration:q,previewImage:previewImage()};try{const cart=JSON.parse(localStorage.getItem(cartKey)||"[]");if(!Array.isArray(cart))throw new Error("Invalid cart");cart.push(item);localStorage.setItem(cartKey,JSON.stringify(cart));localStorage.setItem("enclosureLabCustomBoxConfig",JSON.stringify(q));if(JSON.parse(localStorage.getItem(cartKey)||"[]").length!==cart.length)throw new Error("Cart verification failed");status.classList.remove("error");status.textContent="Box added. Taking you to checkout…";if(window.parent&&window.parent!==window){window.parent.postMessage({type:"el-open-checkout"},location.origin)}else{window.location.href=new URL("checkout.html",location.href).href}}catch(err){status.textContent="Your browser could not save this box. Please allow site storage and try again.";status.classList.add("error")}});
-function initPageSettings(){
- const key="enclosureLabPageTheme";
- const apply=theme=>{
-  const chosen=theme==="dark"?"dark":"light";
-  document.body.classList.toggle("theme-dark",chosen==="dark");
-  document.querySelectorAll("[data-theme-choice]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.themeChoice===chosen)));
- };
- let saved="light";try{saved=localStorage.getItem(key)||"light"}catch(e){}
- apply(saved);
- window.addEventListener("storage",event=>{if(event.key===key)apply(event.newValue||"light")});
+function applyPageTheme(theme){
+ document.body.classList.toggle("theme-dark",theme==="dark");
 }
-initPageSettings();
+let initialTheme="light";try{initialTheme=localStorage.getItem("enclosureLabPageTheme")||"light"}catch(e){}
+applyPageTheme(initialTheme);
+window.addEventListener("message",event=>{
+ if(event.origin!==location.origin||!event.data||event.data.type!=="enclosure-lab-theme")return;
+ applyPageTheme(event.data.theme);
+});
 init3D();update();setupWheel('paint');setupWheel('wrap');
 function reportHeight(){if(window.parent===window)return;const body=document.body,root=document.documentElement;const h=Math.ceil(Math.max(body.scrollHeight,body.offsetHeight,root.scrollHeight,root.offsetHeight,body.getBoundingClientRect().bottom+window.scrollY));window.parent.postMessage({type:"enclosure-designer-height",height:h},location.origin)}
 const heightObserver=new ResizeObserver(()=>requestAnimationFrame(reportHeight));heightObserver.observe(document.body);heightObserver.observe(document.documentElement);new MutationObserver(()=>requestAnimationFrame(reportHeight)).observe(document.body,{childList:true,subtree:true,attributes:true});window.addEventListener("load",reportHeight);window.addEventListener("resize",reportHeight);document.addEventListener("input",()=>requestAnimationFrame(reportHeight));document.addEventListener("change",()=>requestAnimationFrame(reportHeight));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reportHeight);[100,400,900,1600].forEach(ms=>setTimeout(reportHeight,ms));
