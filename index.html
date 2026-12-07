@@ -126,6 +126,13 @@
 
 
 
+/* Single settings gear anchored to the far right of the website header. */
+.shop-header-inner{position:relative!important;padding-right:58px!important}
+.site-settings{position:absolute!important;right:0!important;top:50%!important;transform:translateY(-50%)!important;display:block!important;z-index:120!important}
+.site-settings-button{width:40px!important;height:40px!important;border-radius:50%!important;border:1px solid #dce2e8!important;background:#fff!important;color:#26323e!important;box-shadow:0 2px 8px #17202b12!important}
+.site-settings-button svg{width:18px!important;height:18px!important}
+@media(max-width:850px){.shop-header-inner{padding-right:50px!important}.site-settings{right:0!important}}
+
 /* Compact appearance settings in the main site header */
 .shop-header-inner{position:relative}
 .site-settings{position:relative;flex:0 0 auto}
@@ -141,6 +148,23 @@
 .site-theme-options button[aria-pressed=true]{background:#eaf3fb;border-color:#2876b6;color:#155c91}
 .site-settings-panel small{display:block;margin-top:10px;color:#7b8792;font-size:10px}
 @media(max-width:850px){.site-settings{margin-left:auto}.shop-header-inner{gap:10px}}
+
+/* Visitor-selected dark appearance across the main page. */
+body.theme-dark{background:#111820!important;color:#e8edf2!important;color-scheme:dark}
+body.theme-dark .shop-header{background:#151e27!important;border-color:#344250!important}
+body.theme-dark .shop-header-inner,body.theme-dark .shop-nav a{color:#e8edf2!important}
+body.theme-dark .shop-nav a[aria-current=page],body.theme-dark .shop-nav a:hover{background:#263441!important;border-color:#405160!important;color:#fff!important}
+body.theme-dark .hero{background:linear-gradient(115deg,#151e27,#111820 62%)!important}
+body.theme-dark .hero h1,body.theme-dark .hero h2,body.theme-dark .hero-copy{color:#edf2f7!important}
+body.theme-dark .hero h1 span{color:#9eacb9!important}
+body.theme-dark .hero-partners,body.theme-dark .partner-link{background:#1b2631!important;border-color:#344250!important;color:#edf2f7!important}
+body.theme-dark .partner-heading p,body.theme-dark .partner-details small,body.theme-dark .partner-note{color:#aab5c0!important}
+body.theme-dark .quote-section{background:#111820!important}
+body.theme-dark .site-settings-panel{background:#1b2631!important;border-color:#405160!important;color:#edf2f7!important}
+body.theme-dark .site-settings-panel span,body.theme-dark .site-settings-panel small{color:#aab5c0!important}
+body.theme-dark .site-theme-options button{background:#263441!important;border-color:#465563!important;color:#edf2f7!important}
+body.theme-dark .site-theme-options button[aria-pressed=true]{background:#24445c!important;border-color:#6aa8d8!important;color:#fff!important}
+body.theme-dark .site-settings-button{background:#1b2631!important;border-color:#465563!important;color:#edf2f7!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
@@ -200,7 +224,7 @@
 
 <section id="quote" class="quote-section" style="padding:56px 0;background:#f4f6f8">
   <div class="container">
-    <iframe id="enclosureDesignerFrame" src="enclosure-designer.html?embed=1&v=20261207-header-settings-slot-shorter" title="Enclosure Lab custom box order form" loading="lazy" scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:transparent;overflow:hidden"></iframe>
+    <iframe id="enclosureDesignerFrame" src="enclosure-designer.html?embed=1&v=20261207-header-gear-safe-slot" title="Enclosure Lab custom box order form" loading="lazy" scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:transparent;overflow:hidden"></iframe>
 <script>
 (()=>{
  const key="enclosureLabPageTheme",toggle=document.getElementById("siteSettingsToggle"),panel=document.getElementById("siteSettingsPanel"),frame=document.getElementById("enclosureDesignerFrame");
