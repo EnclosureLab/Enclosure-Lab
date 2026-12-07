@@ -150,7 +150,7 @@ body.theme-dark{--page:#111820;--surface:#1b2631;--surface-raised:#202d39;--line
 body.theme-dark main,body.theme-dark section{color:var(--text-dark)}
 body.theme-dark .shop-header{background:#151e27!important;border-color:#344250!important}
 body.theme-dark .shop-brand .brand-wordmark,body.theme-dark .shop-nav a,body.theme-dark .shop-cart{color:#edf2f7!important}
-body.theme-dark .shop-brand img{filter:brightness(0) invert(1)}
+body.theme-dark .shop-brand img{filter:invert(1)!important;mix-blend-mode:screen!important;background:transparent!important}
 body.theme-dark .shop-nav a[aria-current=page],body.theme-dark .shop-nav a:hover{background:#263441!important;border-color:#405160!important;color:#fff!important}
 body.theme-dark .hero{background:linear-gradient(115deg,#151e27,#111820 62%)!important}
 body.theme-dark .hero h1,body.theme-dark .hero h2,body.theme-dark .hero-copy{color:#edf2f7!important}
@@ -176,6 +176,16 @@ body.theme-dark .site-settings-button{background:transparent!important;border-co
 body.theme-dark .site-settings-button:hover{background:#263441!important}
 body.theme-dark footer{background:#151e27!important;border-color:#344250!important;color:#edf2f7!important}
 body.theme-dark footer a,body.theme-dark footer p,body.theme-dark footer small{color:#aab5c0!important}
+
+/* Prevent the selected theme from leaving white controls or a white logo tile. */
+body.theme-dark .shop-brand{background:transparent!important}
+body.theme-dark .shop-brand img{filter:invert(1)!important;mix-blend-mode:screen!important}
+body.theme-dark .shop-cart{background:#202d39!important;border-color:#465563!important;color:#edf2f7!important}
+body.theme-dark .shop-cart svg{stroke:#edf2f7!important}
+body.theme-dark .quote-section{background:#111820!important}
+body.theme-dark .quote-section>div{color:#edf2f7!important}
+body.theme-dark .site-settings-panel{background:#1b2631!important;color:#edf2f7!important}
+body.theme-dark .site-settings-panel strong{color:#edf2f7!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
@@ -235,7 +245,7 @@ body.theme-dark footer a,body.theme-dark footer p,body.theme-dark footer small{c
 
 <section id="quote" class="quote-section" style="padding:56px 0;background:#f4f6f8">
   <div class="container">
-    <iframe id="enclosureDesignerFrame" src="enclosure-designer.html?embed=1&v=20261207-segmented-theme-refresh" title="Enclosure Lab custom box order form" loading="lazy" scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:transparent;overflow:hidden"></iframe>
+    <iframe id="enclosureDesignerFrame" src="enclosure-designer.html?embed=1&v=20261207-theme-panel-persist-logo" title="Enclosure Lab custom box order form" loading="lazy" scrolling="no" style="display:block;width:100%;height:1900px;border:0;background:transparent;overflow:hidden"></iframe>
 <script>
 (()=>{
  const key="enclosureLabPageTheme",toggle=document.getElementById("siteSettingsToggle"),panel=document.getElementById("siteSettingsPanel"),frame=document.getElementById("enclosureDesignerFrame");
@@ -250,7 +260,7 @@ body.theme-dark footer a,body.theme-dark footer p,body.theme-dark footer small{c
  document.querySelectorAll("[data-site-theme]").forEach(button=>button.addEventListener("click",()=>{
   const chosen=button.dataset.siteTheme;apply(chosen);try{localStorage.setItem(key,chosen)}catch(e){}
   if(frame&&frame.contentWindow)frame.contentWindow.postMessage({type:"enclosure-lab-theme",theme:chosen},location.origin);
-  panel.hidden=true;toggle.setAttribute("aria-expanded","false");
+  toggle.setAttribute("aria-expanded","true");
  }));
  document.addEventListener("click",event=>{if(!event.target.closest(".site-settings")){panel.hidden=true;toggle.setAttribute("aria-expanded","false")}});
 })();
