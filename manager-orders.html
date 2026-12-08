@@ -63,7 +63,9 @@ input,select,textarea{max-width:100%;min-width:0}
 @media(max-width:760px){.wrap{width:calc(100% - 28px);padding:22px 0 48px}.top{display:grid;grid-template-columns:1fr;align-items:start}.toolbar{width:100%}.toolbar>*{flex:1 1 140px}.panel,.order{padding:16px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.toolbar>*{flex:1 1 100%}.stats-grid{grid-template-columns:1fr}h1{font-size:30px}}
 
-</style></head><body><main class="wrap">
+</style><link rel="stylesheet" href="theme.css?v=20261208">
+<script src="theme.js?v=20261208" defer></script>
+</head><body><main class="wrap">
 <header class="top"><div><div class="eyebrow">ENCLOSURE LAB · OWNER ONLY</div><h1>Order Manager</h1><p>Private order dashboard · Manage status, fulfillment, notes, and tracking.</p></div><div class="toolbar"><a class="back" href="https://enclosurelab.github.io/Enclosure-Lab/">← Main Website</a><button class="secondary" id="refresh" type="button">Refresh</button><button class="secondary hidden" id="signout" type="button">Sign out</button></div></header>
 <section class="panel login" id="login"><h2>Owner sign in</h2><p>Sign in with the approved owner account.</p><form id="loginForm"><label class="field">Email<input id="email" type="email" autocomplete="username" required value="lawsonhughes53@gmail.com"></label><label class="field">Password<input id="password" type="password" autocomplete="current-password" required></label><button type="submit">Sign in</button></form></section>
 <p class="status" id="status" aria-live="polite"></p><section id="ordersSection" class="hidden">
