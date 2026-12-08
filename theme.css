@@ -25,3 +25,85 @@ body.theme-dark .review-empty{background:#202d39!important;color:#edf2f7!importa
 body.theme-dark .star-rating label{color:#72808d!important}
 body.theme-dark .site-settings-button{background:#202d39!important;color:#edf2f7!important;border-color:#465563!important}
 body.theme-dark .site-settings-panel{background:#1b2631!important;color:#edf2f7!important;border-color:#465563!important}
+
+/* Final dark-mode overrides for page-specific inline styles. */
+body.theme-dark .shop-hero,
+body.theme-dark .products-hero,
+body.theme-dark .checkout-hero,
+body.theme-dark .checkout-layout,
+body.theme-dark .product-shop,
+body.theme-dark main,
+body.theme-dark .shop-main{
+  background:#111a23!important;
+  color:#edf2f7!important;
+}
+body.theme-dark .shop-hero h1,
+body.theme-dark .shop-hero .eyebrow,
+body.theme-dark .checkout-hero h1,
+body.theme-dark .checkout-hero h1 span,
+body.theme-dark .checkout-hero .eyebrow{
+  color:#edf2f7!important;
+}
+body.theme-dark .shop-hero p,
+body.theme-dark .checkout-hero p,
+body.theme-dark .checkout-hero p:last-child{
+  color:#b8c4cf!important;
+}
+body.theme-dark .checkout-card,
+body.theme-dark .summary-card,
+body.theme-dark .cart-line,
+body.theme-dark .discount-card,
+body.theme-dark .shipping-card,
+body.theme-dark .payment-card,
+body.theme-dark .order-summary,
+body.theme-dark .shop-empty,
+body.theme-dark .shop-card,
+body.theme-dark .detail-modal{
+  background:#1b2631!important;
+  color:#edf2f7!important;
+  border-color:#3b4b59!important;
+}
+body.theme-dark .checkout-card :is(h1,h2,h3,h4,p,strong,label,span,small),
+body.theme-dark .summary-card :is(h1,h2,h3,h4,p,strong,label,span,small),
+body.theme-dark .cart-line :is(strong,span,small,p){
+  color:inherit!important;
+}
+body.theme-dark .checkout-card :is(input,select,textarea),
+body.theme-dark .summary-card :is(input,select,textarea){
+  background:#111a23!important;
+  color:#edf2f7!important;
+  border-color:#465563!important;
+  color-scheme:dark;
+}
+body.theme-dark .checkout-card :is(button,.button),
+body.theme-dark .summary-card :is(button,.button){
+  background:#263746!important;
+  color:#edf2f7!important;
+  border-color:#526474!important;
+}
+/* Keep the segmented appearance selector to one visible moving thumb. */
+.site-theme-options{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+.site-theme-options:before{
+  z-index:0!important;
+  top:4px!important;bottom:4px!important;left:4px!important;
+  width:calc(50% - 4px)!important;
+  border:1px solid #8a9aaa!important;
+  border-radius:9px!important;
+  background:#fff!important;
+  box-shadow:0 1px 4px #0003!important;
+  pointer-events:none!important;
+}
+.site-theme-options:has(button[data-site-theme="dark"][aria-pressed="true"]):before{transform:translateX(100%)!important}
+.site-theme-options button,
+.site-theme-options button[aria-pressed="true"]{
+  position:relative!important;z-index:1!important;
+  background:transparent!important;
+  border:0!important;box-shadow:none!important;
+}
+.site-theme-options button{color:#65717d!important}
+.site-theme-options button[aria-pressed="true"]{color:#17202b!important}
+body.theme-dark .site-theme-options{
+  background:#111a23!important;border-color:#526474!important;
+}
+body.theme-dark .site-theme-options button{color:#c0ccd7!important}
+body.theme-dark .site-theme-options button[aria-pressed="true"]{color:#17202b!important}
