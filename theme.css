@@ -1,0 +1,27 @@
+/* Enclosure Lab shared appearance theme. Loaded on every page. */
+body.theme-dark{background:#101820!important;color:#edf2f7!important;color-scheme:dark}
+body.theme-dark :is(header,.site-header,.shop-header,.site-settings-panel,.panel,.shop-card,.detail-modal,.quote-form,.review-form,.review-card,.category-card,.partnership-card,.hero-card,.process-grid article,.form-section,.weight,.design-options,.advanced-color-picker,.color-wheel-control,.spec,.shop-footer,.shop-hero,.shop-controls,.shop-empty,.shop-tabs,.detail-gallery-main,.detail-thumb,.shop-card-media,.product-grid){background-color:#1b2631!important;color:#edf2f7!important;border-color:#3b4b59!important}
+body.theme-dark :is(section,.stats,.quote-section,.partnerships,.products-hero,.product-shop,.shop-hero,.shop-footer){background-color:#111a23!important;color:#edf2f7!important;border-color:#344250!important}
+body.theme-dark :is(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,em,li,dt,dd,legend,summary,.eyebrow,.shop-category,.shop-card-meta,.detail-description,.detail-rating,.shop-price,.shop-footer,.muted){color:inherit}
+body.theme-dark :is(p,.hero-copy,.section-heading>p,.quote-intro>p,.shop-hero p,.shop-card p,.detail-description,.detail-rating,.help,.unit,.shop-card-meta,.shop-footer,.reviews-shelf-head p){color:#b8c4cf!important}
+body.theme-dark :is(input,select,textarea,.shop-search input,.shop-sort,.detail-buy input,.form-grid input,.form-grid select,.form-grid textarea,.review-field input,.review-field select,.review-field textarea){background:#111a23!important;color:#edf2f7!important;border-color:#465563!important;color-scheme:dark}
+body.theme-dark :is(input,select,textarea)::placeholder{color:#91a0ae!important}
+body.theme-dark :is(button,.button,.nav-cta,.shop-btn,.shop-tab,.shop-cart,.shop-search button,.add-button,.reviews-controls button,.review-owner-tools button){background:#263746!important;color:#edf2f7!important;border-color:#526474!important}
+body.theme-dark :is(button,.button,.shop-btn,.shop-tab,.shop-cart):hover{background:#33495b!important;color:#fff!important}
+body.theme-dark :is(a,.shop-nav a,.shop-brand){color:#dce8f2!important}
+body.theme-dark :is(.shop-nav a:hover,.shop-nav a[aria-current=page],.shop-tab.active){background:#33495b!important;color:#fff!important;border-color:#607589!important}
+body.theme-dark .shop-cart b{background:#edf2f7!important;color:#17202b!important}
+body.theme-dark .shop-brand img{background:transparent!important;mix-blend-mode:screen}
+body.theme-dark .shop-card-media img,body.theme-dark .detail-gallery-main img{background:#111a23!important}
+body.theme-dark :is(.shop-card-bottom,.detail-specs,.detail-spec,.reviews-shelf,.shop-header,.shop-footer){border-color:#3b4b59!important}
+body.theme-dark :is(.shop-card,.detail-modal,.category-card,.panel,.quote-form,.review-form){box-shadow:0 12px 32px #0005}
+body.theme-dark .hero,body.theme-dark .products-hero{background:linear-gradient(180deg,#17232e,#101820)!important}
+body.theme-dark .hero h1 span,body.theme-dark .products-hero h1 span{color:#aab8c5!important}
+body.theme-dark .slogan-tag{color:#edf2f7!important;border-color:#c99a3d!important}
+body.theme-dark .hero-actions .button.primary{background:#263746!important;color:#edf2f7!important;border-color:#526474!important}
+body.theme-dark .box-visual,body.theme-dark .category-art{background:#0b1117!important}
+body.theme-dark .review-aside{background:#172c46!important}
+body.theme-dark .review-empty{background:#202d39!important;color:#edf2f7!important;border-color:#526474!important}
+body.theme-dark .star-rating label{color:#72808d!important}
+body.theme-dark .site-settings-button{background:#202d39!important;color:#edf2f7!important;border-color:#465563!important}
+body.theme-dark .site-settings-panel{background:#1b2631!important;color:#edf2f7!important;border-color:#465563!important}
