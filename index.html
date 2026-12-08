@@ -150,7 +150,13 @@ body.theme-dark{--page:#111820;--surface:#1b2631;--surface-raised:#202d39;--line
 body.theme-dark main,body.theme-dark section{color:var(--text-dark)}
 body.theme-dark .shop-header{background:#151e27!important;border-color:#344250!important}
 body.theme-dark .shop-brand .brand-wordmark,body.theme-dark .shop-nav a,body.theme-dark .shop-cart{color:#edf2f7!important}
-body.theme-dark .shop-brand img{filter:invert(1)!important;mix-blend-mode:screen!important;background:transparent!important}
+body.theme-dark .shop-brand img{
+  /* Source asset is already the white transparent logo for dark backgrounds. */
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  background:transparent!important;
+  opacity:1!important;
+}
 body.theme-dark .shop-nav a[aria-current=page],body.theme-dark .shop-nav a:hover{background:#263441!important;border-color:#405160!important;color:#fff!important}
 body.theme-dark .hero{background:linear-gradient(115deg,#151e27,#111820 62%)!important}
 body.theme-dark .hero h1,body.theme-dark .hero h2,body.theme-dark .hero-copy{color:#edf2f7!important}
@@ -179,7 +185,13 @@ body.theme-dark footer a,body.theme-dark footer p,body.theme-dark footer small{c
 
 /* Prevent the selected theme from leaving white controls or a white logo tile. */
 body.theme-dark .shop-brand{background:transparent!important}
-body.theme-dark .shop-brand img{filter:invert(1)!important;mix-blend-mode:screen!important}
+body.theme-dark .shop-brand img{
+  /* Source asset is already the white transparent logo for dark backgrounds. */
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  background:transparent!important;
+  opacity:1!important;
+}
 body.theme-dark .shop-cart{background:#202d39!important;border-color:#465563!important;color:#edf2f7!important}
 body.theme-dark .shop-cart svg{stroke:#edf2f7!important}
 body.theme-dark .quote-section{background:#111820!important}
@@ -205,9 +217,11 @@ body.theme-dark .hero-actions a.button.primary:hover{
   color:#fff!important;
 }
 body.theme-dark .shop-brand img{
-  filter:grayscale(1) invert(1) contrast(1.15)!important;
-  mix-blend-mode:screen!important;
+  /* Source asset is already the white transparent logo for dark backgrounds. */
+  filter:none!important;
+  mix-blend-mode:normal!important;
   background:transparent!important;
+  opacity:1!important;
 }
 body.theme-dark .shop-brand{
   background:transparent!important;
