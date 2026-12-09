@@ -107,3 +107,46 @@ body.theme-dark .site-theme-options{
 }
 body.theme-dark .site-theme-options button{color:#c0ccd7!important}
 body.theme-dark .site-theme-options button[aria-pressed="true"]{color:#17202b!important}
+
+/* Appearance selector: only the active segment gets the moving outline. */
+.site-theme-options{
+  border:1px solid #526474!important;
+  background:#111a23!important;
+  border-radius:14px!important;
+  padding:4px!important;
+}
+.site-theme-options:before{
+  z-index:0!important;
+  top:4px!important;bottom:4px!important;left:4px!important;
+  width:calc(50% - 4px)!important;
+  border:1px solid #8193a3!important;
+  border-radius:10px!important;
+  background:#34495b!important;
+  box-shadow:0 1px 4px #0005!important;
+  pointer-events:none!important;
+}
+.site-theme-options:has(button[data-site-theme="dark"][aria-pressed="true"]):before{transform:translateX(100%)!important}
+.site-theme-options button,
+body.theme-dark .site-theme-options button,
+body:not(.theme-dark) .site-theme-options button{
+  position:relative!important;z-index:1!important;
+  min-width:0!important;
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  color:#aebdca!important;
+}
+.site-theme-options button[aria-pressed="true"],
+body.theme-dark .site-theme-options button[aria-pressed="true"],
+body:not(.theme-dark) .site-theme-options button[aria-pressed="true"]{
+  color:#f2f6fa!important;
+}
+body.theme-dark .shop-brand img{
+  filter:invert(1)!important;
+  mix-blend-mode:screen!important;
+  background:transparent!important;
+}
+body.theme-dark .shop-brand{
+  color:#edf2f7!important;
+}
