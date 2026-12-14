@@ -82,6 +82,44 @@ input,select,textarea{font-size:16px}
  .nav button:hover{background:none}
  button:active,.btn:active{transform:scale(.985)}
 }
+
+/* Reliable touch navigation and safe-area handling for iOS and Android */
+:root{scroll-padding-top:12px;scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+html,body{min-height:100%;overscroll-behavior-x:none}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:650px){
+ body{padding-bottom:env(safe-area-inset-bottom)}
+ .side{position:relative;top:auto;z-index:2;padding:9px 12px 8px;border-bottom:1px solid var(--line);box-shadow:none}
+ .brand{padding:0 4px 7px}
+ .nav-label{display:none}
+ .nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;
+  padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+  background:var(--panel);border-top:1px solid var(--line);
+  box-shadow:0 -8px 24px #0003;overflow:visible;
+ }
+ .nav button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;width:100%;min-width:0;min-height:54px;margin:0;padding:5px 2px;
+  border:1px solid transparent;border-radius:10px;background:transparent;
+  color:var(--muted);font-size:10px;line-height:1.15;white-space:normal;
+  text-align:center;flex:initial;cursor:pointer;pointer-events:auto;
+ }
+ .nav button.active{background:var(--panel2);border-color:var(--line);color:var(--text)}
+ .nav .ico{display:block;width:auto;font-size:17px;line-height:1.1}
+ main{padding:16px 12px calc(94px + env(safe-area-inset-bottom))}
+ .side-note{display:none}
+ .modal-back{z-index:60}
+ .toast{z-index:70;bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){
+ .nav{padding-left:5px;padding-right:5px;gap:1px}
+ .nav button{font-size:9px}
+ .nav .ico{font-size:16px}
+}
 </style>
 </head>
 <body>
