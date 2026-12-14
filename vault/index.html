@@ -230,6 +230,6 @@ $('#goalForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new Form
 function closeContribution(){$('#contributionModal').classList.remove('show')}$('#closeContribution').onclick=closeContribution;$('#cancelContribution').onclick=closeContribution;$('#contributionModal').onclick=e=>{if(e.target.id==='contributionModal')closeContribution()};
 $('#contributionForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),g=data.goals.find(x=>x.id===Number(f.id));if(g){g.saved+=Number(f.amount);save();renderPlan();renderGoals();toast('Savings contribution added')}closeContribution();e.target.reset()};
 window.addEventListener('resize',()=>{if(currentPage==='overview')drawPeriodChart(periodEntries())});
-render();setPage('overview');
+render();setPage('overview');setInterval(()=>{if(ensureWeekRollover())render()},60000);
 </script>
 </body></html>
