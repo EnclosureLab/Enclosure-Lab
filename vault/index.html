@@ -269,7 +269,8 @@ function save(){localStorage.setItem('vaultSimpleV3',JSON.stringify(data))}
 function toast(s){let t=$('#toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2100)}
 function weekStart(date){let d=new Date(date+'T12:00:00');let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d}
 function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function ensureWeekRollover(){let current=dateKey(weekStart(today()));if(data.lastActiveWeek!==current){data.lastActiveWeek=current;data.trackingDate=today();if($('#weekPicker'))$('#weekPicker').value=today();return true}return false}\nfunction selectedDate(){return new Date(($('#weekPicker').value||today())+'T12:00:00')}
+function ensureWeekRollover(){let current=dateKey(weekStart(today()));if(data.lastActiveWeek!==current){data.lastActiveWeek=current;data.trackingDate=today();if($('#weekPicker'))$('#weekPicker').value=today();return true}return false}
+function selectedDate(){return new Date(($('#weekPicker').value||today())+'T12:00:00')}
 function selectedWeek(){return weekStart($('#weekPicker').value||today())}
 function periodBounds(){let d=selectedDate(),mode=$('#periodPicker').value;if(mode==='daily')return [dateKey(d),dateKey(d)];if(mode==='monthly'){let a=new Date(d.getFullYear(),d.getMonth(),1,12),b=new Date(d.getFullYear(),d.getMonth()+1,0,12);return [dateKey(a),dateKey(b)]}let a=weekStart(dateKey(d)),b=new Date(a);b.setDate(b.getDate()+6);return [dateKey(a),dateKey(b)]}
 function weekBounds(){let s=selectedWeek(),e=new Date(s);e.setDate(e.getDate()+6);return [dateKey(s),dateKey(e)]}
