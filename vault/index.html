@@ -133,6 +133,7 @@ body.auth-locked .app{display:none}
   <div class="small">Your money planner, synced across your devices.</div>
   <h2 id="authTitle">Sign in to Vault</h2>
   <p class="small" id="authDescription">Sign in to securely load your personal Vault data.</p>
+  <p class="small" id="signupEmailNote" style="display:none;color:var(--green)">After you create your account, check your inbox and click the confirmation link in the email from Vault before signing in. If you don't see it, check your spam or junk folder.</p>
   <form id="authForm">
    <div class="field"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" required></div>
    <div class="field"><label for="authPassword" id="authPasswordLabel">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required></div>
@@ -453,6 +454,7 @@ function setAuthMode(mode){
  authMode=mode;recoveryMode=false;
  $('#authTitle').textContent=mode==='signup'?'Create your Vault account':'Sign in to Vault';
  $('#authDescription').textContent=mode==='signup'?'Create an account to access your Vault on other devices.':'Sign in to securely load your personal Vault data.';
+ $('#signupEmailNote').style.display=mode==='signup'?'block':'none';
  $('#authSubmit').textContent=mode==='signup'?'Create account':'Sign in';
  $('#authSwitch').textContent=mode==='signup'?'Already have an account? Sign in':'Create an account';
  $('#authPasswordLabel').textContent='Password';
