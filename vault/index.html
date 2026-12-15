@@ -108,9 +108,41 @@ button{touch-action:manipulation}
  .nav{gap:3px}
  .nav button{font-size:11px;padding:8px 10px}
 }
+
+/* Supabase account access */
+body.auth-locked .app{display:none}
+.auth-screen{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 15% -10%,#1b3042 0,transparent 38%),var(--bg);overflow:auto}
+.auth-card{width:min(100%,440px);padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 24px 80px #0005}
+.auth-brand{font-size:25px;font-weight:850;margin-bottom:8px}
+.auth-card h2{margin:18px 0 5px;font-size:22px}
+.auth-card .field{margin-top:14px}
+.auth-card input{width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text)}
+.auth-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.auth-actions .btn{flex:1}
+.auth-message{min-height:22px;margin-top:12px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.auth-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+.auth-links button{border:0;background:none;color:var(--blue);padding:4px 0;font-size:13px}
+#accountButton{white-space:nowrap}
+
 </style>
 </head>
-<body>
+<body class="auth-locked">
+<div class="auth-screen" id="authScreen">
+ <div class="auth-card">
+  <div class="auth-brand"><span class="logo">V</span>vault<span style="color:var(--green)">.</span></div>
+  <div class="small">Your money planner, synced across your devices.</div>
+  <h2 id="authTitle">Sign in to Vault</h2>
+  <p class="small" id="authDescription">Sign in to securely load your personal Vault data.</p>
+  <form id="authForm">
+   <div class="field"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" required></div>
+   <div class="field"><label for="authPassword" id="authPasswordLabel">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required></div>
+   <div class="auth-actions"><button class="btn" id="authSubmit" type="submit">Sign in</button></div>
+  </form>
+  <div class="auth-links"><button id="authSwitch" type="button">Create an account</button><button id="forgotPassword" type="button">Forgot password?</button></div>
+  <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+  <div class="small">Your Vault data is private to your signed-in account. Use a strong, unique password.</div>
+ </div>
+</div>
 <div class="app">
 <aside class="side">
  <div class="brand"><span class="logo">V</span>vault<span style="color:var(--green)">.</span></div>
@@ -127,7 +159,7 @@ button{touch-action:manipulation}
 <main>
 <header class="top">
  <div><div class="eyebrow">Personal money planner</div><h1 id="pageTitle">Weekly overview</h1><p id="pageSub">A clear look at what you earn and spend.</p></div>
- <div class="actions"><select class="select" id="periodPicker" aria-label="Tracking period"><option value="daily">Daily</option><option value="weekly" selected>Weekly</option><option value="monthly">Monthly</option></select><input class="select" id="weekPicker" type="date" aria-label="Choose date"><button class="btn" id="addButton">＋ Add entry</button><button class="btn secondary" id="settingsButton" type="button">⚙ Settings</button></div>
+ <div class="actions"><select class="select" id="periodPicker" aria-label="Tracking period"><option value="daily">Daily</option><option value="weekly" selected>Weekly</option><option value="monthly">Monthly</option></select><input class="select" id="weekPicker" type="date" aria-label="Choose date"><button class="btn" id="addButton">＋ Add entry</button><button class="btn secondary" id="settingsButton" type="button">⚙ Settings</button><button class="btn secondary" id="accountButton" type="button" style="display:none">Sign out</button></div>
 </header>
 
 <section class="page active" id="overview">
@@ -282,6 +314,7 @@ button{touch-action:manipulation}
  <form id="owedPaymentForm"><input type="hidden" name="id"><div class="field"><label for="owedPaymentAmount">Amount received ($)</label><input id="owedPaymentAmount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelOwedPayment">Cancel</button><button class="btn" type="submit">Save payment</button></div></form>
 </div></div>
 <div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(n)||0);
@@ -336,7 +369,13 @@ $('#owedPaymentForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(n
 
 function renderSettings(){applyTheme();$('#notificationsEnabled').checked=!!data.settings.notifications;$('#spendingThreshold').value=data.settings.spendingThreshold;$('#goalThreshold').value=data.settings.goalThreshold;notificationStatus()}
 let currentPage='overview',contributionGoal=null,owedPaymentId=null;
-function save(){localStorage.setItem('vaultSimpleV3',JSON.stringify(data))}
+function save(){
+ localStorage.setItem('vaultSimpleV3',JSON.stringify(data));
+ if(currentUser&&cloudReady){
+  clearTimeout(cloudSaveTimer);
+  cloudSaveTimer=setTimeout(()=>pushVaultToCloud(),650);
+ }
+}
 function toast(s){let t=$('#toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2100)}
 function weekStart(date){let d=new Date(date+'T12:00:00');let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d}
 function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
@@ -398,6 +437,163 @@ $('#goalForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new Form
 function closeContribution(){$('#contributionModal').classList.remove('show')}$('#closeContribution').onclick=closeContribution;$('#cancelContribution').onclick=closeContribution;$('#contributionModal').onclick=e=>{if(e.target.id==='contributionModal')closeContribution()};
 $('#contributionForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),g=data.goals.find(x=>x.id===Number(f.id));if(g){g.saved+=Number(f.amount);save();renderPlan();renderGoals();toast('Savings contribution added')}closeContribution();e.target.reset()};
 window.addEventListener('resize',()=>{if(currentPage==='overview')drawPeriodChart(periodEntries())});
-render();setPage('overview');setInterval(()=>{if(ensureWeekRollover())render()},60000);
+
+const SUPABASE_URL='https://xzbipwzfyffgmuudqwmd.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_-V1zc06xpruclP3RNQkmlw_3Grz2jM3';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let currentUser=null,cloudReady=false,cloudSaveTimer=null,lastCloudUpdatedAt='',authMode='signin',recoveryMode=false,syncBusy=false;
+function authMessage(message,isError=false){$('#authMessage').textContent=message;$('#authMessage').style.color=isError?'var(--red)':'var(--muted)'}
+function showAuth(){
+ document.body.classList.add('auth-locked');$('#authScreen').style.display='grid';$('#accountButton').style.display='none';
+}
+function showApp(){
+ document.body.classList.remove('auth-locked');$('#authScreen').style.display='none';$('#accountButton').style.display='inline-block';
+}
+function setAuthMode(mode){
+ authMode=mode;recoveryMode=false;
+ $('#authTitle').textContent=mode==='signup'?'Create your Vault account':'Sign in to Vault';
+ $('#authDescription').textContent=mode==='signup'?'Create an account to access your Vault on other devices.':'Sign in to securely load your personal Vault data.';
+ $('#authSubmit').textContent=mode==='signup'?'Create account':'Sign in';
+ $('#authSwitch').textContent=mode==='signup'?'Already have an account? Sign in':'Create an account';
+ $('#authPasswordLabel').textContent='Password';
+ $('#authPassword').autocomplete=mode==='signup'?'new-password':'current-password';
+ $('#forgotPassword').style.display=mode==='signup'?'none':'inline-block';
+ authMessage('');
+}
+function adoptCloudData(remote){
+ data=remote&&typeof remote==='object'?remote:{};
+ if(!Array.isArray(data.entries))data.entries=[];
+ data.goals=Array.isArray(data.goals)?data.goals:[];
+ data.owedItems=Array.isArray(data.owedItems)?data.owedItems:[];
+ data.paymentSettings={venmoUsername:'',...(data.paymentSettings||{})};
+ data.goals.forEach(g=>{g.autoWeeks=g.autoWeeks||{};g.createdDate=g.createdDate||today();g.weeklyContribution=Math.max(0,Number(g.weeklyContribution)||0)});
+ data.percentages={...defaults,...(data.percentages||{})};
+ data.weeklyAllowance=Math.max(0,Number(data.weeklyAllowance)||0);
+ data.allocationMode=data.allocationMode==='dollars'?'dollars':'percent';
+ data.allocationLocks={...(data.allocationLocks||{})};
+ data.settings={theme:'dark',notifications:false,spendingThreshold:80,goalThreshold:80,...(data.settings||{})};
+ data.notificationLog=data.notificationLog||{};
+ data.dollarAmounts={...(data.dollarAmounts||{})};
+ data.periodMode=['daily','weekly','monthly'].includes(data.periodMode)?data.periodMode:'weekly';
+ data.trackingDate=typeof data.trackingDate==='string'?data.trackingDate:today();
+ normalizePercentages();
+}
+async function pushVaultToCloud(){
+ if(!currentUser||!cloudReady||syncBusy)return;
+ syncBusy=true;
+ try{
+  const {data:row,error}=await supabaseClient.from('vault_data').upsert({user_id:currentUser.id,data:data,updated_at:new Date().toISOString()},{onConflict:'user_id'}).select('updated_at').single();
+  if(error)throw error;
+  lastCloudUpdatedAt=row.updated_at||new Date().toISOString();
+ }catch(error){console.error('Vault cloud save failed:',error);toast('Cloud save failed. Your changes remain on this device; check your connection.')}
+ finally{syncBusy=false}
+}
+async function pullVaultFromCloud(){
+ if(!currentUser||!cloudReady||syncBusy||cloudSaveTimer)return;
+ syncBusy=true;
+ try{
+  const {data:row,error}=await supabaseClient.from('vault_data').select('data,updated_at').eq('user_id',currentUser.id).maybeSingle();
+  if(error)throw error;
+  if(row&&row.updated_at&&row.updated_at>lastCloudUpdatedAt){
+   adoptCloudData(row.data);localStorage.setItem('vaultSimpleV3',JSON.stringify(data));lastCloudUpdatedAt=row.updated_at;render();
+  }
+ }catch(error){console.error('Vault cloud refresh failed:',error)}
+ finally{syncBusy=false}
+}
+async function activateVaultUser(user){
+ if(currentUser?.id===user.id&&cloudReady)return;
+ currentUser=user;cloudReady=false;showApp();$('#accountButton').title=user.email||'Signed in';
+ try{
+  const {data:row,error}=await supabaseClient.from('vault_data').select('data,updated_at').eq('user_id',user.id).maybeSingle();
+  if(error)throw error;
+  const localOwner=localStorage.getItem('vaultOwnerV3');
+  if(row){
+   if(localOwner&&localOwner!==user.id){localStorage.removeItem('vaultSimpleV3');}
+   adoptCloudData(row.data);lastCloudUpdatedAt=row.updated_at||'';
+  }else{
+   if(localOwner&&localOwner!==user.id){
+    adoptCloudData(null);
+   }else{
+    // Migrate this browser's existing Vault data into the first signed-in account.
+    localStorage.setItem('vaultOwnerV3',user.id);
+   }
+  }
+  localStorage.setItem('vaultOwnerV3',user.id);
+  localStorage.setItem('vaultSimpleV3',JSON.stringify(data));
+  cloudReady=true;
+  if(!row)await pushVaultToCloud();
+  render();setPage('overview');
+  authMessage('');
+ }catch(error){
+  console.error('Vault account load failed:',error);
+  cloudReady=false;showAuth();authMessage('Could not load your Vault data. Check the database setup and try again.',true);
+ }
+}
+async function initVaultAuth(){
+ setAuthMode('signin');
+ $('#authSwitch').onclick=()=>setAuthMode(authMode==='signin'?'signup':'signin');
+ $('#authForm').onsubmit=async e=>{
+  e.preventDefault();const email=$('#authEmail').value.trim(),password=$('#authPassword').value;
+  $('#authSubmit').disabled=true;authMessage('Please wait…');
+  try{
+   if(recoveryMode){
+    const {error}=await supabaseClient.auth.updateUser({password});
+    if(error)throw error;
+    recoveryMode=false;setAuthMode('signin');authMessage('Password updated. You can now sign in.');
+   }else if(authMode==='signup'){
+    const {data:result,error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.href.split('?')[0]}});
+    if(error)throw error;
+    if(result.session){await activateVaultUser(result.user);authMessage('Your account is ready.')}
+    else authMessage('Account created. Check your email to confirm your address, then return here and sign in.');
+   }else{
+    const {data:result,error}=await supabaseClient.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    await activateVaultUser(result.user);
+   }
+  }catch(error){authMessage(error.message||'Unable to complete that request. Please try again.',true)}
+  finally{$('#authSubmit').disabled=false}
+ };
+ $('#forgotPassword').onclick=async()=>{
+  const email=$('#authEmail').value.trim();
+  if(!email){authMessage('Enter your email address first.',true);$('#authEmail').focus();return}
+  authMessage('Sending password reset email…');
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.href.split('?')[0]});
+  authMessage(error?error.message:'If an account exists for that address, a password reset email has been sent.',!!error);
+ };
+ $('#accountButton').onclick=async()=>{
+  if(!confirm('Sign out of Vault on this device? Your cloud-saved data will remain in your account.'))return;
+  $('#accountButton').disabled=true;
+  try{
+   await pushVaultToCloud();
+   const {error}=await supabaseClient.auth.signOut();if(error)throw error;
+   currentUser=null;cloudReady=false;lastCloudUpdatedAt='';
+   localStorage.removeItem('vaultSimpleV3');localStorage.removeItem('vaultOwnerV3');
+   adoptCloudData(null);showAuth();setAuthMode('signin');authMessage('You have signed out.');
+  }catch(error){toast(error.message||'Could not sign out.')}
+  finally{$('#accountButton').disabled=false}
+ };
+ supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(event==='PASSWORD_RECOVERY'){
+   recoveryMode=true;authMode='signin';showAuth();
+   $('#authTitle').textContent='Choose a new password';
+   $('#authDescription').textContent='Enter a new password for your Vault account.';
+   $('#authPasswordLabel').textContent='New password';
+   $('#authPassword').value='';$('#authPassword').autocomplete='new-password';
+   $('#authSubmit').textContent='Update password';$('#forgotPassword').style.display='none';
+   authMessage('Use at least 8 characters.');
+  }
+  if(session?.user){setTimeout(()=>activateVaultUser(session.user),0)}
+  else if(event==='SIGNED_OUT'){currentUser=null;cloudReady=false;showAuth()}
+ });
+ const {data:sessionData,error}=await supabaseClient.auth.getSession();
+ if(error){showAuth();authMessage('Unable to check your sign-in. Please refresh and try again.',true);return}
+ if(sessionData.session?.user)await activateVaultUser(sessionData.session.user);
+ else showAuth();
+ setInterval(()=>{if(currentUser&&cloudReady)pullVaultFromCloud()},15000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentUser&&cloudReady)pullVaultFromCloud()});
+}
+initVaultAuth();
+setInterval(()=>{if(currentUser&&cloudReady&&ensureWeekRollover())render()},60000);
+
 </script>
 </body></html>
