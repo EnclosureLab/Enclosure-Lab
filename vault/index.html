@@ -289,7 +289,7 @@ body.auth-locked .app{display:none}
  <div class="grid two">
   <div class="card">
    <div class="card-head"><div><h2>Appearance</h2><div class="small">Choose the look you prefer.</div></div></div>
-   <div class="setting-row"><div><strong>Light mode</strong><div class="small">Switch between the original dark theme and a brighter theme.</div></div><button class="btn secondary" id="themeToggle" type="button">Switch to light mode</button></div>
+   <div class="setting-row"><div><strong>Light mode</strong><div class="small">Switch between the original dark theme and a brighter theme.</div></div><label class="switch" aria-label="Toggle light mode"><input id="themeToggle" type="checkbox"><span class="switch-track"></span></label></div>
   </div>
   <div class="card">
    <div class="card-head"><div><h2>Notifications</h2><div class="small">Browser notifications for this device and browser.</div></div></div>
@@ -336,7 +336,7 @@ const percentKeys=['food','gas','entertainment','cash','digital','business'];
 function normalizePercentages(){let vals=percentKeys.map(k=>Math.max(0,Number(data.percentages[k])||0)),sum=vals.reduce((a,b)=>a+b,0);if(!sum){data.percentages={food:17,gas:17,entertainment:17,cash:17,digital:16,business:16};return}let used=0;percentKeys.forEach((k,i)=>{let v=i===percentKeys.length-1?100-used:Math.floor(vals[i]/sum*100);data.percentages[k]=v;used+=v})}
 normalizePercentages();
 
-function applyTheme(){document.body.classList.toggle('light-mode',data.settings.theme==='light');let b=$('#themeToggle');if(b)b.textContent=data.settings.theme==='light'?'Switch to dark mode':'Switch to light mode'}
+function applyTheme(){document.body.classList.toggle('light-mode',data.settings.theme==='light');let b=$('#themeToggle');if(b)b.checked=data.settings.theme==='light'}
 function notificationStatus(){let el=$('#notificationStatus');if(!el)return;if(!('Notification'in window)){el.textContent='This browser does not support browser notifications.';return}el.textContent=Notification.permission==='granted'?(data.settings.notifications?'Notifications are enabled on this browser.':'Browser permission is granted, but Vault alerts are turned off.'):(Notification.permission==='denied'?'Notifications are blocked in this browser. Change the browser site permissions to allow them.':'Allow notifications to request browser permission.')}
 function sendVaultNotification(key,title,body){if(!data.settings.notifications||!('Notification'in window)||Notification.permission!=='granted'||data.notificationLog[key])return;try{new Notification(title,{body,tag:key});data.notificationLog[key]=Date.now();save()}catch(e){}}
 function checkVaultAlerts(){if(!data.settings.notifications||!('Notification'in window)||Notification.permission!=='granted')return;let es=periodEntries(),plan=categoryBudgets(es),week=$('#periodPicker')?$('#periodPicker').value+'-'+periodBounds().join('-'):weekKey(selectedWeek());Object.entries(plan.budgets).forEach(([k,v])=>{let threshold=Number(data.settings.spendingThreshold)||80;if(v.budget>0&&v.used/v.budget*100>=threshold)sendVaultNotification('spend-'+week+'-'+k,'Spending limit approaching',v.name+' has reached '+Math.round(v.used/v.budget*100)+'% of its '+periodName()+' budget.')});data.goals.forEach(g=>{let pct=g.target>0?g.saved/g.target*100:0,threshold=Number(data.settings.goalThreshold)||80;if(g.saved<g.target&&pct>=threshold)sendVaultNotification('goal-'+g.id+'-'+Math.floor(pct/5),'Savings goal getting close',g.name+' is '+Math.round(pct)+'% of its target.')})}
@@ -424,7 +424,7 @@ $('#menuSettings').onclick=()=>{closeBrandMenu();setPage('settings')};
 document.addEventListener('click',e=>{if(!e.target.closest('.brand-menu-wrap'))closeBrandMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBrandMenu()});
 $('#backToOverview').onclick=()=>setPage('overview');
-$('#themeToggle').onclick=()=>{data.settings.theme=data.settings.theme==='light'?'dark':'light';save();renderSettings()};
+$('#themeToggle').onchange=()=>{data.settings.theme=$('#themeToggle').checked?'light':'dark';save();renderSettings()};
 $('#notificationsEnabled').onchange=async()=>{if($('#notificationsEnabled').checked){if(!('Notification'in window)){data.settings.notifications=false;toast('This browser does not support notifications');renderSettings();return}let permission=Notification.permission;if(permission==='default')permission=await Notification.requestPermission();data.settings.notifications=permission==='granted';if(!data.settings.notifications)toast('Notification permission was not granted')}else data.settings.notifications=false;save();renderSettings();if(data.settings.notifications)toast('Browser alerts enabled')};
 $('#spendingThreshold').onchange=()=>{data.settings.spendingThreshold=Math.max(50,Math.min(100,Number($('#spendingThreshold').value)||80));save();renderSettings()};
 $('#goalThreshold').onchange=()=>{data.settings.goalThreshold=Math.max(50,Math.min(100,Number($('#goalThreshold').value)||80));save();renderSettings()};
