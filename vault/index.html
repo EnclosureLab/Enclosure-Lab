@@ -373,7 +373,7 @@ function save(){
  localStorage.setItem('vaultSimpleV3',JSON.stringify(data));
  if(currentUser&&cloudReady){
   clearTimeout(cloudSaveTimer);
-  cloudSaveTimer=setTimeout(()=>pushVaultToCloud(),650);
+  cloudSaveTimer=setTimeout(()=>{cloudSaveTimer=null;pushVaultToCloud()},650);
  }
 }
 function toast(s){let t=$('#toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2100)}
