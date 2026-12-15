@@ -304,7 +304,7 @@ function owedBalance(item){return Math.max(0,Math.round((Number(item.amount||0)-
 function renderOwed(){
  const outstanding=data.owedItems.reduce((sum,x)=>sum+owedBalance(x),0);
  const received=data.owedItems.reduce((sum,x)=>sum+Math.max(0,Number(x.paid)||0),0);
- $('#owedOutstanding').textContent=money(outstanding);
+ $('#owedOutstanding').textContent=money(outstanding);$('#owedOutstanding').className='value '+(outstanding>0?'negative':'positive');
  $('#owedCount').textContent=data.owedItems.filter(x=>owedBalance(x)>0).length;
  $('#owedReceived').textContent=money(received);
  $('#venmoUsername').value=data.paymentSettings.venmoUsername||'';
@@ -313,7 +313,7 @@ function renderOwed(){
  $('#owedList').innerHTML=items.map(x=>{
   const balance=owedBalance(x),paid=Math.max(0,Number(x.paid)||0),status=balance<=0?'Paid':paid>0?'Partially paid':'Unpaid';
   return `<div class="goal">
-   <div class="goal-head"><div><div class="goal-title">${esc(x.person)}</div><div class="small">${esc(x.description)}${x.dueDate?' · Due '+fmtDate(x.dueDate):''}</div></div><span class="tag">${status}</span></div>
+   <div class="goal-head"><div><div class="goal-title">${esc(x.person)}</div><div class="small">${esc(x.description)}${x.dueDate?' · Due '+fmtDate(x.dueDate):''}</div></div><span class="tag ${balance<=0?'positive':'negative'}">${status}</span></div>
    <div class="quick-grid" style="margin-top:12px">
     <div class="mini"><div class="small">Original</div><div class="n">${money(x.amount)}</div></div>
     <div class="mini"><div class="small">Received</div><div class="n positive">${money(paid)}</div></div>
