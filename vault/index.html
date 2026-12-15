@@ -120,6 +120,7 @@ button{touch-action:manipulation}
   <button data-page="entries"><span class="ico">↕</span>Entries</button>
   <button data-page="plan"><span class="ico">◷</span>Weekly plan</button>
   <button data-page="goals"><span class="ico">◎</span>Savings goals</button>
+  <button data-page="owed"><span class="ico">↗</span>Money owed</button>
  </nav>
  <div class="side-note"><strong style="color:var(--text)">Simple money tracking.</strong><br>Record your money, plan your week, and work toward what you want to buy.</div>
 </aside>
@@ -212,6 +213,37 @@ button{touch-action:manipulation}
  </div>
 </section>
 
+<section class="page" id="owed">
+ <h2 class="heading">Money owed</h2><p class="desc">Keep track of money people owe you. Payments happen through Venmo; confirm them here after you receive them.</p>
+ <div class="grid three" style="margin-bottom:15px">
+  <div class="card"><div class="small">Still owed</div><div class="value positive" id="owedOutstanding">$0.00</div></div>
+  <div class="card"><div class="small">People / records</div><div class="value" id="owedCount">0</div></div>
+  <div class="card"><div class="small">Payments received</div><div class="value" id="owedReceived">$0.00</div></div>
+ </div>
+ <div class="grid two">
+  <div class="card">
+   <div class="card-head"><div><h2>Add money owed</h2><div class="small">Create a record for someone who needs to pay you back.</div></div></div>
+   <form id="owedForm" class="form-grid">
+    <div class="field"><label for="owedPerson">Person's name</label><input id="owedPerson" name="person" maxlength="70" placeholder="Name" required></div>
+    <div class="field"><label for="owedAmount">Amount owed ($)</label><input id="owedAmount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
+    <div class="field full"><label for="owedDescription">What is it for?</label><input id="owedDescription" name="description" maxlength="120" placeholder="e.g. Concert ticket" required></div>
+    <div class="field"><label for="owedDue">Due date (optional)</label><input id="owedDue" name="dueDate" type="date"></div>
+    <div class="field full"><button class="btn" type="submit">＋ Add record</button></div>
+   </form>
+  </div>
+  <div class="card">
+   <div class="card-head"><div><h2>Venmo details</h2><div class="small">Add the username people should search for in Venmo.</div></div></div>
+   <div class="field"><label for="venmoUsername">Your Venmo username</label><input id="venmoUsername" maxlength="40" autocomplete="off" placeholder="@username"></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn secondary" id="saveVenmo" type="button">Save username</button><button class="btn secondary" id="copyVenmo" type="button">Copy username</button></div>
+   <p class="small" style="margin:13px 0 0">Vault does not collect or verify payments. Share your Venmo details only with people you know, and check Venmo yourself before marking a payment received.</p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <div class="card-head"><div><h2>People who owe you</h2><div class="small">Record partial payments or mark the remaining balance as paid.</div></div></div>
+  <div id="owedList"></div>
+ </div>
+</section>
+
 <section class="page" id="settings">
  <h2 class="heading">Settings</h2><p class="desc">Personalize how Vault looks and how it reminds you about your money goals.</p>
  <div class="grid two">
@@ -245,6 +277,10 @@ button{touch-action:manipulation}
  <div class="modal-head"><h2 id="contributionTitle">Add to savings</h2><button class="close" id="closeContribution">×</button></div>
  <form id="contributionForm"><input type="hidden" name="id"><div class="field"><label>Contribution amount ($)</label><input name="amount" type="number" min=".01" step=".01" required></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelContribution">Cancel</button><button class="btn" type="submit">Add contribution</button></div></form>
 </div></div>
+<div class="modal-back" id="owedPaymentModal"><div class="modal">
+ <div class="modal-head"><h2 id="owedPaymentTitle">Record payment</h2><button class="close" id="closeOwedPayment" type="button" aria-label="Close">×</button></div>
+ <form id="owedPaymentForm"><input type="hidden" name="id"><div class="field"><label for="owedPaymentAmount">Amount received ($)</label><input id="owedPaymentAmount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelOwedPayment">Cancel</button><button class="btn" type="submit">Save payment</button></div></form>
+</div></div>
 <div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -254,7 +290,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const defaults={food:15,gas:10,entertainment:10,cash:15,digital:20,business:20};
 let data;try{data=JSON.parse(localStorage.getItem('vaultSimpleV3'))||null}catch(e){data=null}
 if(!data||!Array.isArray(data.entries))data={entries:[],goals:[],percentages:{...defaults}};
-data.goals=Array.isArray(data.goals)?data.goals:[];data.goals.forEach(g=>{g.autoWeeks=g.autoWeeks||{};g.createdDate=g.createdDate||today();g.weeklyContribution=Math.max(0,Number(g.weeklyContribution)||0)});data.percentages={...defaults,...(data.percentages||{})};data.weeklyAllowance=Math.max(0,Number(data.weeklyAllowance)||0);data.allocationMode=data.allocationMode==='dollars'?'dollars':'percent';data.allocationLocks={...(data.allocationLocks||{})};data.settings={theme:'dark',notifications:false,spendingThreshold:80,goalThreshold:80,...(data.settings||{})};data.notificationLog=data.notificationLog||{};data.dollarAmounts={...(data.dollarAmounts||{})};data.periodMode=['daily','weekly','monthly'].includes(data.periodMode)?data.periodMode:'weekly';data.trackingDate=typeof data.trackingDate==='string'?data.trackingDate:today();
+data.goals=Array.isArray(data.goals)?data.goals:[];data.owedItems=Array.isArray(data.owedItems)?data.owedItems:[];data.paymentSettings={venmoUsername:'',...(data.paymentSettings||{})};data.goals.forEach(g=>{g.autoWeeks=g.autoWeeks||{};g.createdDate=g.createdDate||today();g.weeklyContribution=Math.max(0,Number(g.weeklyContribution)||0)});data.percentages={...defaults,...(data.percentages||{})};data.weeklyAllowance=Math.max(0,Number(data.weeklyAllowance)||0);data.allocationMode=data.allocationMode==='dollars'?'dollars':'percent';data.allocationLocks={...(data.allocationLocks||{})};data.settings={theme:'dark',notifications:false,spendingThreshold:80,goalThreshold:80,...(data.settings||{})};data.notificationLog=data.notificationLog||{};data.dollarAmounts={...(data.dollarAmounts||{})};data.periodMode=['daily','weekly','monthly'].includes(data.periodMode)?data.periodMode:'weekly';data.trackingDate=typeof data.trackingDate==='string'?data.trackingDate:today();
 const percentKeys=['food','gas','entertainment','cash','digital','business'];
 function normalizePercentages(){let vals=percentKeys.map(k=>Math.max(0,Number(data.percentages[k])||0)),sum=vals.reduce((a,b)=>a+b,0);if(!sum){data.percentages={food:17,gas:17,entertainment:17,cash:17,digital:16,business:16};return}let used=0;percentKeys.forEach((k,i)=>{let v=i===percentKeys.length-1?100-used:Math.floor(vals[i]/sum*100);data.percentages[k]=v;used+=v})}
 normalizePercentages();
@@ -263,8 +299,43 @@ function applyTheme(){document.body.classList.toggle('light-mode',data.settings.
 function notificationStatus(){let el=$('#notificationStatus');if(!el)return;if(!('Notification'in window)){el.textContent='This browser does not support browser notifications.';return}el.textContent=Notification.permission==='granted'?(data.settings.notifications?'Notifications are enabled on this browser.':'Browser permission is granted, but Vault alerts are turned off.'):(Notification.permission==='denied'?'Notifications are blocked in this browser. Change the browser site permissions to allow them.':'Allow notifications to request browser permission.')}
 function sendVaultNotification(key,title,body){if(!data.settings.notifications||!('Notification'in window)||Notification.permission!=='granted'||data.notificationLog[key])return;try{new Notification(title,{body,tag:key});data.notificationLog[key]=Date.now();save()}catch(e){}}
 function checkVaultAlerts(){if(!data.settings.notifications||!('Notification'in window)||Notification.permission!=='granted')return;let es=periodEntries(),plan=categoryBudgets(es),week=$('#periodPicker')?$('#periodPicker').value+'-'+periodBounds().join('-'):weekKey(selectedWeek());Object.entries(plan.budgets).forEach(([k,v])=>{let threshold=Number(data.settings.spendingThreshold)||80;if(v.budget>0&&v.used/v.budget*100>=threshold)sendVaultNotification('spend-'+week+'-'+k,'Spending limit approaching',v.name+' has reached '+Math.round(v.used/v.budget*100)+'% of its '+periodName()+' budget.')});data.goals.forEach(g=>{let pct=g.target>0?g.saved/g.target*100:0,threshold=Number(data.settings.goalThreshold)||80;if(g.saved<g.target&&pct>=threshold)sendVaultNotification('goal-'+g.id+'-'+Math.floor(pct/5),'Savings goal getting close',g.name+' is '+Math.round(pct)+'% of its target.')})}
+
+function owedBalance(item){return Math.max(0,Math.round((Number(item.amount||0)-Number(item.paid||0))*100)/100)}
+function renderOwed(){
+ const outstanding=data.owedItems.reduce((sum,x)=>sum+owedBalance(x),0);
+ const received=data.owedItems.reduce((sum,x)=>sum+Math.max(0,Number(x.paid)||0),0);
+ $('#owedOutstanding').textContent=money(outstanding);
+ $('#owedCount').textContent=data.owedItems.filter(x=>owedBalance(x)>0).length;
+ $('#owedReceived').textContent=money(received);
+ $('#venmoUsername').value=data.paymentSettings.venmoUsername||'';
+ if(!data.owedItems.length){$('#owedList').innerHTML='<div class="empty">No one owes you money yet. Add your first record above.</div>';return}
+ const items=[...data.owedItems].sort((a,b)=>owedBalance(b)-owedBalance(a)||Number(b.createdAt||0)-Number(a.createdAt||0));
+ $('#owedList').innerHTML=items.map(x=>{
+  const balance=owedBalance(x),paid=Math.max(0,Number(x.paid)||0),status=balance<=0?'Paid':paid>0?'Partially paid':'Unpaid';
+  return `<div class="goal">
+   <div class="goal-head"><div><div class="goal-title">${esc(x.person)}</div><div class="small">${esc(x.description)}${x.dueDate?' · Due '+fmtDate(x.dueDate):''}</div></div><span class="tag">${status}</span></div>
+   <div class="quick-grid" style="margin-top:12px">
+    <div class="mini"><div class="small">Original</div><div class="n">${money(x.amount)}</div></div>
+    <div class="mini"><div class="small">Received</div><div class="n positive">${money(paid)}</div></div>
+    <div class="mini"><div class="small">Remaining</div><div class="n ${balance>0?'negative':'positive'}">${money(balance)}</div></div>
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+    ${balance>0?'<button class="btn secondary" data-owed-payment="'+x.id+'">＋ Record payment</button><button class="btn" data-owed-paid="'+x.id+'">Mark paid</button>':''}
+    <button class="btn danger" data-owed-delete="${x.id}">Delete</button>
+   </div>
+  </div>`;
+ }).join('');
+}
+function closeOwedPayment(){$('#owedPaymentModal').classList.remove('show');owedPaymentId=null}
+$('#saveVenmo').onclick=()=>{data.paymentSettings.venmoUsername=$('#venmoUsername').value.trim().replace(/^@+/,'');save();renderOwed();toast('Venmo username saved')};
+$('#copyVenmo').onclick=async()=>{let username=(data.paymentSettings.venmoUsername||'').trim();if(!username){toast('Add and save your username first');return}try{await navigator.clipboard.writeText('@'+username);toast('Venmo username copied')}catch(e){let t=document.createElement('textarea');t.value='@'+username;document.body.appendChild(t);t.select();let ok=document.execCommand('copy');t.remove();toast(ok?'Venmo username copied':'Could not copy username')}};
+$('#owedForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),amount=Math.round(Number(f.amount)*100)/100;if(!f.person.trim()||!f.description.trim()||!Number.isFinite(amount)||amount<=0){toast('Enter a name, description, and valid amount');return}data.owedItems.push({id:Date.now(),person:f.person.trim(),description:f.description.trim(),amount,paid:0,dueDate:f.dueDate||'',createdAt:Date.now()});save();e.target.reset();renderOwed();toast('Money owed record added')};
+$('#closeOwedPayment').onclick=closeOwedPayment;$('#cancelOwedPayment').onclick=closeOwedPayment;
+$('#owedPaymentModal').onclick=e=>{if(e.target.id==='owedPaymentModal')closeOwedPayment()};
+$('#owedPaymentForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),item=data.owedItems.find(x=>x.id===Number(f.id)),amount=Math.round(Number(f.amount)*100)/100;if(!item||!Number.isFinite(amount)||amount<=0){toast('Enter a valid payment amount');return}let balance=owedBalance(item);if(amount>balance+0.001){toast('Payment cannot be more than the remaining balance');return}item.paid=Math.min(Number(item.amount),Math.round((Number(item.paid||0)+amount)*100)/100);save();renderOwed();closeOwedPayment();e.target.reset();toast('Payment recorded')};
+
 function renderSettings(){applyTheme();$('#notificationsEnabled').checked=!!data.settings.notifications;$('#spendingThreshold').value=data.settings.spendingThreshold;$('#goalThreshold').value=data.settings.goalThreshold;notificationStatus()}
-let currentPage='overview',contributionGoal=null;
+let currentPage='overview',contributionGoal=null,owedPaymentId=null;
 function save(){localStorage.setItem('vaultSimpleV3',JSON.stringify(data))}
 function toast(s){let t=$('#toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2100)}
 function weekStart(date){let d=new Date(date+'T12:00:00');let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d}
@@ -297,8 +368,8 @@ function settleCompletedGoalWeeks(){let now=weekStart(today()),first=data.goals.
 function renderPlan(){let es=periodEntries();$('#goalContributionHeading').textContent=periodName(true)+' savings towards items';$('#goalContributionInputLabel').textContent=periodName(true)+' savings towards item ($)';let t=totals(es),plan=categoryBudgets(es,periodFactor()),reserved=periodSavingsRequested(),pct=percentKeys.reduce((sum,k)=>sum+Math.max(0,Number(data.percentages[k])||0),0);$('#planIncome').textContent=money(t.income);$('#goalPool').textContent=money(reserved);$('#percentTotal').textContent=data.allocationMode==='percent'?pct+'% allocated':money(percentKeys.reduce((sum,k)=>sum+Math.max(0,Number(data.dollarAmounts[k])||0),0))+' assigned';$('#percentTotal').style.color='var(--green)';renderAllocationControls(plan.base,periodFactor());let html='';percentKeys.forEach(k=>{let item=plan.budgets[k],remain=item.budget-item.used,percent=item.budget?Math.min(100,item.used/item.budget*100):0;html+=`<div class="alloc"><div><strong>${item.name}</strong><div class="small">${money(item.used)} used of ${money(item.budget)}</div></div><div class="amount ${remain<0?'negative':'positive'}">${money(remain)} left</div><div class="bar"><span class="${remain<0?'over':''}" style="width:${percent}%"></span></div></div>`});$('#allowanceList').innerHTML=html;let assigned=percentKeys.reduce((sum,k)=>sum+Math.max(0,Number(data.dollarAmounts[k])||0),0),balanced=Math.abs(assigned-plan.base)<0.02;$('#planWarning').innerHTML=data.allocationMode==='percent'?`<span class="positive">Your categories allocate 100% of ${money(plan.base)} after ${periodName()} item savings of ${money(reserved)}.</span>`:`<span class="${balanced?'positive':'warning'}">${money(assigned)} assigned of ${money(plan.base)} available after item savings.</span>`;$('#goalContribution').textContent=money(reserved)}
 function renderGoals(){let es=periodEntries();if(!data.goals.length){$('#goalList').innerHTML='<div class="empty">No savings goals yet. Create one above.</div>';$('#goalContribution').textContent=money(0);return}$('#goalList').innerHTML=data.goals.map(g=>{let pct=g.target?Math.min(100,g.saved/g.target*100):0,weekly=Math.max(0,Number(g.weeklyContribution)||0),shown=weekly*periodFactor(),remaining=Math.max(0,g.target-g.saved),periods=shown>0?Math.ceil(remaining/shown):null;return `<div class="goal"><div class="goal-head"><div><div class="goal-title">${esc(g.name)}</div><div class="small">${money(g.saved)} saved of ${money(g.target)}</div></div><strong>${Math.round(pct)}%</strong></div><div class="progress"><span style="width:${pct}%"></span></div><div class="goal-foot"><span>${money(remaining)} remaining</span><span>${g.saved>=g.target?'Goal reached':periods?`${periods} ${periodName()}${periods===1?'':'s'} left`:`Set ${periodName()} savings`}</span></div><div class="goal-contribution-row"><div class="goal-contribution-copy"><label for="weeklyGoal-${g.id}">${periodName(true)} savings towards item</label><div class="small">Your planned contribution</div></div><div class="goal-contribution-control"><input id="weeklyGoal-${g.id}" type="number" min="0" step="0.01" value="${shown.toFixed(2)}" data-goalcontribution="${g.id}" aria-label="${periodName(true)} savings contribution for ${esc(g.name)}"><span> / ${periodName().replace("ly","")}</span></div></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn secondary" data-contribute="${g.id}">＋ Add savings</button><button class="btn danger" data-goaldelete="${g.id}">Delete</button></div></div>`}).join('');$('#goalContribution').textContent=money(periodSavingsRequested())}
 function renderEntries(){let q=($('#searchEntries').value||'').toLowerCase(),type=$('#filterType').value;let items=[...periodEntries()].filter(x=>(type==='all'||x.type===type)&&[x.description,x.category,x.note].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);$('#allEntries').innerHTML=entryTable(items)}
-function render(){let rolled=ensureWeekRollover();let before=JSON.stringify(data.goals.map(g=>({id:g.id,saved:g.saved,autoWeeks:g.autoWeeks})));settleCompletedGoalWeeks();let after=JSON.stringify(data.goals.map(g=>({id:g.id,saved:g.saved,autoWeeks:g.autoWeeks})));if(rolled||before!==after)save();renderOverview();renderPlan();renderGoals();renderEntries();renderSettings();checkVaultAlerts()}
-function setPage(id){currentPage=id;$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let titles={overview:['Weekly overview','A clear look at what you earn and spend.'],entries:['Money entries','Record your income, spending, and savings transfers.'],plan:['Weekly money plan','See how much to set aside in each category.'],goals:['Savings goals','Build savings toward the things you want to buy.'],settings:['Settings','Manage your appearance and notification preferences.']};$('#pageTitle').textContent=id==='overview'?`${periodName(true)} overview`:id==='plan'?`${periodName(true)} money plan`:titles[id][0];$('#pageSub').textContent=id==='plan'?`Set category amounts for this ${periodName()} and track where your money goes.`:titles[id][1];$('#addButton').style.display=id==='entries'?'none':'inline-block';if(id==='entries')$('#entryDate').value=$('#entryDate').value||today()}
+function render(){let rolled=ensureWeekRollover();let before=JSON.stringify(data.goals.map(g=>({id:g.id,saved:g.saved,autoWeeks:g.autoWeeks})));settleCompletedGoalWeeks();let after=JSON.stringify(data.goals.map(g=>({id:g.id,saved:g.saved,autoWeeks:g.autoWeeks})));if(rolled||before!==after)save();renderOverview();renderPlan();renderGoals();renderEntries();renderOwed();renderSettings();checkVaultAlerts()}
+function setPage(id){currentPage=id;$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let titles={overview:['Weekly overview','A clear look at what you earn and spend.'],entries:['Money entries','Record your income, spending, and savings transfers.'],plan:['Weekly money plan','See how much to set aside in each category.'],goals:['Savings goals','Build savings toward the things you want to buy.'],owed:['Money owed','Track balances and record payments received through Venmo.'],settings:['Settings','Manage your appearance and notification preferences.']};$('#pageTitle').textContent=id==='overview'?`${periodName(true)} overview`:id==='plan'?`${periodName(true)} money plan`:titles[id][0];$('#pageSub').textContent=id==='plan'?`Set category amounts for this ${periodName()} and track where your money goes.`:titles[id][1];$('#addButton').style.display=(id==='entries'||id==='owed')?'none':'inline-block';if(id==='entries')$('#entryDate').value=$('#entryDate').value||today()}
 $$('.nav button').forEach(b=>{b.type='button';b.setAttribute('aria-controls',b.dataset.page);b.onclick=e=>{e.preventDefault();setPage(b.dataset.page)}});
 document.addEventListener('click',e=>{let b=e.target.closest('.nav button[data-page]');if(b){e.preventDefault();setPage(b.dataset.page)}});
 $('#settingsButton').onclick=()=>setPage('settings');$('#backToOverview').onclick=()=>setPage('overview');
@@ -317,7 +388,11 @@ $('#allocationMode').addEventListener('click',()=>{let factor=periodFactor(),bas
 
 document.addEventListener('change',e=>{let goalInput=e.target.closest('[data-goalcontribution]');if(!goalInput)return;let g=data.goals.find(x=>x.id===Number(goalInput.dataset.goalcontribution));if(g){let entered=Math.max(0,Number(goalInput.value)||0);g.weeklyContribution=entered/periodFactor();save();renderPlan();renderGoals()}});
 $('#searchEntries').oninput=renderEntries;$('#filterType').onchange=renderEntries;
-document.addEventListener('click',e=>{let del=e.target.closest('[data-delete]');if(del){let id=Number(del.dataset.delete);data.entries=data.entries.filter(x=>x.id!==id);save();render();toast('Entry deleted');return}let con=e.target.closest('[data-contribute]');if(con){contributionGoal=Number(con.dataset.contribute);let g=data.goals.find(x=>x.id===contributionGoal);$('#contributionTitle').textContent='Add savings to '+g.name;$('#contributionForm').elements.id.value=g.id;$('#contributionModal').classList.add('show');return}let gd=e.target.closest('[data-goaldelete]');if(gd&&confirm('Delete this savings goal?')){data.goals=data.goals.filter(x=>x.id!==Number(gd.dataset.goaldelete));save();renderGoals();toast('Goal deleted')}});
+document.addEventListener('click',e=>{
+ let payment=e.target.closest('[data-owed-payment]');if(payment){let item=data.owedItems.find(x=>x.id===Number(payment.dataset.owedPayment));if(item){owedPaymentId=item.id;$('#owedPaymentTitle').textContent='Record payment from '+item.person;$('#owedPaymentForm').elements.id.value=item.id;$('#owedPaymentAmount').value=owedBalance(item).toFixed(2);$('#owedPaymentModal').classList.add('show')}return}
+ let mark=e.target.closest('[data-owed-paid]');if(mark){let item=data.owedItems.find(x=>x.id===Number(mark.dataset.owedPaid));if(item&&confirm('Mark the remaining '+money(owedBalance(item))+' as received from '+item.person+'? Only confirm after you see the payment in Venmo.')){item.paid=Number(item.amount);save();renderOwed();toast('Record marked paid')}return}
+ let removeOwed=e.target.closest('[data-owed-delete]');if(removeOwed){let item=data.owedItems.find(x=>x.id===Number(removeOwed.dataset.owedDelete));if(item&&confirm('Delete this money owed record?')){data.owedItems=data.owedItems.filter(x=>x.id!==item.id);save();renderOwed();toast('Record deleted')}return}
+ let del=e.target.closest('[data-delete]');if(del){let id=Number(del.dataset.delete);data.entries=data.entries.filter(x=>x.id!==id);save();render();toast('Entry deleted');return}let con=e.target.closest('[data-contribute]');if(con){contributionGoal=Number(con.dataset.contribute);let g=data.goals.find(x=>x.id===contributionGoal);$('#contributionTitle').textContent='Add savings to '+g.name;$('#contributionForm').elements.id.value=g.id;$('#contributionModal').classList.add('show');return}let gd=e.target.closest('[data-goaldelete]');if(gd&&confirm('Delete this savings goal?')){data.goals=data.goals.filter(x=>x.id!==Number(gd.dataset.goaldelete));save();renderGoals();toast('Goal deleted')}});
 $('#goalTarget').oninput=()=>{$('#goalTargetManual').value=$('#goalTarget').value;$('#goalTargetDisplay').textContent=money($('#goalTarget').value)};$('#goalTargetManual').oninput=()=>{let v=Math.max(0,Math.min(10000,Number($('#goalTargetManual').value)||0));$('#goalTarget').value=Math.round(v);$('#goalTargetDisplay').textContent=money(v)};
 $('#goalForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),target=Number(f.target);if(target<=0){toast('Move the target price slider above $0');return}data.goals.push({id:Date.now(),name:f.name.trim(),target,saved:Math.min(target,Number(f.saved)||0),weeklyContribution:Math.max(0,Number(f.weeklyContribution)||0)/periodFactor(),createdDate:today(),autoWeeks:{}});save();e.target.reset();e.target.elements.saved.value=0;$('#goalTargetDisplay').textContent=money(0);$('#goalTarget').value=0;$('#goalTargetManual').value=0;renderPlan();renderGoals();toast('Savings goal created')};
 function closeContribution(){$('#contributionModal').classList.remove('show')}$('#closeContribution').onclick=closeContribution;$('#cancelContribution').onclick=closeContribution;$('#contributionModal').onclick=e=>{if(e.target.id==='contributionModal')closeContribution()};
