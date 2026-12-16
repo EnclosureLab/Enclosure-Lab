@@ -220,8 +220,15 @@ body.auth-locked .app{display:none}
 
 <section class="page" id="plan">
  <h2 class="heading">Spendability</h2><p class="desc">Your suggested amounts are calculated from the selected period's income. Change the percentages whenever you need.</p>
+ <div class="grid two" style="margin-bottom:15px"><div class="card"><div class="small" id="planIncomeLabel">Income this week</div><div class="value positive" id="planIncome">$0.00</div></div><div class="card"><div class="small" id="goalPoolLabel">Weekly savings towards items</div><div class="value positive" id="goalPool">$0.00</div></div></div>
+ <div class="card" style="margin-bottom:15px">
+  <div class="card-head"><div><h2 id="allocationHeading">Set your weekly percentages</h2><div class="small" id="allocationHelp">Change a category and the unlocked categories adjust to keep the plan balanced.</div></div><div class="allocation-head-actions"><span class="tag" id="percentTotal">100% allocated</span><button class="btn secondary" id="allocationMode" type="button">Switch to $ amounts</button></div></div>
+  <div class="split-fields" id="allocationFields"></div>
+  <p class="small" style="margin:12px 0 0">Your item savings contributions are set on the Savings Goals page first. The remaining income is split across these six categories. Unlocked categories adjust to keep the full amount allocated.</p>
+ </div>
+
  <div class="card" id="allowanceCard" style="margin-top:15px">
-  <div class="card-head"><div><h2>Allowance tracker</h2><div class="small" id="allowancePeriodCaption">Expected allowance for this week</div></div><button class="btn secondary" id="addAllowanceButton" type="button">＋ Add allowance</button></div>
+  <div class="card-head"><div><h2>Money tracking</h2><div class="small" id="allowancePeriodCaption">Expected allowance for this week</div></div><button class="btn secondary" id="addAllowanceButton" type="button">＋ Add allowance</button></div>
   <div class="quick-grid" style="margin-bottom:14px">
    <div class="mini"><div class="small">Expected</div><div class="n positive" id="allowanceExpected">$0.00</div></div>
    <div class="mini"><div class="small">Received this cycle</div><div class="n" id="allowanceReceived">$0.00</div></div>
@@ -230,17 +237,8 @@ body.auth-locked .app{display:none}
   <div id="allowanceSourcesList"><div class="empty">No allowances added yet. Add the people who give you an allowance.</div></div>
   <p class="small" style="margin:12px 0 0">Amounts change with the Daily, Weekly, or Monthly view. Mark each current payment received here; allowance records stay separate from manually entered income.</p>
  </div>
- <div class="grid two" style="margin-bottom:15px"><div class="card"><div class="small" id="planIncomeLabel">Income this week</div><div class="value positive" id="planIncome">$0.00</div></div><div class="card"><div class="small" id="goalPoolLabel">Weekly savings towards items</div><div class="value positive" id="goalPool">$0.00</div></div></div>
- <div class="card" style="margin-bottom:15px">
-  <div class="card-head"><div><h2 id="allocationHeading">Set your weekly percentages</h2><div class="small" id="allocationHelp">Change a category and the unlocked categories adjust to keep the plan balanced.</div></div><div class="allocation-head-actions"><span class="tag" id="percentTotal">100% allocated</span><button class="btn secondary" id="allocationMode" type="button">Switch to $ amounts</button></div></div>
-  <div class="split-fields" id="allocationFields"></div>
-  <p class="small" style="margin:12px 0 0">Your item savings contributions are set on the Savings Goals page first. The remaining income is split across these six categories. Unlocked categories adjust to keep the full amount allocated.</p>
- </div>
- <div class="card">
-  <div class="card-head"><div><h2 id="categoryBudgetHeading">Your weekly category budgets</h2><div class="small">Actual spending and transfers are subtracted from each category.</div></div></div>
-  <div id="allowanceList"></div>
-  <div id="planWarning" class="small"></div>
- </div>
+ <div><div id="allowanceList"></div>
+  <div id="planWarning" class="small"></div></div>
 </section>
 
 <section class="page" id="goals">
