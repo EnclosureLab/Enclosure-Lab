@@ -409,25 +409,7 @@ function selectedWeek(){return weekStart($('#weekPicker').value||today())}
 function periodBounds(){let d=selectedDate(),mode=$('#periodPicker').value;if(mode==='daily')return [dateKey(d),dateKey(d)];if(mode==='monthly'){let a=new Date(d.getFullYear(),d.getMonth(),1,12),b=new Date(d.getFullYear(),d.getMonth()+1,0,12);return [dateKey(a),dateKey(b)]}let a=weekStart(dateKey(d)),b=new Date(a);b.setDate(b.getDate()+6);return [dateKey(a),dateKey(b)]}
 function weekBounds(){let s=selectedWeek(),e=new Date(s);e.setDate(e.getDate()+6);return [dateKey(s),dateKey(e)]}
 function weekEntries(){let [a,b]=weekBounds();return data.entries.filter(x=>x.date>=a&&x.date<=b)}
-function periodEntriesForRange(a,b){
- const monthlyPayments=data.entries.filter(x=>{
-  if(!x.allowanceSourceId||!x.allowancePeriodKey||!/^\\d{4}-\\d{2}$/.test(String(x.allowancePeriodKey)))return false;
-  const source=data.allowances.find(y=>String(y.id)===String(x.allowanceSourceId));
-  return (x.allowanceFrequency||source?.frequency)==='monthly';
- });
- const monthlyIds=new Set(monthlyPayments.map(x=>String(x.id)));
- const entries=data.entries.filter(x=>x.date>=a&&x.date<=b&&!monthlyIds.has(String(x.id)));
- monthlyPayments.forEach(payment=>{
-  const month=payment.allowancePeriodKey,monthStart=month+'-01',parts=month.split('-').map(Number),monthDays=new Date(parts[0],parts[1],0).getDate();
-  const monthEnd=month+'-'+String(monthDays).padStart(2,'0'),overlapStart=a>monthStart?a:monthStart,overlapEnd=b<monthEnd?b:monthEnd;
-  if(overlapStart>overlapEnd)return;
-  const overlapDays=Math.round((new Date(overlapEnd+'T12:00:00')-new Date(overlapStart+'T12:00:00'))/86400000)+1;
-  const amount=Math.round((Number(payment.amount)||0)*overlapDays/monthDays*100)/100;
-  if(amount>0)entries.push({...payment,id:String(payment.id)+'-allocation-'+a+'-'+b,date:a,amount,description:(payment.description||'Allowance')+' (allocated to period'});
- });
- return entries;
-}
-function periodEntries(){let [a,b]=periodBounds();return periodEntriesForRange(a,b)}
+function periodEntries(){let [a,b]=periodBounds();return data.entries.filter(x=>x.date>=a&&x.date<=b)}
 function periodFactor(){return $('#periodPicker').value==='daily'?1/7:$('#periodPicker').value==='monthly'?12/52:1}
 function periodName(cap=false){let v=$('#periodPicker').value;return cap?v[0].toUpperCase()+v.slice(1):v}
 function periodSavingsRequested(){return weeklySavingsRequested()*periodFactor()}
@@ -489,11 +471,25 @@ document.addEventListener('click',e=>{if(!e.target.closest('.brand-menu-wrap'))c
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBrandMenu()});
 $('#backToOverview').onclick=()=>setPage('overview');
 $('#addAllowanceButton').onclick=()=>{if(data.allowances.length>=3){toast('You can add up to three allowance sources');return}openAllowanceModal()};
-$('#undoAllowanceButton').onclick=()=>{const [start,end]=periodBounds();const latest=data.entries.filter(x=>x.allowanceSourceId&&x.date>=start&&x.date<=end).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];if(!latest){toast('No received allowance payment to undo in this period');return}const source=data.allowances.find(a=>String(a.id)===String(latest.allowanceSourceId));if(!confirm('Undo the received allowance payment'+(source?' from '+source.name:'')+' for '+money(latest.amount)+'? This removes that allowance income entry and marks it pending again.'))return;data.entries=data.entries.filter(x=>x.id!==latest.id);if(source&&latest.allowancePeriodKey&&source.receivedPeriods)delete source.receivedPeriods[latest.allowancePeriodKey];save();render();toast('Allowance payment returned to pending')};
+$('#undoAllowanceButton').onclick=()=>{const latest=data.entries.filter(x=>x.allowanceSourceId&&x.allowancePeriodKey).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];if(!latest){toast('No received allowance payment to undo');return}const source=data.allowances.find(a=>String(a.id)===String(latest.allowanceSourceId)),key=latest.allowancePeriodKey,group=data.entries.filter(x=>String(x.allowanceSourceId)===String(latest.allowanceSourceId)&&String(x.allowancePeriodKey)===String(key)),total=group.reduce((sum,x)=>sum+(Number(x.amount)||0),0);if(!confirm('Undo the '+money(total)+' allowance payment'+(source?' from '+source.name:'')+'? All of its scheduled income entries will be removed.'))return;data.entries=data.entries.filter(x=>!(String(x.allowanceSourceId)===String(latest.allowanceSourceId)&&String(x.allowancePeriodKey)===String(key)));if(source&&source.receivedPeriods)delete source.receivedPeriods[key];save();render();toast('Allowance payment returned to pending')};
 $('#closeAllowance').onclick=closeAllowanceModal;$('#cancelAllowance').onclick=closeAllowanceModal;
 $('#allowanceModal').onclick=e=>{if(e.target.id==='allowanceModal')closeAllowanceModal()};
 $('#allowanceForm').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),amount=Math.round(Number(f.amount)*100)/100,name=f.name.trim();if(!name||!Number.isFinite(amount)||amount<=0){toast('Enter a name and a valid amount');return}const wasEditing=!!editingAllowanceId;if(wasEditing){const a=data.allowances.find(x=>String(x.id)===String(editingAllowanceId));if(a){a.name=name;a.amount=amount;a.frequency=f.frequency}}else{if(data.allowances.length>=3){toast('You can add up to three allowance sources');return}data.allowances.push({id:'allowance-'+Date.now(),name,amount,frequency:f.frequency,receivedPeriods:{}})}save();closeAllowanceModal();renderAllowances();toast(wasEditing?'Allowance updated':'Allowance added')};
-document.addEventListener('change',e=>{const cb=e.target.closest('[data-allowance-received]');if(!cb)return;const a=data.allowances.find(x=>String(x.id)===cb.dataset.allowanceReceived);if(!a)return;const key=cb.dataset.allowanceCycle,paidDate=cb.dataset.allowanceDate;a.receivedPeriods=a.receivedPeriods||{};const existing=a.receivedPeriods[key];if(cb.checked&&!existing){const entryId='allowance-entry-'+a.id+'-'+key;a.receivedPeriods[key]={entryId};data.entries=data.entries.filter(x=>!(x.allowanceSourceId===a.id&&x.allowancePeriodKey===key));data.entries.push({id:entryId,type:'income',amount:Math.round(Number(a.amount)*100)/100,category:'Other income',date:paidDate,description:a.name+' allowance',note:'Recorded from the Vault allowance tracker',allowanceSourceId:a.id,allowancePeriodKey:key,allowanceFrequency:a.frequency||'weekly'})}else if(!cb.checked&&existing){data.entries=data.entries.filter(x=>!(x.allowanceSourceId===a.id&&x.allowancePeriodKey===key));delete a.receivedPeriods[key]}save();render();toast(cb.checked?'Allowance payment recorded as income':'Allowance payment unchecked')});
+document.addEventListener('change',e=>{
+ const cb=e.target.closest('[data-allowance-received]');if(!cb)return;
+ const a=data.allowances.find(x=>String(x.id)===cb.dataset.allowanceReceived);if(!a)return;
+ const key=cb.dataset.allowanceCycle,paidDate=cb.dataset.allowanceDate,freq=a.frequency||'weekly';
+ a.receivedPeriods=a.receivedPeriods||{};const existing=a.receivedPeriods[key];
+ if(cb.checked&&!existing){
+  const ids=[];
+  if(freq==='monthly'){
+   const [year,month]=key.split('-').map(Number),days=new Date(year,month,0).getDate(),total=Math.round(Math.max(0,Number(a.amount)||0)*100),base=Math.floor(total/days);let remainder=total-base*days;
+   for(let day=1;day<=days;day++){const cents=base+(remainder>0?1:0);if(remainder>0)remainder--;if(!cents)continue;const date=key+'-'+String(day).padStart(2,'0'),id='allowance-entry-'+a.id+'-'+key+'-'+day;ids.push(id);data.entries=data.entries.filter(x=>String(x.id)!==String(id));data.entries.push({id,type:'income',amount:cents/100,category:'Other income',date,description:a.name+' allowance',note:'Daily share of monthly allowance',allowanceSourceId:a.id,allowancePeriodKey:key,allowanceFrequency:'monthly',allowanceEntryGroup:key})}
+  }else{const id='allowance-entry-'+a.id+'-'+key;ids.push(id);data.entries=data.entries.filter(x=>String(x.id)!==String(id));data.entries.push({id,type:'income',amount:Math.round(Number(a.amount)*100)/100,category:'Other income',date:paidDate,description:a.name+' allowance',note:'Recorded from the Vault allowance tracker',allowanceSourceId:a.id,allowancePeriodKey:key,allowanceFrequency:freq,allowanceEntryGroup:key})}
+  a.receivedPeriods[key]={entryId:ids[0]||null,entryIds:ids};
+ }else if(!cb.checked&&existing){const ids=new Set(existing.entryIds||[existing.entryId].filter(Boolean));data.entries=data.entries.filter(x=>!(String(x.allowanceSourceId)===String(a.id)&&String(x.allowancePeriodKey)===String(key))&&!ids.has(String(x.id)));delete a.receivedPeriods[key]}
+ save();render();toast(cb.checked?'Allowance recorded as income across its scheduled periods':'Allowance payment unchecked')
+});
 document.addEventListener('click',e=>{const edit=e.target.closest('[data-allowance-edit]');if(edit){openAllowanceModal(edit.dataset.allowanceEdit);return}const del=e.target.closest('[data-allowance-delete]');if(del){const a=data.allowances.find(x=>String(x.id)===del.dataset.allowanceDelete);if(a&&confirm('Delete the allowance from '+a.name+'?')){data.allowances=data.allowances.filter(x=>String(x.id)!==String(a.id));save();renderAllowances();toast('Allowance deleted')}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAllowanceModal()});
 $('#themeToggle').onchange=()=>{data.settings.theme=$('#themeToggle').checked?'light':'dark';save();renderSettings()};
