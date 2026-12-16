@@ -208,6 +208,7 @@ body.auth-locked .app{display:none}
    <div class="field"><label>Date</label><input name="date" id="entryDate" type="date" required></div>
    <div class="field full"><label>Description</label><input name="description" placeholder="What was the money for?" required></div>
    <div class="field full"><label>Optional note</label><input name="note" placeholder="Add a note if needed"></div>
+    <div class="field full" id="entryDebtOptions" style="display:none;border:1px solid var(--line);border-radius:12px;padding:12px"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="linkDebt" id="entryLinkDebt" value="yes" style="width:auto"> Link this purchase to money owed</label><div id="entryDebtFields" style="display:none;margin-top:12px" class="form-grid"><div class="field"><label for="entryDebtDirection">Who owes the money?</label><select id="entryDebtDirection" name="debtDirection"><option value="toMe">They owe me</option><option value="iOwe">I owe them</option></select></div><div class="field"><label for="entryDebtPerson">Person name</label><input id="entryDebtPerson" name="debtPerson" maxlength="70" placeholder="Name"></div><div class="field full"><div class="small">Recording a payment reduces the linked entry amount until it reaches $0.</div></div></div></div>
    <div class="field full"><button class="btn" type="submit">Save entry</button></div>
   </form>
  </div>
@@ -266,17 +267,13 @@ body.auth-locked .app{display:none}
 </section>
 
 <section class="page" id="owed">
- <h2 class="heading">Owe someone?</h2><p class="desc">Keep track of money people owe you. Payments happen through Venmo; confirm them here after you receive them.</p>
- <div class="grid three" style="margin-bottom:15px">
-  <div class="card"><div class="small">Still owed</div><div class="value positive" id="owedOutstanding">$0.00</div></div>
-  <div class="card"><div class="small">People / records</div><div class="value" id="owedCount">0</div></div>
-  <div class="card"><div class="small">Payments received</div><div class="value" id="owedReceived">$0.00</div></div>
- </div>
+ <h2 class="heading">Money owed</h2><p class="desc">Track money people owe you and money you owe others. Record payments to keep each balance up to date.</p>
+ <div class="grid three" style="margin-bottom:15px"><div class="card"><div class="small">Owed to me</div><div class="value positive" id="owedOutstanding">$0.00</div></div><div class="card"><div class="small">I owe</div><div class="value negative" id="iOweOutstanding">$0.00</div></div><div class="card"><div class="small">Open records</div><div class="value" id="owedCount">0</div></div></div>
  <div class="grid two">
   <div class="card">
-   <div class="card-head"><div><h2>Add money owed</h2><div class="small">Create a record for someone who needs to pay you back.</div></div></div>
+   <div class="card-head"><div><h2>Add a money owed record</h2><div class="small">Choose whether they owe you or you owe them.</div></div></div>
    <form id="owedForm" class="form-grid">
-    <div class="field"><label for="owedPerson">Person's name</label><input id="owedPerson" name="person" maxlength="70" placeholder="Name" required></div>
+    <div class="field"><label for="owedDirection">Who owes the money?</label><select id="owedDirection" name="direction"><option value="toMe">They owe me</option><option value="iOwe">I owe them</option></select></div><div class="field"><label for="owedPerson">Person's name</label><input id="owedPerson" name="person" maxlength="70" placeholder="Name" required></div>
     <div class="field"><label for="owedAmount">Amount owed ($)</label><input id="owedAmount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
     <div class="field full"><label for="owedDescription">What is it for?</label><input id="owedDescription" name="description" maxlength="120" placeholder="e.g. Concert ticket" required></div>
     <div class="field"><label for="owedDue">Due date (optional)</label><input id="owedDue" name="dueDate" type="date"></div>
@@ -291,9 +288,10 @@ body.auth-locked .app{display:none}
   </div>
  </div>
  <div class="card" style="margin-top:15px">
-  <div class="card-head"><div><h2>People who owe you</h2><div class="small">Record partial payments or mark the remaining balance as paid.</div></div></div>
+  <div class="card-head"><div><h2>Owed to me</h2><div class="small">Record payments you receive. Fully paid records stay here.</div></div></div>
   <div id="owedList"></div>
  </div>
+ <div class="card" style="margin-top:15px"><div class="card-head"><div><h2>I owe</h2><div class="small">Record repayments you make. Fully repaid records stay here.</div></div></div><div id="iOweList"></div></div>
 </section>
 
 <section class="page" id="settings">
@@ -343,7 +341,7 @@ body.auth-locked .app{display:none}
 </div></div>
 <div class="modal-back" id="owedPaymentModal"><div class="modal">
  <div class="modal-head"><h2 id="owedPaymentTitle">Record payment</h2><button class="close" id="closeOwedPayment" type="button" aria-label="Close">×</button></div>
- <form id="owedPaymentForm"><input type="hidden" name="id"><div class="field"><label for="owedPaymentAmount">Amount received ($)</label><input id="owedPaymentAmount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelOwedPayment">Cancel</button><button class="btn" type="submit">Save payment</button></div></form>
+ <form id="owedPaymentForm"><input type="hidden" name="id"><div class="field"><label for="owedPaymentAmount" id="owedPaymentAmountLabel">Payment amount ($)</label><input id="owedPaymentAmount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelOwedPayment">Cancel</button><button class="btn" type="submit">Save payment</button></div></form>
 </div></div>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
