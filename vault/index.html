@@ -439,7 +439,13 @@ function renderAllowances(){
    return '<label style="display:inline-flex;align-items:center;gap:7px;margin:7px 12px 0 0;font-size:12px;cursor:pointer"><input type="checkbox" data-allowance-received="'+esc(a.id)+'" data-allowance-cycle="'+esc(c.key)+'" data-allowance-date="'+esc(c.date)+'" '+(done?'checked':'')+' style="width:19px;height:19px;accent-color:var(--green)"> '+esc(c.label)+(done?' · Paid':'')+'</label>'
   }).join('');
   const history=data.entries.filter(x=>String(x.allowanceSourceId)===String(a.id)).sort((x,y)=>String(y.date).localeCompare(String(x.date)));
-  const historyHtml=history.length?'<div style="margin-top:12px"><div class="small" style="font-weight:700;margin-bottom:5px">Payment record</div>'+history.map(x=>'<div class="row-between" style="padding:5px 0;border-top:1px solid var(--line)"><span class="small">'+esc(fmtDate(x.date))+' · '+esc(x.description||'Allowance')+'</span><strong class="positive">'+money(x.amount)+' · Paid</strong></div>').join('')+'</div>':'<div class="small" style="margin-top:10px">No payments recorded yet.</div>';
+  const weeklyHistory=Object.values(history.reduce((groups,x)=>{
+   const week=dateKey(weekStart(x.date));
+   if(!groups[week])groups[week]={week,amount:0,count:0};
+   groups[week].amount+=Number(x.amount)||0;groups[week].count++;
+   return groups;
+  },{})).sort((x,y)=>y.week.localeCompare(x.week));
+  const historyHtml=weeklyHistory.length?'<div style="margin-top:12px"><div class="small" style="font-weight:700;margin-bottom:5px">Payment record by week</div>'+weeklyHistory.map(w=>'<div class="row-between" style="padding:7px 0;border-top:1px solid var(--line)"><span class="small">Week of '+esc(fmtDate(w.week))+' · '+w.count+' '+(w.count===1?'entry':'daily entries')+'</span><strong class="positive">'+money(Math.round(w.amount*100)/100)+' · Paid</strong></div>').join('')+'</div>':'<div class="small" style="margin-top:10px">No payments recorded yet.</div>';
   return '<div class="goal"><div class="goal-head"><div><div class="goal-title">'+esc(a.name)+'</div><div class="small">Source amount: '+money(a.amount)+' / '+esc(a.frequency||'weekly')+'</div></div><div style="text-align:right"><strong class="positive">'+money(amount)+' / '+mode+'</strong><div class="small">Expected this '+mode+'</div></div></div><div class="small" style="margin-top:9px">Mark each payment when it arrives:</div><div>'+checks+'</div>'+historyHtml+'<div style="display:flex;gap:7px;margin-top:12px"><button type="button" class="btn secondary" data-allowance-edit="'+esc(a.id)+'">Edit</button><button type="button" class="btn danger" data-allowance-delete="'+esc(a.id)+'">Delete</button></div></div>'
  }).join('');
 }
