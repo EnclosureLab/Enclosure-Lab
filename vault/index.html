@@ -373,7 +373,6 @@ function renderOwed(){
  $('#owedOutstanding').textContent=money(mineBalance);
  $('#iOweOutstanding').textContent=money(theirBalance);
  $('#owedCount').textContent=data.owedItems.filter(x=>owedBalance(x)>0).length;
- $('#owedReceived').textContent=money(mine.reduce((a,x)=>a+Math.max(0,Number(x.paid)||0),0));
  $('#venmoUsername').value=data.paymentSettings.venmoUsername||'';
  function list(items,target,empty,kind){
   if(!items.length){$(target).innerHTML='<div class="empty">'+empty+'</div>';return}
