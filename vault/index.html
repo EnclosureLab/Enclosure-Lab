@@ -572,7 +572,8 @@ function adoptCloudData(remote){
  data.allocationMode=data.allocationMode==='dollars'?'dollars':'percent';
  data.allocationLocks={...(data.allocationLocks||{})};
  data.settings={theme:'dark',notifications:false,spendingThreshold:80,goalThreshold:80,...(data.settings||{})};
- data.notificationLog=data.notificationLog||{};
+ data.notificationLog=data.notificationLog&&typeof data.notificationLog==='object'?data.notificationLog:{};
+ data.cashSavingsWeeks=data.cashSavingsWeeks&&typeof data.cashSavingsWeeks==='object'&&!Array.isArray(data.cashSavingsWeeks)?data.cashSavingsWeeks:{};
  data.dollarAmounts={...(data.dollarAmounts||{})};
  data.periodMode=['daily','weekly','monthly'].includes(data.periodMode)?data.periodMode:'weekly';
  data.trackingDate=typeof data.trackingDate==='string'?data.trackingDate:today();
