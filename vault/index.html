@@ -577,7 +577,7 @@ async function activateVaultUser(user){
   authMessage('');
  }catch(error){
   console.error('Vault account load failed:',error);
-  cloudReady=false;showAuth();authMessage('Could not load your Vault data. Check the database setup and try again.',true);
+  cloudReady=false;showAuth();const detail=error?.message||error?.details||error?.hint||'Unknown database error';const code=error?.code?' ('+error.code+')':'';console.error('Vault data load diagnostic:',{message:detail,code:error?.code,details:error?.details,hint:error?.hint,status:error?.status});authMessage('Sign-in worked, but Vault could not load your saved data: '+detail+code,true);
  }
 }
 async function initVaultAuth(){
