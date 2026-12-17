@@ -196,6 +196,27 @@
  }
  .price-options .slider-tier{pointer-events:none}
 }
+
+/* Pricing scale indicators and responsive range controls */
+.price-options{min-width:0;overflow:hidden}
+.price-options .service-slider{display:block;width:100%;max-width:100%;min-width:0;margin:10px 0 12px;min-height:30px;cursor:pointer;accent-color:var(--green);touch-action:pan-y}
+.slider-tier{--tier-index:1;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px 0 12px;padding:4px;border:1px solid var(--line);border-radius:999px;background:#edf3f0;isolation:isolate}
+.slider-tier-indicator{position:absolute;z-index:-1;top:4px;bottom:4px;left:4px;width:calc((100% - 8px - 8px)/3);border-radius:999px;background:var(--forest);transform:translateX(calc(var(--tier-index)*100%));transition:transform .24s cubic-bezier(.2,.75,.25,1)}
+.slider-tier span{display:block;position:relative;z-index:1;padding:7px 3px;text-align:center;border-radius:999px;color:#52665f;font-size:.78rem;font-weight:600;line-height:1.2;transition:color .18s,font-weight .18s}
+.slider-tier span.active{color:#fff;font-weight:800}
+.price-options .option-label{overflow-wrap:anywhere}
+.price-options .price{display:block;overflow-wrap:anywhere;font-size:clamp(1.2rem,4vw,1.5rem);line-height:1.25}
+@media(max-width:760px){
+ .pricing-columns{grid-template-columns:minmax(0,1fr);gap:18px}
+ .pricing-column,.pricing-column .price-list,.price-options,.faq,.faq-body{min-width:0;max-width:100%}
+ .price-options{padding:12px;border-radius:12px}
+ .price-options .service-slider{min-height:36px;margin:12px 0}
+ .slider-tier span{font-size:.8rem;padding:8px 2px}
+ .price-options .price{font-size:1.3rem}
+ .slider-ends{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.slider-tier-indicator,.slider-tier span{transition:none}}
+
 </style>
 </head>
 <body><div class="leaf-fall" aria-hidden="true"><span>❄</span><span>❅</span><span>❄</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span><span>❄</span></div>
@@ -219,8 +240,8 @@
 <section class="page" id="prices"><div class="section"><div class="wrap"><div class="section-heading"><p class="eyebrow">STRAIGHTFORWARD PRICING</p><h2>Services & prices</h2><p>Expand any service to see what's included and the estimated price range.</p></div><div class="price-intro">Prices depend on the size and shape of the area, the work requested, and other details noted below. A free property quote helps determine the final price.</div>
 <div class="pricing-columns">
 <div class="pricing-column"><h3 class="pricing-column-title">Individual services</h3><div class="price-list">
-<details class="faq"><summary>Mowing</summary><div class="faq-body"><p>Mowing includes mowing, weed eating, and leaf blowing. Adjust the lawn area to see an estimated visit price.</p><div class="price-options" data-calculator="area" data-rate="42" data-reference="10890" data-minimum="30" data-unit="per visit"><label class="option-label" for="mowArea">Lawn area: <output>10,890 sq. ft.</output></label><input id="mowArea" class="service-slider" type="range" min="3000" max="30000" step="1" value="10890"><div class="slider-ends"><span>3,000 sq. ft.</span><span>30,000 sq. ft.</span></div><span class="price" aria-live="polite">$42.00 per visit</span><small class="price-note">Uses $42 as the reference price for a ¼-acre lawn. Actual price may vary with slope, obstacles, and grass height.</small></div></div></details>
-<details class="faq"><summary>Fertilizer</summary><div class="faq-body"><p>Fertilization with the fertilizer of your choice. Select the lawn area for an estimated application price.</p><div class="price-options" data-calculator="area" data-rate="60" data-reference="10890" data-minimum="30" data-unit="per application"><label class="option-label" for="fertArea">Lawn area: <output>10,890 sq. ft.</output></label><input id="fertArea" class="service-slider" type="range" min="3000" max="30000" step="1" value="10890"><div class="slider-ends"><span>3,000 sq. ft.</span><span>30,000 sq. ft.</span></div><span class="price" aria-live="polite">$60.00 per application</span><small class="price-note">Uses $60 as the reference price for a ¼-acre lawn. Product choice and lawn condition can affect the final quote.</small></div></div></details>
+<details class="faq"><summary>Mowing</summary><div class="faq-body"><p>Mowing includes mowing, weed eating, and leaf blowing. Adjust the lawn area to see an estimated visit price.</p><div class="price-options" data-calculator="area" data-rate="42" data-reference="8000" data-minimum="30" data-unit="per visit"><label class="option-label" for="mowArea">Lawn area: <output>8,000 sq. ft.</output></label><input id="mowArea" class="service-slider" type="range" min="3000" max="30000" step="1" value="8000"><div class="slider-ends"><span>3,000 sq. ft.</span><span>30,000 sq. ft.</span></div><span class="price" aria-live="polite">$42.00 per visit</span><small class="price-note">Uses $42 as the reference price for a ¼-acre lawn. Actual price may vary with slope, obstacles, and grass height.</small></div></div></details>
+<details class="faq"><summary>Fertilizer</summary><div class="faq-body"><p>Fertilization with the fertilizer of your choice. Select the lawn area for an estimated application price.</p><div class="price-options" data-calculator="area" data-rate="60" data-reference="8000" data-minimum="30" data-unit="per application"><label class="option-label" for="fertArea">Lawn area: <output>8,000 sq. ft.</output></label><input id="fertArea" class="service-slider" type="range" min="3000" max="30000" step="1" value="8000"><div class="slider-ends"><span>3,000 sq. ft.</span><span>30,000 sq. ft.</span></div><span class="price" aria-live="polite">$60.00 per application</span><small class="price-note">Uses $60 as the reference price for a ¼-acre lawn. Product choice and lawn condition can affect the final quote.</small></div></div></details>
 <details class="faq"><summary>Leaf Pickup</summary><div class="faq-body"><p>Bagged leaf pickup with straightforward per-bag pricing.</p><div class="price-options" data-calculator="quantity" data-rate="10" data-unit="total"><label class="option-label" for="leafCount">Number of bags: <output>1</output></label><input id="leafCount" class="service-slider" type="range" min="1" max="60" step="1" value="1"><div class="slider-ends"><span>1 bag</span><span>60 bags</span></div><span class="price" aria-live="polite">$10.00 total</span><small class="price-note">$10.00 per bag.</small></div></div></details>
 <details class="faq"><summary>Hedge Trimming</summary><div class="faq-body"><p>Trim hedges and shrubs based on the number selected. Oversized or heavily overgrown hedges may need a custom quote.</p><div class="price-options" data-calculator="quantity" data-rate="8" data-unit="estimated total"><label class="option-label" for="hedgeCount">Number of hedges/shrubs: <output>6</output></label><input id="hedgeCount" class="service-slider" type="range" min="1" max="40" value="6"><div class="slider-ends"><span>1 hedge</span><span>40 hedges</span></div><span class="price" aria-live="polite">$48.00 estimated total</span><small class="price-note">$8 per typical hedge/shrub. Large or difficult hedges may cost more.</small></div></div></details>
 <details class="faq"><summary>Pressure Washing</summary><div class="faq-body"><p>Pressure washing for driveways, sidewalks, and patios. Full house washes are not offered.</p><div class="price-options" data-calculator="area" data-rate="140" data-reference="1000" data-minimum="75" data-unit="estimated total"><label class="option-label" for="washArea">Surface area: <output>1,000 sq. ft.</output></label><input id="washArea" class="service-slider" type="range" min="250" max="5000" step="1" value="1000"><div class="slider-ends"><span>250 sq. ft.</span><span>5,000 sq. ft.</span></div><span class="price" aria-live="polite">$140.00 estimated total</span><small class="price-note">Suggested rate: $0.14 per sq. ft. Minimum estimate $75; heavy staining and surface type may affect price.</small></div></div></details>
@@ -233,15 +254,15 @@
 <details class="faq"><summary>Holiday Light Installation</summary><div class="faq-body"><p>Seasonal installation and takedown of outdoor holiday lights on accessible rooflines and landscape features. Select the approximate length.</p><div class="price-options" data-calculator="quote"><label class="option-label" for="lightLength">Roofline/display length: <output>100 linear ft.</output></label><input id="lightLength" class="service-slider" type="range" min="20" max="400" step="1" value="100"><div class="slider-ends"><span>20 ft.</span><span>400 ft.</span></div><span class="price">Custom estimate</span><small class="price-note">Roof height, design complexity, takedown, and whether lights are supplied determine the quote.</small></div></div></details>
 </div></div>
 <div class="pricing-column bundle-column"><h3 class="pricing-column-title">Service bundles</h3><div class="price-list">
-<details class="faq"><summary>Complete Lawn Care <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Mowing, fertilizer, and hedge trimming together. Choose the lawn size and number of hedges.</p><div class="price-options" data-calculator="bundle-combo" data-rates="42,60" data-reference="10890" data-discount=".15"><label class="option-label" for="bundleLawnArea">Lawn area: <output>10,890 sq. ft.</output></label><input id="bundleLawnArea" class="service-slider" type="range" min="3000" max="30000" value="10890"><label class="option-label" for="bundleLawnHedges">Hedges/shrubs: <output>4</output></label><input id="bundleLawnHedges" class="service-slider" type="range" min="1" max="40" value="4"><span class="price">$86.70 estimated total</span></div></div></details>
-<details class="faq"><summary>Mowing + Leaf Pickup <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Keep the lawn tidy and have bagged leaves picked up during the same visit.</p><div class="price-options" data-calculator="bundle-mow-leaves" data-discount=".15"><label class="option-label" for="bundleMowLeafArea">Lawn area: <output>10,890 sq. ft.</output></label><input id="bundleMowLeafArea" class="service-slider" type="range" min="3000" max="30000" value="10890"><label class="option-label" for="bundleMowLeafBags">Leaf bags: <output>5</output></label><input id="bundleMowLeafBags" class="service-slider" type="range" min="1" max="60" value="5"><span class="price">$78.20 estimated total</span></div></div></details>
-<details class="faq"><summary>Mowing + Hedge Trimming <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Combine routine lawn mowing with trimming your hedges and shrubs.</p><div class="price-options" data-calculator="bundle-mow-hedges" data-discount=".15"><label class="option-label" for="bundleMowHedgeArea">Lawn area: <output>10,890 sq. ft.</output></label><input id="bundleMowHedgeArea" class="service-slider" type="range" min="3000" max="30000" value="10890"><label class="option-label" for="bundleMowHedgeCount">Hedges/shrubs: <output>6</output></label><input id="bundleMowHedgeCount" class="service-slider" type="range" min="1" max="40" value="6"><span class="price">$76.50 estimated total</span></div></div></details>
+<details class="faq"><summary>Complete Lawn Care <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Mowing, fertilizer, and hedge trimming together. Choose the lawn size and number of hedges.</p><div class="price-options" data-calculator="bundle-combo" data-rates="42,60" data-reference="8000" data-discount=".15"><label class="option-label" for="bundleLawnArea">Lawn area: <output>8,000 sq. ft.</output></label><input id="bundleLawnArea" class="service-slider" type="range" min="3000" max="30000" value="8000"><label class="option-label" for="bundleLawnHedges">Hedges/shrubs: <output>4</output></label><input id="bundleLawnHedges" class="service-slider" type="range" min="1" max="40" value="4"><span class="price">$86.70 estimated total</span></div></div></details>
+<details class="faq"><summary>Mowing + Leaf Pickup <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Keep the lawn tidy and have bagged leaves picked up during the same visit.</p><div class="price-options" data-calculator="bundle-mow-leaves" data-discount=".15"><label class="option-label" for="bundleMowLeafArea">Lawn area: <output>8,000 sq. ft.</output></label><input id="bundleMowLeafArea" class="service-slider" type="range" min="3000" max="30000" value="8000"><label class="option-label" for="bundleMowLeafBags">Leaf bags: <output>5</output></label><input id="bundleMowLeafBags" class="service-slider" type="range" min="1" max="60" value="5"><span class="price">$78.20 estimated total</span></div></div></details>
+<details class="faq"><summary>Mowing + Hedge Trimming <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Combine routine lawn mowing with trimming your hedges and shrubs.</p><div class="price-options" data-calculator="bundle-mow-hedges" data-discount=".15"><label class="option-label" for="bundleMowHedgeArea">Lawn area: <output>8,000 sq. ft.</output></label><input id="bundleMowHedgeArea" class="service-slider" type="range" min="3000" max="30000" value="8000"><label class="option-label" for="bundleMowHedgeCount">Hedges/shrubs: <output>6</output></label><input id="bundleMowHedgeCount" class="service-slider" type="range" min="1" max="40" value="6"><span class="price">$76.50 estimated total</span></div></div></details>
 <details class="faq"><summary>Pressure Washing + Window Cleaning <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Freshen up exterior hard surfaces and windows in one visit.</p><div class="price-options" data-calculator="bundle-wash-windows" data-discount=".15"><label class="option-label" for="bundleWashWindowArea">Surface area: <output>1,000 sq. ft.</output></label><input id="bundleWashWindowArea" class="service-slider" type="range" min="250" max="5000" value="1000"><label class="option-label" for="bundleWashWindowCount">Exterior windows: <output>15</output></label><input id="bundleWashWindowCount" class="service-slider" type="range" min="1" max="60" value="15"><span class="price">$229.50 estimated total</span></div></div></details>
 <details class="faq"><summary>Gutter Cleaning + Leaf Pickup <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Clear gutters and have bagged leaves collected at the same property.</p><div class="price-options" data-calculator="bundle-gutter-leaves" data-discount=".15"><label class="option-label" for="bundleGutterFeet">Gutter length: <output>150 linear ft.</output></label><input id="bundleGutterFeet" class="service-slider" type="range" min="50" max="400" value="150"><label class="option-label" for="bundleGutterBags">Leaf bags: <output>5</output></label><input id="bundleGutterBags" class="service-slider" type="range" min="1" max="60" value="5"><span class="price">$170.00 estimated total</span></div></div></details>
-<details class="faq"><summary>Seasonal Yard Refresh <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Combine a seasonal cleanup with mowing and hedge trimming.</p><div class="price-options" data-calculator="bundle-seasonal" data-discount=".15"><label class="option-label" for="bundleSeasonalArea">Lawn area: <output>10,890 sq. ft.</output></label><input id="bundleSeasonalArea" class="service-slider" type="range" min="3000" max="30000" value="10890"><label class="option-label" for="bundleSeasonalHedges">Hedges/shrubs: <output>4</output></label><input id="bundleSeasonalHedges" class="service-slider" type="range" min="1" max="40" value="4"><span class="price">$205.70 estimated total</span></div></div></details>
+<details class="faq"><summary>Seasonal Yard Refresh <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Combine a seasonal cleanup with mowing and hedge trimming.</p><div class="price-options" data-calculator="bundle-seasonal" data-discount=".15"><label class="option-label" for="bundleSeasonalArea">Lawn area: <output>8,000 sq. ft.</output></label><input id="bundleSeasonalArea" class="service-slider" type="range" min="3000" max="30000" value="8000"><label class="option-label" for="bundleSeasonalHedges">Hedges/shrubs: <output>4</output></label><input id="bundleSeasonalHedges" class="service-slider" type="range" min="1" max="40" value="4"><span class="price">$205.70 estimated total</span></div></div></details>
 <details class="faq"><summary>Hedge Trimming + Leaf Pickup <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Have hedges trimmed and leaves collected in one visit.</p><div class="price-options" data-calculator="bundle-hedges-leaves" data-discount=".15"><label class="option-label" for="bundleHedgeCount">Hedges/shrubs: <output>6</output></label><input id="bundleHedgeCount" class="service-slider" type="range" min="1" max="40" value="6"><label class="option-label" for="bundleHedgeBags">Leaf bags: <output>5</output></label><input id="bundleHedgeBags" class="service-slider" type="range" min="1" max="60" value="5"><span class="price">$91.80 estimated total</span></div></div></details>
 <details class="faq"><summary>Exterior Home Refresh <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Combine pressure washing, window cleaning, and gutter cleaning.</p><div class="price-options" data-calculator="bundle-exterior" data-discount=".15"><label class="option-label" for="bundleExteriorWashArea">Wash area: <output>1,000 sq. ft.</output></label><input id="bundleExteriorWashArea" class="service-slider" type="range" min="250" max="5000" value="1000"><label class="option-label" for="bundleExteriorWindows">Exterior windows: <output>15</output></label><input id="bundleExteriorWindows" class="service-slider" type="range" min="1" max="60" value="15"><label class="option-label" for="bundleExteriorGutters">Gutter length: <output>150 linear ft.</output></label><input id="bundleExteriorGutters" class="service-slider" type="range" min="50" max="400" value="150"><span class="price">$357.00 estimated total</span></div></div></details>
-<details class="faq"><summary>Fertilizer + Aeration &amp; Overseeding <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Combine lawn fertilization with aeration and overseeding for seasonal lawn improvement.</p><div class="price-options" data-calculator="bundle-fert-aeration" data-discount=".15"><label class="option-label" for="bundleFertArea">Lawn area: <output>10,890 sq. ft.</output></label><input id="bundleFertArea" class="service-slider" type="range" min="3000" max="30000" value="10890"><span class="price">$178.50 estimated total</span></div></div></details>
+<details class="faq"><summary>Fertilizer + Aeration &amp; Overseeding <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Combine lawn fertilization with aeration and overseeding for seasonal lawn improvement.</p><div class="price-options" data-calculator="bundle-fert-aeration" data-discount=".15"><label class="option-label" for="bundleFertArea">Lawn area: <output>8,000 sq. ft.</output></label><input id="bundleFertArea" class="service-slider" type="range" min="3000" max="30000" value="8000"><span class="price">$178.50 estimated total</span></div></div></details>
 <details class="faq"><summary>Driveway + Exterior Window Refresh <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Pressure wash your driveway and clean the outside of your windows.</p><div class="price-options" data-calculator="bundle-drive-windows" data-discount=".15"><label class="option-label" for="bundleDriveArea">Driveway/surface area: <output>1,000 sq. ft.</output></label><input id="bundleDriveArea" class="service-slider" type="range" min="250" max="5000" value="1000"><label class="option-label" for="bundleDriveWindows">Exterior windows: <output>15</output></label><input id="bundleDriveWindows" class="service-slider" type="range" min="1" max="60" value="15"><span class="price">$229.50 estimated total</span></div></div></details>
 <details class="faq"><summary>Complete Property Cleanup <span class="badge">Save 15%</span></summary><div class="faq-body"><p>Combine yard cleanup, leaf pickup, and hedge trimming.</p><div class="price-options" data-calculator="bundle-property" data-discount=".15"><label class="option-label" for="bundlePropertyHedges">Hedges/shrubs: <output>6</output></label><input id="bundlePropertyHedges" class="service-slider" type="range" min="1" max="40" value="6"><label class="option-label" for="bundlePropertyBags">Leaf bags: <output>8</output></label><input id="bundlePropertyBags" class="service-slider" type="range" min="1" max="60" value="8"><span class="price">$255.00 estimated total</span></div></div></details>
 </div></div></div><div style="margin-top:28px"><a class="btn" href="tel:+14233558230">Request a Free Quote · (423)-355-8230</a></div></div></div></section>
@@ -265,746 +286,179 @@
 </form></div></div></div></section>
 </main>
 <footer class="footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="#home" data-page="home"><span class="brand-mark"><img src="lawsons-landscaping-logo.webp" alt="Lawson\'s Landscaping logo"></span></a><p>Lawn care and outdoor services.</p></div><div><strong>Questions or scheduling?</strong><br><a href="tel:+14233558230">(423)-355-8230</a></div><div><strong>Looking for work?</strong><br><a href="#apply" data-page="apply">Submit an employment application →</a></div></div><div class="copyright">© <span id="year"></span> Lawsons Landscaping</div></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-(function(){
- const card=document.querySelector('.leaf-bag-pricing');if(!card)return;
- const input=card.querySelector('.leaf-bag-count'),total=card.querySelector('.leaf-bag-total');
- const unit=Number(card.dataset.pricePerBag);
- function render(){let count=Math.max(1,Math.min(500,Math.floor(Number(input.value)||1)));input.value=count;total.textContent='
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-(() => {
- const nav=document.getElementById('siteNav'), menu=document.getElementById('menuBtn');
- function showPage(name,updateHash=true){
-  if(!['home','prices','reviews','clients','apply'].includes(name))name='home';
-  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));
-  document.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===name));
-  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';menu.setAttribute('aria-label','Open navigation');
-  if(updateHash)history.replaceState(null,'','#'+name);
-  window.scrollTo({top:0,behavior:'smooth'});
- }
- document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.page)}));
- menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Hide more navigation links':'More navigation links');menu.textContent=open?'× Close':'☰ More'});
- window.addEventListener('hashchange',()=>showPage(location.hash.slice(1),false));
- if(location.hash)showPage(location.hash.slice(1),false);
- document.getElementById('year').textContent=new Date().getFullYear();
- const reviewsTrack=document.getElementById('reviewsTrack');
- document.getElementById('reviewsLeft').addEventListener('click',()=>reviewsTrack.scrollBy({left:-360,behavior:'smooth'}));
- document.getElementById('reviewsRight').addEventListener('click',()=>reviewsTrack.scrollBy({left:360,behavior:'smooth'}));
- const SUPABASE_URL='https://lblrmljsjimrrighqbdo.supabase.co';
- const SUPABASE_ANON_KEY='sb_publishable_s2YnH1DT5diDmM781NXxqw_gIJVxPRx';
- const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- const reviewStatus=document.getElementById('reviewStatus');
- const ownerEmail='lawsonhughes53@gmail.com';
- let isReviewOwner=false;
- const ownerTools=document.getElementById('reviewOwnerTools');
- const ownerStatus=document.getElementById('reviewOwnerStatus');
- const ownerLogin=document.getElementById('reviewOwnerLogin');
- function updateOwnerTools(session){
-  isReviewOwner=!!(session&&session.user&&session.user.email&&session.user.email.toLowerCase()===ownerEmail);
-  ownerTools.hidden=false;
-  ownerLogin.textContent=isReviewOwner?'Manager sign out':'Manager sign in';
-  ownerStatus.textContent=isReviewOwner?'Signed in as manager.':' ';
- }
- ownerLogin.addEventListener('click',async()=>{
-  if(isReviewOwner){
-   const {error}=await supabaseClient.auth.signOut();
-   if(error) ownerStatus.textContent='Could not sign out: '+error.message;
-   return;
-  }
-  ownerStatus.textContent='Sending a secure sign-in link…';
-  const {error}=await supabaseClient.auth.signInWithOtp({email:ownerEmail,options:{emailRedirectTo:window.location.href}});
-  ownerStatus.textContent=error?'Could not send sign-in link: '+error.message:'Check '+ownerEmail+' for your secure sign-in link.';
- });
- supabaseClient.auth.getSession().then(({data})=>updateOwnerTools(data.session));
- supabaseClient.auth.onAuthStateChange((_event,session)=>{updateOwnerTools(session);loadCustomerReviews();});
- function addReviewCard(review){
-  const card=document.createElement('article');
-  card.className='review-card';
-  if(review.is_pinned){const pinned=document.createElement('span');pinned.className='review-pinned-label';pinned.textContent='📌 Pinned';card.append(pinned);}
-  if(isReviewOwner){
-   const actions=document.createElement('div');actions.className='review-owner-actions';
-   const remove=document.createElement('button');remove.type='button';remove.className='review-delete';remove.textContent='×';remove.setAttribute('aria-label','Delete review');remove.title='Delete review';
-   remove.addEventListener('click',async()=>{if(!window.confirm('Delete this customer review? This cannot be undone.'))return;remove.disabled=true;const {error}=await supabaseClient.from('landscaping_reviews').delete().eq('id',review.id);if(error){ownerStatus.textContent='Could not delete review: '+error.message;remove.disabled=false;return;}await loadCustomerReviews();});
-   const pin=document.createElement('button');pin.type='button';pin.className='review-pin';pin.textContent=review.is_pinned?'📌':'📍';pin.setAttribute('aria-label',review.is_pinned?'Unpin review':'Pin review');pin.title=review.is_pinned?'Unpin review':'Pin review';
-   pin.addEventListener('click',async()=>{pin.disabled=true;const {error}=await supabaseClient.from('landscaping_reviews').update({is_pinned:!review.is_pinned}).eq('id',review.id);if(error){ownerStatus.textContent='Could not update pin: '+error.message;pin.disabled=false;return;}await loadCustomerReviews();});
-   actions.append(remove,pin);card.append(actions);
-  }
-  const rating=Math.max(0,Math.min(5,Number(review.rating)||0));
-  const stars=document.createElement('div');
-  stars.className='stars';
-  stars.setAttribute('aria-label',rating+' out of 5 stars');
-  stars.textContent='★'.repeat(rating)+'☆'.repeat(5-rating);
-  const quote=document.createElement('p');
-  quote.textContent=review.review;
-  const heading=document.createElement('h4');
-  heading.textContent=review.reviewer_name;
-  const details=document.createElement('p');
-  const date=review.created_at?new Date(review.created_at).toLocaleDateString(): '';
-  details.textContent=review.service_received+(date?' · '+date:'');
-  card.append(stars,quote,heading,details);
-  return card;
- }
- async function loadCustomerReviews(){
-  const {data,error}=await supabaseClient.from('landscaping_reviews').select('id,reviewer_name,service_received,review,rating,created_at,is_pinned').order('is_pinned',{ascending:false}).order('created_at',{ascending:false});
-  if(error){
-   reviewsTrack.innerHTML='';
-   const msg=document.createElement('div');
-   msg.className='review-empty';
-   const title=document.createElement('strong'); title.textContent='Customer reviews';
-   const desc=document.createElement('p'); desc.textContent='Reviews will appear here once the review service is connected.';
-   msg.append(title,desc); reviewsTrack.append(msg);
-   console.error('Could not load landscaping reviews:',error.message);
-   return;
-  }
-  reviewsTrack.innerHTML='';
-  if(!data||data.length===0){
-   const empty=document.createElement('div');
-   empty.className='review-empty';
-   const title=document.createElement('strong'); title.textContent='Be the first to leave a review 🍂';
-   const desc=document.createElement('p'); desc.textContent='Customer reviews submitted through this form will appear here.';
-   empty.append(title,desc); reviewsTrack.append(empty);
-   return;
-  }
-  data.forEach(review=>reviewsTrack.append(addReviewCard(review)));
- }
- loadCustomerReviews();
- document.getElementById('reviewForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const form=e.currentTarget;
-  const data=new FormData(form);
-  const ratingMatch=String(data.get('Rating')||'').match(/^\d+/);
-  const payload={
-   reviewer_name:String(data.get('Reviewer name')||'').trim(),
-   service_received:String(data.get('Service received')||'').trim(),
-   review:String(data.get('Review')||'').trim(),
-   rating:ratingMatch?Number(ratingMatch[0]):0
-  };
-  if(!payload.reviewer_name||!payload.service_received||!payload.review||payload.rating<1||payload.rating>5){
-   reviewStatus.textContent='Please complete all required fields and choose a rating.';
-   return;
-  }
-  const button=form.querySelector('button[type="submit"]');
-  button.disabled=true;
-  reviewStatus.textContent='Submitting your review…';
-  const {error}=await supabaseClient.from('landscaping_reviews').insert(payload);
-  button.disabled=false;
-  if(error){
-   reviewStatus.textContent='Your review could not be posted: '+(error.message||'Unknown database error')+'.';
-   console.error('Could not submit landscaping review:',error.message);
-   return;
-  }
-  form.reset();
-  reviewStatus.textContent='Thank you! Your review has been added to Customer Reviews below.';
-  await loadCustomerReviews();
-  reviewsTrack.scrollTo({left:0,behavior:'smooth'});
- });
- document.getElementById('jobForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const data=new FormData(e.currentTarget);
-  const lines=['LAWSONS LANDSCAPING — EMPLOYMENT APPLICATION','',...Array.from(data.entries()).map(([k,v])=>k+': '+(String(v).trim()||'Not provided'))];
-  const subject='Lawsons Landscaping Employment Application — '+(data.get('Full name')||'New applicant');
-  const url='mailto:lawsonhughes53@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
-  document.getElementById('jobStatus').textContent='Opening your email app with your completed application. Please review it and press Send.';
-  window.location.href=url;
- });
-})();
-</script>
-<script>
-(function(){
- function updatePrice(group,button){
-  const low=Number(group.dataset.low);
-  const high=Number(group.dataset.high);
-  const tier=button.dataset.tier;
-  const amount=tier==='low'?low:tier==='high'?high:(low+high)/2;
-  group.querySelectorAll('.price-option').forEach(function(item){
-   const active=item===button;
-   item.classList.toggle('active',active);
-   item.setAttribute('aria-pressed',active?'true':'false');
-  });
-  const price=group.querySelector('.price');
-  if(price)price.textContent='$'+Math.round(amount)+' '+group.dataset.unit;
- }
- document.querySelectorAll('.price-options').forEach(function(group){
-  const selected=group.querySelector('.price-option.active')||group.querySelector('.price-option[data-tier="mid"]');
-  if(selected)updatePrice(group,selected);
- });
- document.addEventListener('click',function(event){
-  const target=event.target;
-  if(!target||typeof target.closest!=='function')return;
-  const button=target.closest('.price-option');
-  if(!button)return;
-  const group=button.closest('.price-options');
-  if(group)updatePrice(group,button);
- });
-})();
-</script>
 
+(() => {
+ const nav=document.getElementById('siteNav'), menu=document.getElementById('menuBtn');
+ function showPage(name,updateHash=true){
+  if(!['home','prices','reviews','clients','apply'].includes(name))name='home';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));
+  document.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===name));
+  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';menu.setAttribute('aria-label','Open navigation');
+  if(updateHash)history.replaceState(null,'','#'+name);
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.page)}));
+ menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Hide more navigation links':'More navigation links');menu.textContent=open?'× Close':'☰ More'});
+ window.addEventListener('hashchange',()=>showPage(location.hash.slice(1),false));
+ if(location.hash)showPage(location.hash.slice(1),false);
+ document.getElementById('year').textContent=new Date().getFullYear();
+ const reviewsTrack=document.getElementById('reviewsTrack');
+ document.getElementById('reviewsLeft').addEventListener('click',()=>reviewsTrack.scrollBy({left:-360,behavior:'smooth'}));
+ document.getElementById('reviewsRight').addEventListener('click',()=>reviewsTrack.scrollBy({left:360,behavior:'smooth'}));
+ const SUPABASE_URL='https://lblrmljsjimrrighqbdo.supabase.co';
+ const SUPABASE_ANON_KEY='sb_publishable_s2YnH1DT5diDmM781NXxqw_gIJVxPRx';
+ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const reviewStatus=document.getElementById('reviewStatus');
+ const ownerEmail='lawsonhughes53@gmail.com';
+ let isReviewOwner=false;
+ const ownerTools=document.getElementById('reviewOwnerTools');
+ const ownerStatus=document.getElementById('reviewOwnerStatus');
+ const ownerLogin=document.getElementById('reviewOwnerLogin');
+ function updateOwnerTools(session){
+  isReviewOwner=!!(session&&session.user&&session.user.email&&session.user.email.toLowerCase()===ownerEmail);
+  ownerTools.hidden=false;
+  ownerLogin.textContent=isReviewOwner?'Manager sign out':'Manager sign in';
+  ownerStatus.textContent=isReviewOwner?'Signed in as manager.':' ';
+ }
+ ownerLogin.addEventListener('click',async()=>{
+  if(isReviewOwner){
+   const {error}=await supabaseClient.auth.signOut();
+   if(error) ownerStatus.textContent='Could not sign out: '+error.message;
+   return;
+  }
+  ownerStatus.textContent='Sending a secure sign-in link…';
+  const {error}=await supabaseClient.auth.signInWithOtp({email:ownerEmail,options:{emailRedirectTo:window.location.href}});
+  ownerStatus.textContent=error?'Could not send sign-in link: '+error.message:'Check '+ownerEmail+' for your secure sign-in link.';
+ });
+ supabaseClient.auth.getSession().then(({data})=>updateOwnerTools(data.session));
+ supabaseClient.auth.onAuthStateChange((_event,session)=>{updateOwnerTools(session);loadCustomerReviews();});
+ function addReviewCard(review){
+  const card=document.createElement('article');
+  card.className='review-card';
+  if(review.is_pinned){const pinned=document.createElement('span');pinned.className='review-pinned-label';pinned.textContent='📌 Pinned';card.append(pinned);}
+  if(isReviewOwner){
+   const actions=document.createElement('div');actions.className='review-owner-actions';
+   const remove=document.createElement('button');remove.type='button';remove.className='review-delete';remove.textContent='×';remove.setAttribute('aria-label','Delete review');remove.title='Delete review';
+   remove.addEventListener('click',async()=>{if(!window.confirm('Delete this customer review? This cannot be undone.'))return;remove.disabled=true;const {error}=await supabaseClient.from('landscaping_reviews').delete().eq('id',review.id);if(error){ownerStatus.textContent='Could not delete review: '+error.message;remove.disabled=false;return;}await loadCustomerReviews();});
+   const pin=document.createElement('button');pin.type='button';pin.className='review-pin';pin.textContent=review.is_pinned?'📌':'📍';pin.setAttribute('aria-label',review.is_pinned?'Unpin review':'Pin review');pin.title=review.is_pinned?'Unpin review':'Pin review';
+   pin.addEventListener('click',async()=>{pin.disabled=true;const {error}=await supabaseClient.from('landscaping_reviews').update({is_pinned:!review.is_pinned}).eq('id',review.id);if(error){ownerStatus.textContent='Could not update pin: '+error.message;pin.disabled=false;return;}await loadCustomerReviews();});
+   actions.append(remove,pin);card.append(actions);
+  }
+  const rating=Math.max(0,Math.min(5,Number(review.rating)||0));
+  const stars=document.createElement('div');
+  stars.className='stars';
+  stars.setAttribute('aria-label',rating+' out of 5 stars');
+  stars.textContent='★'.repeat(rating)+'☆'.repeat(5-rating);
+  const quote=document.createElement('p');
+  quote.textContent=review.review;
+  const heading=document.createElement('h4');
+  heading.textContent=review.reviewer_name;
+  const details=document.createElement('p');
+  const date=review.created_at?new Date(review.created_at).toLocaleDateString(): '';
+  details.textContent=review.service_received+(date?' · '+date:'');
+  card.append(stars,quote,heading,details);
+  return card;
+ }
+ async function loadCustomerReviews(){
+  const {data,error}=await supabaseClient.from('landscaping_reviews').select('id,reviewer_name,service_received,review,rating,created_at,is_pinned').order('is_pinned',{ascending:false}).order('created_at',{ascending:false});
+  if(error){
+   reviewsTrack.innerHTML='';
+   const msg=document.createElement('div');
+   msg.className='review-empty';
+   const title=document.createElement('strong'); title.textContent='Customer reviews';
+   const desc=document.createElement('p'); desc.textContent='Reviews will appear here once the review service is connected.';
+   msg.append(title,desc); reviewsTrack.append(msg);
+   console.error('Could not load landscaping reviews:',error.message);
+   return;
+  }
+  reviewsTrack.innerHTML='';
+  if(!data||data.length===0){
+   const empty=document.createElement('div');
+   empty.className='review-empty';
+   const title=document.createElement('strong'); title.textContent='Be the first to leave a review 🍂';
+   const desc=document.createElement('p'); desc.textContent='Customer reviews submitted through this form will appear here.';
+   empty.append(title,desc); reviewsTrack.append(empty);
+   return;
+  }
+  data.forEach(review=>reviewsTrack.append(addReviewCard(review)));
+ }
+ loadCustomerReviews();
+ document.getElementById('reviewForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.currentTarget;
+  const data=new FormData(form);
+  const ratingMatch=String(data.get('Rating')||'').match(/^\d+/);
+  const payload={
+   reviewer_name:String(data.get('Reviewer name')||'').trim(),
+   service_received:String(data.get('Service received')||'').trim(),
+   review:String(data.get('Review')||'').trim(),
+   rating:ratingMatch?Number(ratingMatch[0]):0
+  };
+  if(!payload.reviewer_name||!payload.service_received||!payload.review||payload.rating<1||payload.rating>5){
+   reviewStatus.textContent='Please complete all required fields and choose a rating.';
+   return;
+  }
+  const button=form.querySelector('button[type="submit"]');
+  button.disabled=true;
+  reviewStatus.textContent='Submitting your review…';
+  const {error}=await supabaseClient.from('landscaping_reviews').insert(payload);
+  button.disabled=false;
+  if(error){
+   reviewStatus.textContent='Your review could not be posted: '+(error.message||'Unknown database error')+'.';
+   console.error('Could not submit landscaping review:',error.message);
+   return;
+  }
+  form.reset();
+  reviewStatus.textContent='Thank you! Your review has been added to Customer Reviews below.';
+  await loadCustomerReviews();
+  reviewsTrack.scrollTo({left:0,behavior:'smooth'});
+ });
+ document.getElementById('jobForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const data=new FormData(e.currentTarget);
+  const lines=['LAWSONS LANDSCAPING — EMPLOYMENT APPLICATION','',...Array.from(data.entries()).map(([k,v])=>k+': '+(String(v).trim()||'Not provided'))];
+  const subject='Lawsons Landscaping Employment Application — '+(data.get('Full name')||'New applicant');
+  const url='mailto:lawsonhughes53@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+  document.getElementById('jobStatus').textContent='Opening your email app with your completed application. Please review it and press Send.';
+  window.location.href=url;
+ });
+})();
 
-<style>
-.price-options .slider-tier{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 12px;padding:4px;border-radius:999px;background:#e5efeb;border:1px solid #cbded7;isolation:isolate}
-.price-options .slider-tier-indicator{position:absolute;z-index:-1;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/3);border-radius:999px;background:#24584b;box-shadow:0 2px 7px #173c3326;transform:translateX(calc(var(--tier-index,1)*100%));transition:transform .32s cubic-bezier(.2,.8,.2,1),background .2s}
-.price-options .slider-tier span{display:block;text-align:center;padding:7px 3px;border-radius:999px;color:#52665f;font-size:.76rem;font-weight:600;transition:color .2s,font-weight .2s}
-.price-options .slider-tier span.active{color:#fff;font-weight:850}
-.price-options .service-slider{accent-color:#24584b}
-@media(prefers-reduced-motion:reduce){.price-options .slider-tier-indicator{transition:none}.price-options .slider-tier span{transition:none}}
-</style>
-<script>
-(function(){
- const money=n=>'$'+(Math.round((n+Number.EPSILON)*100)/100).toFixed(2);
- const byId=id=>document.getElementById(id);
- const val=id=>{const el=byId(id);return el?Number(el.value):0};
- const areaRate=(area,rate,reference,min=0)=>Math.max(min,area*rate/reference);
- const services={
-  mowing:area=>areaRate(area,42,10890,30),
-  fertilizer:area=>areaRate(area,60,10890,30),
-  leafPickup:bags=>bags*10,
-  hedgeTrimming:count=>count*8,
-  pressureWashing:area=>areaRate(area,.14,1,75),
-  exteriorWindows:count=>count*8.5,
-  gutters:feet=>feet*1,
-  cleanup:()=>150,
-  aeration:area=>areaRate(area,150,10890,95)
- };
- const bundleMath={
-  'bundle-combo':()=>services.mowing(val('bundleLawnArea'))+services.fertilizer(val('bundleLawnArea'))+services.hedgeTrimming(val('bundleLawnHedges')),
-  'bundle-mow-leaves':()=>services.mowing(val('bundleMowLeafArea'))+services.leafPickup(val('bundleMowLeafBags')),
-  'bundle-mow-hedges':()=>services.mowing(val('bundleMowHedgeArea'))+services.hedgeTrimming(val('bundleMowHedgeCount')),
-  'bundle-wash-windows':()=>services.pressureWashing(val('bundleWashWindowArea'))+services.exteriorWindows(val('bundleWashWindowCount')),
-  'bundle-gutter-leaves':()=>services.gutters(val('bundleGutterFeet'))+services.leafPickup(val('bundleGutterBags')),
-  'bundle-seasonal':()=>services.mowing(val('bundleSeasonalArea'))+services.cleanup()+services.hedgeTrimming(val('bundleSeasonalHedges')),
-  'bundle-hedges-leaves':()=>services.hedgeTrimming(val('bundleHedgeCount'))+services.leafPickup(val('bundleHedgeBags')),
-  'bundle-exterior':()=>services.pressureWashing(val('bundleExteriorWashArea'))+services.exteriorWindows(val('bundleExteriorWindows'))+services.gutters(val('bundleExteriorGutters')),
-  'bundle-fert-aeration':()=>services.fertilizer(val('bundleFertArea'))+services.aeration(val('bundleFertArea')),
-  'bundle-drive-windows':()=>services.pressureWashing(val('bundleDriveArea'))+services.exteriorWindows(val('bundleDriveWindows')),
-  'bundle-property':()=>services.cleanup()+services.hedgeTrimming(val('bundlePropertyHedges'))+services.leafPickup(val('bundlePropertyBags'))
- };
- const pretty=id=>{
-  const n=val(id),key=id.toLowerCase();
-  if(key.includes('area'))return n.toLocaleString()+' sq. ft.';
-  if(key.includes('feet')||key.includes('gutters'))return n.toLocaleString()+' linear ft.';
-  if(key.includes('window'))return n+' windows';
-  if(key.includes('bag'))return n+' bags';
-  if(key.includes('hedge'))return n+' hedges/shrubs';
-  return n.toLocaleString();
- };
- function renderBundle(group){
-  group.querySelectorAll('.service-slider').forEach(slider=>{
-   const label=group.querySelector('label[for="'+slider.id+'"]');
-   const out=label&&label.querySelector('output');
-   if(out)out.textContent=pretty(slider.id);
-   slider.setAttribute('aria-valuetext',pretty(slider.id));
-  });
-  const subtotal=bundleMath[group.dataset.calculator]?.()??0;
-  const discounted=subtotal*.85;
-  const price=group.querySelector('.price');
-  if(price)price.textContent=money(discounted)+' estimated total';
-  const note=group.querySelector('.price-note');
-  if(note)note.textContent='Individual services subtotal: '+money(subtotal)+'. Bundle savings (15%): '+money(subtotal*.15)+'. Your bundle estimate: '+money(discounted)+'.';
- }
- function renderIndividual(group){
-  const slider=group.querySelector('.service-slider'),price=group.querySelector('.price');
-  if(!slider||!price)return;
-  const output=group.querySelector('label[for="'+slider.id+'"] output')||group.querySelector('output');
-  const value=Number(slider.value),min=Number(slider.min||0),max=Number(slider.max||100);
-  const fraction=max===min?0:(value-min)/(max-min),index=fraction<1/3?0:fraction<2/3?1:2;
-  const tier=group.querySelector('.slider-tier');
-  if(tier){
-   const indicator=tier.querySelector('.slider-tier-indicator');
-   if(indicator)indicator.style.setProperty('--tier-index',index);
-   tier.querySelectorAll('span').forEach((label,i)=>{label.classList.toggle('active',i===index);label.setAttribute('aria-current',i===index?'true':'false')});
-  }
-  const type=group.dataset.calculator,unit=group.dataset.unit||'estimated total';
-  let total=0,display=pretty(slider.id),result='';
-  if(type==='area'){
-   total=Math.max(Number(group.dataset.minimum||0),Number(group.dataset.rate)*value/Number(group.dataset.reference));
-   result=money(total)+' '+unit;
-  }else if(type==='quantity'){
-   total=value*Number(group.dataset.rate);result=money(total)+' '+unit;
-  }else if(type==='windows'){
-   const select=group.querySelector('.service-select'),rate=select&&select.value==='both'?Number(group.dataset.both):Number(group.dataset.exterior);
-   total=value*rate;display=value+' windows';result=money(total)+' estimated total';
-  }else if(type==='multiplier'||type==='brush'){
-   const factor=value<=50?.8+(value-1)/49*.2:1+(value-50)/50*.25;
-   total=Number(group.dataset.rate)*factor;
-   display=value===50?'Medium':value<50?'Small job':'Large job';
-   result=money(total)+' estimated total';
-  }else if(type==='quote'){
-   result='Custom estimate';
-  }else if(type==='bundle-area'){
-   total=Math.max(Number(group.dataset.minimum||0),(Number(group.dataset.mowRate)+Number(group.dataset.fertRate))*value/Number(group.dataset.reference)*.85);
-   result=money(total)+' '+unit;
-  }
-  if(output)output.textContent=display;
-  slider.setAttribute('aria-valuetext',display);
-  price.textContent=result;
- }
- function renderAll(){
-  document.querySelectorAll('.price-options[data-calculator]').forEach(group=>{
-   if(group.dataset.calculator.startsWith('bundle-'))renderBundle(group);
-   else renderIndividual(group);
-  });
- }
- document.querySelectorAll('.price-options[data-calculator]').forEach(group=>{
-  const sliders=[...group.querySelectorAll('.service-slider')];
-  sliders.forEach(slider=>{
-   slider.step='1';slider.disabled=false;slider.removeAttribute('disabled');
-   slider.addEventListener('input',renderAll);
-   slider.addEventListener('change',renderAll);
-  });
-  if(group.dataset.calculator.startsWith('bundle-')){
-   const tier=document.createElement('div');tier.className='slider-tier';tier.setAttribute('aria-label','Bundle size range');
-   const indicator=document.createElement('i');indicator.className='slider-tier-indicator';tier.append(indicator);
-   ['Small','Medium','Large'].forEach((name,index)=>{const label=document.createElement('span');label.textContent=name;tier.append(label)});
-   if(sliders[0])sliders[0].insertAdjacentElement('beforebegin',tier);
-  }
-  const select=group.querySelector('.service-select');
-  if(select)select.addEventListener('change',renderAll);
- });
- renderAll();
-</script>
-<script>
-(() => {
- const nav=document.getElementById('siteNav'), menu=document.getElementById('menuBtn');
- function showPage(name,updateHash=true){
-  if(!['home','prices','reviews','clients','apply'].includes(name))name='home';
-  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));
-  document.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===name));
-  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';menu.setAttribute('aria-label','Open navigation');
-  if(updateHash)history.replaceState(null,'','#'+name);
-  window.scrollTo({top:0,behavior:'smooth'});
- }
- document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.page)}));
- menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Hide more navigation links':'More navigation links');menu.textContent=open?'× Close':'☰ More'});
- window.addEventListener('hashchange',()=>showPage(location.hash.slice(1),false));
- if(location.hash)showPage(location.hash.slice(1),false);
- document.getElementById('year').textContent=new Date().getFullYear();
- const reviewsTrack=document.getElementById('reviewsTrack');
- document.getElementById('reviewsLeft').addEventListener('click',()=>reviewsTrack.scrollBy({left:-360,behavior:'smooth'}));
- document.getElementById('reviewsRight').addEventListener('click',()=>reviewsTrack.scrollBy({left:360,behavior:'smooth'}));
- const SUPABASE_URL='https://lblrmljsjimrrighqbdo.supabase.co';
- const SUPABASE_ANON_KEY='sb_publishable_s2YnH1DT5diDmM781NXxqw_gIJVxPRx';
- const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- const reviewStatus=document.getElementById('reviewStatus');
- const ownerEmail='lawsonhughes53@gmail.com';
- let isReviewOwner=false;
- const ownerTools=document.getElementById('reviewOwnerTools');
- const ownerStatus=document.getElementById('reviewOwnerStatus');
- const ownerLogin=document.getElementById('reviewOwnerLogin');
- function updateOwnerTools(session){
-  isReviewOwner=!!(session&&session.user&&session.user.email&&session.user.email.toLowerCase()===ownerEmail);
-  ownerTools.hidden=false;
-  ownerLogin.textContent=isReviewOwner?'Manager sign out':'Manager sign in';
-  ownerStatus.textContent=isReviewOwner?'Signed in as manager.':' ';
- }
- ownerLogin.addEventListener('click',async()=>{
-  if(isReviewOwner){
-   const {error}=await supabaseClient.auth.signOut();
-   if(error) ownerStatus.textContent='Could not sign out: '+error.message;
-   return;
-  }
-  ownerStatus.textContent='Sending a secure sign-in link…';
-  const {error}=await supabaseClient.auth.signInWithOtp({email:ownerEmail,options:{emailRedirectTo:window.location.href}});
-  ownerStatus.textContent=error?'Could not send sign-in link: '+error.message:'Check '+ownerEmail+' for your secure sign-in link.';
- });
- supabaseClient.auth.getSession().then(({data})=>updateOwnerTools(data.session));
- supabaseClient.auth.onAuthStateChange((_event,session)=>{updateOwnerTools(session);loadCustomerReviews();});
- function addReviewCard(review){
-  const card=document.createElement('article');
-  card.className='review-card';
-  if(review.is_pinned){const pinned=document.createElement('span');pinned.className='review-pinned-label';pinned.textContent='📌 Pinned';card.append(pinned);}
-  if(isReviewOwner){
-   const actions=document.createElement('div');actions.className='review-owner-actions';
-   const remove=document.createElement('button');remove.type='button';remove.className='review-delete';remove.textContent='×';remove.setAttribute('aria-label','Delete review');remove.title='Delete review';
-   remove.addEventListener('click',async()=>{if(!window.confirm('Delete this customer review? This cannot be undone.'))return;remove.disabled=true;const {error}=await supabaseClient.from('landscaping_reviews').delete().eq('id',review.id);if(error){ownerStatus.textContent='Could not delete review: '+error.message;remove.disabled=false;return;}await loadCustomerReviews();});
-   const pin=document.createElement('button');pin.type='button';pin.className='review-pin';pin.textContent=review.is_pinned?'📌':'📍';pin.setAttribute('aria-label',review.is_pinned?'Unpin review':'Pin review');pin.title=review.is_pinned?'Unpin review':'Pin review';
-   pin.addEventListener('click',async()=>{pin.disabled=true;const {error}=await supabaseClient.from('landscaping_reviews').update({is_pinned:!review.is_pinned}).eq('id',review.id);if(error){ownerStatus.textContent='Could not update pin: '+error.message;pin.disabled=false;return;}await loadCustomerReviews();});
-   actions.append(remove,pin);card.append(actions);
-  }
-  const rating=Math.max(0,Math.min(5,Number(review.rating)||0));
-  const stars=document.createElement('div');
-  stars.className='stars';
-  stars.setAttribute('aria-label',rating+' out of 5 stars');
-  stars.textContent='★'.repeat(rating)+'☆'.repeat(5-rating);
-  const quote=document.createElement('p');
-  quote.textContent=review.review;
-  const heading=document.createElement('h4');
-  heading.textContent=review.reviewer_name;
-  const details=document.createElement('p');
-  const date=review.created_at?new Date(review.created_at).toLocaleDateString(): '';
-  details.textContent=review.service_received+(date?' · '+date:'');
-  card.append(stars,quote,heading,details);
-  return card;
- }
- async function loadCustomerReviews(){
-  const {data,error}=await supabaseClient.from('landscaping_reviews').select('id,reviewer_name,service_received,review,rating,created_at,is_pinned').order('is_pinned',{ascending:false}).order('created_at',{ascending:false});
-  if(error){
-   reviewsTrack.innerHTML='';
-   const msg=document.createElement('div');
-   msg.className='review-empty';
-   const title=document.createElement('strong'); title.textContent='Customer reviews';
-   const desc=document.createElement('p'); desc.textContent='Reviews will appear here once the review service is connected.';
-   msg.append(title,desc); reviewsTrack.append(msg);
-   console.error('Could not load landscaping reviews:',error.message);
-   return;
-  }
-  reviewsTrack.innerHTML='';
-  if(!data||data.length===0){
-   const empty=document.createElement('div');
-   empty.className='review-empty';
-   const title=document.createElement('strong'); title.textContent='Be the first to leave a review 🍂';
-   const desc=document.createElement('p'); desc.textContent='Customer reviews submitted through this form will appear here.';
-   empty.append(title,desc); reviewsTrack.append(empty);
-   return;
-  }
-  data.forEach(review=>reviewsTrack.append(addReviewCard(review)));
- }
- loadCustomerReviews();
- document.getElementById('reviewForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const form=e.currentTarget;
-  const data=new FormData(form);
-  const ratingMatch=String(data.get('Rating')||'').match(/^\d+/);
-  const payload={
-   reviewer_name:String(data.get('Reviewer name')||'').trim(),
-   service_received:String(data.get('Service received')||'').trim(),
-   review:String(data.get('Review')||'').trim(),
-   rating:ratingMatch?Number(ratingMatch[0]):0
-  };
-  if(!payload.reviewer_name||!payload.service_received||!payload.review||payload.rating<1||payload.rating>5){
-   reviewStatus.textContent='Please complete all required fields and choose a rating.';
-   return;
-  }
-  const button=form.querySelector('button[type="submit"]');
-  button.disabled=true;
-  reviewStatus.textContent='Submitting your review…';
-  const {error}=await supabaseClient.from('landscaping_reviews').insert(payload);
-  button.disabled=false;
-  if(error){
-   reviewStatus.textContent='Your review could not be posted: '+(error.message||'Unknown database error')+'.';
-   console.error('Could not submit landscaping review:',error.message);
-   return;
-  }
-  form.reset();
-  reviewStatus.textContent='Thank you! Your review has been added to Customer Reviews below.';
-  await loadCustomerReviews();
-  reviewsTrack.scrollTo({left:0,behavior:'smooth'});
- });
- document.getElementById('jobForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const data=new FormData(e.currentTarget);
-  const lines=['LAWSONS LANDSCAPING — EMPLOYMENT APPLICATION','',...Array.from(data.entries()).map(([k,v])=>k+': '+(String(v).trim()||'Not provided'))];
-  const subject='Lawsons Landscaping Employment Application — '+(data.get('Full name')||'New applicant');
-  const url='mailto:lawsonhughes53@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
-  document.getElementById('jobStatus').textContent='Opening your email app with your completed application. Please review it and press Send.';
-  window.location.href=url;
- });
-})();
-</script>
-<script>
-(function(){
- function updatePrice(group,button){
-  const low=Number(group.dataset.low);
-  const high=Number(group.dataset.high);
-  const tier=button.dataset.tier;
-  const amount=tier==='low'?low:tier==='high'?high:(low+high)/2;
-  group.querySelectorAll('.price-option').forEach(function(item){
-   const active=item===button;
-   item.classList.toggle('active',active);
-   item.setAttribute('aria-pressed',active?'true':'false');
-  });
-  const price=group.querySelector('.price');
-  if(price)price.textContent='$'+Math.round(amount)+' '+group.dataset.unit;
- }
- document.querySelectorAll('.price-options').forEach(function(group){
-  const selected=group.querySelector('.price-option.active')||group.querySelector('.price-option[data-tier="mid"]');
-  if(selected)updatePrice(group,selected);
- });
- document.addEventListener('click',function(event){
-  const target=event.target;
-  if(!target||typeof target.closest!=='function')return;
-  const button=target.closest('.price-option');
-  if(!button)return;
-  const group=button.closest('.price-options');
-  if(group)updatePrice(group,button);
- });
-})();
-</script>
-<script>
-(() => {
- const nav=document.getElementById('siteNav'), menu=document.getElementById('menuBtn');
- function showPage(name,updateHash=true){
-  if(!['home','prices','reviews','clients','apply'].includes(name))name='home';
-  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));
-  document.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===name));
-  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';menu.setAttribute('aria-label','Open navigation');
-  if(updateHash)history.replaceState(null,'','#'+name);
-  window.scrollTo({top:0,behavior:'smooth'});
- }
- document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.page)}));
- menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Hide more navigation links':'More navigation links');menu.textContent=open?'× Close':'☰ More'});
- window.addEventListener('hashchange',()=>showPage(location.hash.slice(1),false));
- if(location.hash)showPage(location.hash.slice(1),false);
- document.getElementById('year').textContent=new Date().getFullYear();
- const reviewsTrack=document.getElementById('reviewsTrack');
- document.getElementById('reviewsLeft').addEventListener('click',()=>reviewsTrack.scrollBy({left:-360,behavior:'smooth'}));
- document.getElementById('reviewsRight').addEventListener('click',()=>reviewsTrack.scrollBy({left:360,behavior:'smooth'}));
- const SUPABASE_URL='https://lblrmljsjimrrighqbdo.supabase.co';
- const SUPABASE_ANON_KEY='sb_publishable_s2YnH1DT5diDmM781NXxqw_gIJVxPRx';
- const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- const reviewStatus=document.getElementById('reviewStatus');
- const ownerEmail='lawsonhughes53@gmail.com';
- let isReviewOwner=false;
- const ownerTools=document.getElementById('reviewOwnerTools');
- const ownerStatus=document.getElementById('reviewOwnerStatus');
- const ownerLogin=document.getElementById('reviewOwnerLogin');
- function updateOwnerTools(session){
-  isReviewOwner=!!(session&&session.user&&session.user.email&&session.user.email.toLowerCase()===ownerEmail);
-  ownerTools.hidden=false;
-  ownerLogin.textContent=isReviewOwner?'Manager sign out':'Manager sign in';
-  ownerStatus.textContent=isReviewOwner?'Signed in as manager.':' ';
- }
- ownerLogin.addEventListener('click',async()=>{
-  if(isReviewOwner){
-   const {error}=await supabaseClient.auth.signOut();
-   if(error) ownerStatus.textContent='Could not sign out: '+error.message;
-   return;
-  }
-  ownerStatus.textContent='Sending a secure sign-in link…';
-  const {error}=await supabaseClient.auth.signInWithOtp({email:ownerEmail,options:{emailRedirectTo:window.location.href}});
-  ownerStatus.textContent=error?'Could not send sign-in link: '+error.message:'Check '+ownerEmail+' for your secure sign-in link.';
- });
- supabaseClient.auth.getSession().then(({data})=>updateOwnerTools(data.session));
- supabaseClient.auth.onAuthStateChange((_event,session)=>{updateOwnerTools(session);loadCustomerReviews();});
- function addReviewCard(review){
-  const card=document.createElement('article');
-  card.className='review-card';
-  if(review.is_pinned){const pinned=document.createElement('span');pinned.className='review-pinned-label';pinned.textContent='📌 Pinned';card.append(pinned);}
-  if(isReviewOwner){
-   const actions=document.createElement('div');actions.className='review-owner-actions';
-   const remove=document.createElement('button');remove.type='button';remove.className='review-delete';remove.textContent='×';remove.setAttribute('aria-label','Delete review');remove.title='Delete review';
-   remove.addEventListener('click',async()=>{if(!window.confirm('Delete this customer review? This cannot be undone.'))return;remove.disabled=true;const {error}=await supabaseClient.from('landscaping_reviews').delete().eq('id',review.id);if(error){ownerStatus.textContent='Could not delete review: '+error.message;remove.disabled=false;return;}await loadCustomerReviews();});
-   const pin=document.createElement('button');pin.type='button';pin.className='review-pin';pin.textContent=review.is_pinned?'📌':'📍';pin.setAttribute('aria-label',review.is_pinned?'Unpin review':'Pin review');pin.title=review.is_pinned?'Unpin review':'Pin review';
-   pin.addEventListener('click',async()=>{pin.disabled=true;const {error}=await supabaseClient.from('landscaping_reviews').update({is_pinned:!review.is_pinned}).eq('id',review.id);if(error){ownerStatus.textContent='Could not update pin: '+error.message;pin.disabled=false;return;}await loadCustomerReviews();});
-   actions.append(remove,pin);card.append(actions);
-  }
-  const rating=Math.max(0,Math.min(5,Number(review.rating)||0));
-  const stars=document.createElement('div');
-  stars.className='stars';
-  stars.setAttribute('aria-label',rating+' out of 5 stars');
-  stars.textContent='★'.repeat(rating)+'☆'.repeat(5-rating);
-  const quote=document.createElement('p');
-  quote.textContent=review.review;
-  const heading=document.createElement('h4');
-  heading.textContent=review.reviewer_name;
-  const details=document.createElement('p');
-  const date=review.created_at?new Date(review.created_at).toLocaleDateString(): '';
-  details.textContent=review.service_received+(date?' · '+date:'');
-  card.append(stars,quote,heading,details);
-  return card;
- }
- async function loadCustomerReviews(){
-  const {data,error}=await supabaseClient.from('landscaping_reviews').select('id,reviewer_name,service_received,review,rating,created_at,is_pinned').order('is_pinned',{ascending:false}).order('created_at',{ascending:false});
-  if(error){
-   reviewsTrack.innerHTML='';
-   const msg=document.createElement('div');
-   msg.className='review-empty';
-   const title=document.createElement('strong'); title.textContent='Customer reviews';
-   const desc=document.createElement('p'); desc.textContent='Reviews will appear here once the review service is connected.';
-   msg.append(title,desc); reviewsTrack.append(msg);
-   console.error('Could not load landscaping reviews:',error.message);
-   return;
-  }
-  reviewsTrack.innerHTML='';
-  if(!data||data.length===0){
-   const empty=document.createElement('div');
-   empty.className='review-empty';
-   const title=document.createElement('strong'); title.textContent='Be the first to leave a review 🍂';
-   const desc=document.createElement('p'); desc.textContent='Customer reviews submitted through this form will appear here.';
-   empty.append(title,desc); reviewsTrack.append(empty);
-   return;
-  }
-  data.forEach(review=>reviewsTrack.append(addReviewCard(review)));
- }
- loadCustomerReviews();
- document.getElementById('reviewForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const form=e.currentTarget;
-  const data=new FormData(form);
-  const ratingMatch=String(data.get('Rating')||'').match(/^\d+/);
-  const payload={
-   reviewer_name:String(data.get('Reviewer name')||'').trim(),
-   service_received:String(data.get('Service received')||'').trim(),
-   review:String(data.get('Review')||'').trim(),
-   rating:ratingMatch?Number(ratingMatch[0]):0
-  };
-  if(!payload.reviewer_name||!payload.service_received||!payload.review||payload.rating<1||payload.rating>5){
-   reviewStatus.textContent='Please complete all required fields and choose a rating.';
-   return;
-  }
-  const button=form.querySelector('button[type="submit"]');
-  button.disabled=true;
-  reviewStatus.textContent='Submitting your review…';
-  const {error}=await supabaseClient.from('landscaping_reviews').insert(payload);
-  button.disabled=false;
-  if(error){
-   reviewStatus.textContent='Your review could not be posted: '+(error.message||'Unknown database error')+'.';
-   console.error('Could not submit landscaping review:',error.message);
-   return;
-  }
-  form.reset();
-  reviewStatus.textContent='Thank you! Your review has been added to Customer Reviews below.';
-  await loadCustomerReviews();
-  reviewsTrack.scrollTo({left:0,behavior:'smooth'});
- });
- document.getElementById('jobForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const data=new FormData(e.currentTarget);
-  const lines=['LAWSONS LANDSCAPING — EMPLOYMENT APPLICATION','',...Array.from(data.entries()).map(([k,v])=>k+': '+(String(v).trim()||'Not provided'))];
-  const subject='Lawsons Landscaping Employment Application — '+(data.get('Full name')||'New applicant');
-  const url='mailto:lawsonhughes53@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
-  document.getElementById('jobStatus').textContent='Opening your email app with your completed application. Please review it and press Send.';
-  window.location.href=url;
- });
-})();
-</script>
-<script>
-(function(){
- function updatePrice(group,button){
-  const low=Number(group.dataset.low);
-  const high=Number(group.dataset.high);
-  const tier=button.dataset.tier;
-  const amount=tier==='low'?low:tier==='high'?high:(low+high)/2;
-  group.querySelectorAll('.price-option').forEach(function(item){
-   const active=item===button;
-   item.classList.toggle('active',active);
-   item.setAttribute('aria-pressed',active?'true':'false');
-  });
-  const price=group.querySelector('.price');
-  if(price)price.textContent='$'+Math.round(amount)+' '+group.dataset.unit;
- }
- document.querySelectorAll('.price-options').forEach(function(group){
-  const selected=group.querySelector('.price-option.active')||group.querySelector('.price-option[data-tier="mid"]');
-  if(selected)updatePrice(group,selected);
- });
- document.addEventListener('click',function(event){
-  const target=event.target;
-  if(!target||typeof target.closest!=='function')return;
-  const button=target.closest('.price-option');
-  if(!button)return;
-  const group=button.closest('.price-options');
-  if(group)updatePrice(group,button);
- });
-})();
-</script>
-<script>
-(function(){
- const money=n=>'$'+(Math.round((n+Number.EPSILON)*100)/100).toFixed(2);
- const get=id=>document.getElementById(id);
- const number=id=>{const el=get(id);return el?Number(el.value):0};
- const perArea=(sqft,rate,base,min=0)=>Math.max(min,sqft*rate/base);
- const service={
-  mow:x=>perArea(x,42,10890,30),
-  fert:x=>perArea(x,60,10890,30),
-  leaves:x=>x*10,
-  hedges:x=>x*8,
-  wash:x=>perArea(x,.14,1,75),
-  windows:x=>x*8.5,
-  gutters:x=>x,
-  cleanup:()=>150,
-  aeration:x=>perArea(x,150,10890,95)
- };
- const formulas={
-  'bundle-combo':()=>service.mow(number('bundleLawnArea'))+service.fert(number('bundleLawnArea'))+service.hedges(number('bundleLawnHedges')),
-  'bundle-mow-leaves':()=>service.mow(number('bundleMowLeafArea'))+service.leaves(number('bundleMowLeafBags')),
-  'bundle-mow-hedges':()=>service.mow(number('bundleMowHedgeArea'))+service.hedges(number('bundleMowHedgeCount')),
-  'bundle-wash-windows':()=>service.wash(number('bundleWashWindowArea'))+service.windows(number('bundleWashWindowCount')),
-  'bundle-gutter-leaves':()=>service.gutters(number('bundleGutterFeet'))+service.leaves(number('bundleGutterBags')),
-  'bundle-seasonal':()=>service.mow(number('bundleSeasonalArea'))+service.cleanup()+service.hedges(number('bundleSeasonalHedges')),
-  'bundle-hedges-leaves':()=>service.hedges(number('bundleHedgeCount'))+service.leaves(number('bundleHedgeBags')),
-  'bundle-exterior':()=>service.wash(number('bundleExteriorWashArea'))+service.windows(number('bundleExteriorWindows'))+service.gutters(number('bundleExteriorGutters')),
-  'bundle-fert-aeration':()=>service.fert(number('bundleFertArea'))+service.aeration(number('bundleFertArea')),
-  'bundle-drive-windows':()=>service.wash(number('bundleDriveArea'))+service.windows(number('bundleDriveWindows')),
-  'bundle-property':()=>service.cleanup()+service.hedges(number('bundlePropertyHedges'))+service.leaves(number('bundlePropertyBags'))
- };
- function update(group){
-  const id=group.dataset.calculator;
-  const fmt=slider=>{
-   const n=Number(slider.value),key=slider.id.toLowerCase();
-   if(key.includes('area'))return n.toLocaleString()+' sq. ft.';
-   if(key.includes('feet'))return n.toLocaleString()+' linear ft.';
-   if(key.includes('window'))return n+' windows';
-   if(key.includes('bag'))return n+' bags';
-   if(key.includes('hedge'))return n+' hedges/shrubs';
-   return n.toLocaleString();
-  };
-  group.querySelectorAll('input[type="range"]').forEach(slider=>{
-   const label=group.querySelector('label[for="'+slider.id+'"]');
-   const out=label&&label.querySelector('output');
-   if(out)out.textContent=fmt(slider);
-   slider.setAttribute('aria-valuetext',fmt(slider));
-  });
-  const subtotal=formulas[id]?formulas[id]():0;
-  const savings=subtotal*.15,finalPrice=subtotal-savings;
-  const price=group.querySelector('.price');
-  if(price)price.textContent=money(finalPrice)+' estimated total';
-  let note=group.querySelector('.bundle-calculation-note');
-  if(!note){
-   note=document.createElement('small');
-   note.className='bundle-calculation-note';
-   price.insertAdjacentElement('afterend',note);
-  }
-  note.textContent='Combined services: '+money(subtotal)+' · 15% bundle savings: −'+money(savings);
- }
- document.querySelectorAll('.bundle-column .price-options[data-calculator^="bundle-"]').forEach(group=>{
-  const sliders=group.querySelectorAll('input[type="range"]');
-  sliders.forEach(slider=>{
-   slider.disabled=false;
-   slider.removeAttribute('disabled');
-   slider.step='1';
-   slider.style.cssText+=';display:block!important;position:relative;z-index:2;pointer-events:auto!important;touch-action:pan-y';
-   slider.addEventListener('input',()=>update(group));
-   slider.addEventListener('change',()=>update(group));
-  });
-  update(group);
- });
- document.addEventListener('input',event=>{
-  const group=event.target.closest&&event.target.closest('.bundle-column .price-options[data-calculator^="bundle-"]');
-  if(group&&event.target.matches('input[type="range"]'))update(group);
- },true);
-})();
 </script>
 <script>
 (function(){
  'use strict';
- const money=n=>'$'+(Math.round((n+Number.EPSILON)*100)/100).toFixed(2);
- const get=id=>document.getElementById(id);
- const n=id=>{const el=get(id);return el?Number(el.value):0};
- const area=(v,rate,base,min=0)=>Math.max(min,v*rate/base);
+ const money=n=>'$'+(Math.round((Number(n)+Number.EPSILON)*100)/100).toFixed(2);
+ const el=id=>document.getElementById(id);
+ const val=id=>{const x=el(id);return x?Number(x.value)||0:0};
+ const lawnRate=(area,rate,min=0)=>Math.max(min,area*rate/8000);
  const services={
-  mow:v=>area(v,42,10890,30),
-  fert:v=>area(v,60,10890,30),
-  leaves:v=>v*10,
-  hedge:v=>v*8,
-  wash:v=>area(v,140,1000,75),
-  windows:(v,rate=8.5)=>v*rate,
-  gutters:v=>v,
-  cleanup:()=>150,
-  aeration:v=>area(v,150,10890,95)
+  mow:area=>lawnRate(area,42,30),
+  fert:area=>lawnRate(area,60,30),
+  leaves:bags=>bags*10,
+  hedges:count=>count*8,
+  wash:area=>Math.max(75,area*.14),
+  windows:(count,rate=8.5)=>count*rate,
+  gutters:feet=>feet,
+  cleanup:level=>150*(level<=50?.75+(level-1)/49*.25:1+(level-50)/50*.4),
+  aeration:area=>Math.max(95,area*150/8000)
  };
- const bundleTotals={
-  'bundle-combo':()=>services.mow(n('bundleLawnArea'))+services.fert(n('bundleLawnArea'))+services.hedge(n('bundleLawnHedges')),
-  'bundle-mow-leaves':()=>services.mow(n('bundleMowLeafArea'))+services.leaves(n('bundleMowLeafBags')),
-  'bundle-mow-hedges':()=>services.mow(n('bundleMowHedgeArea'))+services.hedge(n('bundleMowHedgeCount')),
-  'bundle-wash-windows':()=>services.wash(n('bundleWashWindowArea'))+services.windows(n('bundleWashWindowCount')),
-  'bundle-gutter-leaves':()=>services.gutters(n('bundleGutterFeet'))+services.leaves(n('bundleGutterBags')),
-  'bundle-seasonal':()=>services.mow(n('bundleSeasonalArea'))+services.cleanup()+services.hedge(n('bundleSeasonalHedges')),
-  'bundle-hedges-leaves':()=>services.hedge(n('bundleHedgeCount'))+services.leaves(n('bundleHedgeBags')),
-  'bundle-exterior':()=>services.wash(n('bundleExteriorWashArea'))+services.windows(n('bundleExteriorWindows'))+services.gutters(n('bundleExteriorGutters')),
-  'bundle-fert-aeration':()=>services.fert(n('bundleFertArea'))+services.aeration(n('bundleFertArea')),
-  'bundle-drive-windows':()=>services.wash(n('bundleDriveArea'))+services.windows(n('bundleDriveWindows')),
-  'bundle-property':()=>services.cleanup()+services.hedge(n('bundlePropertyHedges'))+services.leaves(n('bundlePropertyBags'))
+ const formulas={
+  'bundle-combo':()=>services.mow(val('bundleLawnArea'))+services.fert(val('bundleLawnArea'))+services.hedges(val('bundleLawnHedges')),
+  'bundle-mow-leaves':()=>services.mow(val('bundleMowLeafArea'))+services.leaves(val('bundleMowLeafBags')),
+  'bundle-mow-hedges':()=>services.mow(val('bundleMowHedgeArea'))+services.hedges(val('bundleMowHedgeCount')),
+  'bundle-wash-windows':()=>services.wash(val('bundleWashWindowArea'))+services.windows(val('bundleWashWindowCount')),
+  'bundle-gutter-leaves':()=>services.gutters(val('bundleGutterFeet'))+services.leaves(val('bundleGutterBags')),
+  'bundle-seasonal':()=>services.mow(val('bundleSeasonalArea'))+services.cleanup(50)+services.hedges(val('bundleSeasonalHedges')),
+  'bundle-hedges-leaves':()=>services.hedges(val('bundleHedgeCount'))+services.leaves(val('bundleHedgeBags')),
+  'bundle-exterior':()=>services.wash(val('bundleExteriorWashArea'))+services.windows(val('bundleExteriorWindows'))+services.gutters(val('bundleExteriorGutters')),
+  'bundle-fert-aeration':()=>services.fert(val('bundleFertArea'))+services.aeration(val('bundleFertArea')),
+  'bundle-drive-windows':()=>services.wash(val('bundleDriveArea'))+services.windows(val('bundleDriveWindows')),
+  'bundle-property':()=>services.cleanup(50)+services.hedges(val('bundlePropertyHedges'))+services.leaves(val('bundlePropertyBags'))
  };
- function labelValue(slider){
+ function sliderText(slider){
   const v=Number(slider.value),id=slider.id.toLowerCase();
   if(id.includes('area'))return v.toLocaleString()+' sq. ft.';
   if(id.includes('feet')||id.includes('gutter'))return v.toLocaleString()+' linear ft.';
@@ -1013,51 +467,76 @@
   if(id.includes('hedge'))return v+' hedges/shrubs';
   if(id==='brusharea')return v===50?'Medium':v<50?'Small job':'Large job';
   if(id==='cleanuplevel')return v===50?'Typical':v<50?'Light workload':'Heavy workload';
+  if(id==='plantcount')return v+' plants';
+  if(id==='driverea')return v.toLocaleString()+' sq. ft.';
+  if(id==='lightlength')return v+' linear ft.';
   return v.toLocaleString();
  }
+ function updateTier(group,slider){
+  let tier=group.querySelector('.slider-tier');
+  if(!tier){
+   tier=document.createElement('div');tier.className='slider-tier';tier.setAttribute('aria-label','Selected job size');
+   const indicator=document.createElement('i');indicator.className='slider-tier-indicator';tier.append(indicator);
+   ['Small','Medium','Large'].forEach((name,i)=>{const span=document.createElement('span');span.textContent=name;tier.append(span)});
+   slider.insertAdjacentElement('beforebegin',tier);
+  }
+  const min=Number(slider.min||0),max=Number(slider.max||100),v=Number(slider.value);
+  let idx=Math.min(2,Math.max(0,Math.floor(((v-min)/(max-min||1))*3)));
+  if(slider.id==='brushArea')idx=v<50?0:v===50?1:2;
+  if(slider.id==='cleanupLevel')idx=v<34?0:v<=67?1:2;
+  tier.style.setProperty('--tier-index',idx);
+  tier.querySelectorAll('span').forEach((span,i)=>{span.classList.toggle('active',i===idx);span.setAttribute('aria-current',i===idx?'true':'false')});
+ }
  function updateGroup(group){
-  const sliders=Array.from(group.querySelectorAll('input.service-slider[type="range"]'));
+  const sliders=[...group.querySelectorAll('input.service-slider[type="range"]')];
   if(!sliders.length)return;
   sliders.forEach(slider=>{
+   const text=sliderText(slider);
    const label=group.querySelector('label[for="'+slider.id+'"]');
    const output=label&&label.querySelector('output');
-   const text=labelValue(slider);
    if(output)output.textContent=text;
    slider.setAttribute('aria-valuetext',text);
   });
-  const type=group.dataset.calculator;
-  const price=group.querySelector('.price');
+  const primary=sliders[0];
+  updateTier(group,primary);
+  const type=group.dataset.calculator,price=group.querySelector('.price');
   if(!price)return;
   if(type.startsWith('bundle-')){
-   const subtotal=bundleTotals[type]?bundleTotals[type]():0;
-   const discounted=subtotal*.85;
-   price.textContent=money(discounted)+' estimated total';
+   const subtotal=formulas[type]?formulas[type]():0;
+   const discount=Number(group.dataset.discount||.15);
+   price.textContent=money(subtotal*(1-discount))+' estimated total';
    return;
   }
-  const slider=sliders[0],v=Number(slider.value);
-  let total=null;
-  if(type==='area')total=Math.max(Number(group.dataset.minimum||0),Number(group.dataset.rate)*v/Number(group.dataset.reference));
-  else if(type==='quantity')total=v*Number(group.dataset.rate);
-  else if(type==='windows'){
+  const v=Number(primary.value);
+  let total=null,result='estimated total';
+  if(type==='area'){
+   total=Math.max(Number(group.dataset.minimum||0),Number(group.dataset.rate)*v/Number(group.dataset.reference||8000));
+   result=group.dataset.unit||'estimated total';
+  }else if(type==='quantity'){
+   total=v*Number(group.dataset.rate);result=group.dataset.unit||'estimated total';
+  }else if(type==='windows'){
    const select=group.querySelector('.service-select');
    const rate=select&&select.value==='both'?Number(group.dataset.both):Number(group.dataset.exterior);
    total=v*rate;
-  }else if(type==='multiplier'||type==='brush'){
+  }else if(type==='multiplier'){
+   total=services.cleanup(v);
+  }else if(type==='brush'){
    const factor=v<=50?.8+(v-1)/49*.2:1+(v-50)/50*.25;
-   total=Number(group.dataset.rate)*factor;
+   total=220*factor;
+  }else if(type==='quote'){
+   price.textContent='Custom estimate';return;
   }
-  if(total!==null)price.textContent=money(total)+(type==='area'?' '+(group.dataset.unit||'estimated total'):' estimated total');
+  if(total!==null)price.textContent=money(total)+' '+result;
  }
- function updateFromEvent(event){
+ function refreshFromEvent(event){
   const target=event.target;
-  if(!target||!target.matches||!target.matches('input.service-slider[type="range"]'))return;
-  const group=target.closest('.price-options[data-calculator]');
-  if(group)updateGroup(group);
+  if(target&&target.matches&&target.matches('input.service-slider[type="range"],.service-select')){
+   const group=target.closest('.price-options[data-calculator]');
+   if(group)updateGroup(group);
+  }
  }
- // Capture input/change from native iOS Safari range controls, as well as desktop controls.
- document.addEventListener('input',updateFromEvent,true);
- document.addEventListener('change',updateFromEvent,true);
- // Initialize all outputs/prices using the same calculator used during interaction.
+ document.addEventListener('input',refreshFromEvent,true);
+ document.addEventListener('change',refreshFromEvent,true);
  document.querySelectorAll('.price-options[data-calculator]').forEach(updateGroup);
 })();
 </script>
