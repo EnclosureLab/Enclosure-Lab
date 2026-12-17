@@ -184,7 +184,7 @@
 /* Touch-first range slider support for iOS and Android */
 @media (hover:none) and (pointer:coarse){
  .price-options input[type="range"].service-slider{
-  touch-action:none!important;
+  touch-action:pan-y!important;
   -webkit-user-select:none;
   user-select:none;
   pointer-events:auto!important;
@@ -1030,36 +1030,93 @@
 })();
 </script>
 
+
 <script>
 (function(){
- function updateFromTouch(slider,touch){
-  const rect=slider.getBoundingClientRect();
-  if(!rect.width)return;
-  const min=Number(slider.min||0),max=Number(slider.max||100);
-  const step=Number(slider.step||1);
-  const ratio=Math.max(0,Math.min(1,(touch.clientX-rect.left)/rect.width));
-  const raw=min+ratio*(max-min);
-  const value=Math.max(min,Math.min(max,min+Math.round((raw-min)/step)*step));
-  if(Number(slider.value)!==value){
-   slider.value=String(value);
-   slider.dispatchEvent(new Event('input',{bubbles:true}));
-  }
+ 'use strict';
+ const money=n=>'$'+(Math.round((n+Number.EPSILON)*100)/100).toFixed(2);
+ const get=id=>document.getElementById(id);
+ const n=id=>{const el=get(id);return el?Number(el.value):0};
+ const area=(v,rate,base,min=0)=>Math.max(min,v*rate/base);
+ const services={
+  mow:v=>area(v,42,10890,30),
+  fert:v=>area(v,60,10890,30),
+  leaves:v=>v*10,
+  hedge:v=>v*8,
+  wash:v=>area(v,140,1000,75),
+  windows:(v,rate=8.5)=>v*rate,
+  gutters:v=>v,
+  cleanup:()=>150,
+  aeration:v=>area(v,150,10890,95)
+ };
+ const bundleTotals={
+  'bundle-combo':()=>services.mow(n('bundleLawnArea'))+services.fert(n('bundleLawnArea'))+services.hedge(n('bundleLawnHedges')),
+  'bundle-mow-leaves':()=>services.mow(n('bundleMowLeafArea'))+services.leaves(n('bundleMowLeafBags')),
+  'bundle-mow-hedges':()=>services.mow(n('bundleMowHedgeArea'))+services.hedge(n('bundleMowHedgeCount')),
+  'bundle-wash-windows':()=>services.wash(n('bundleWashWindowArea'))+services.windows(n('bundleWashWindowCount')),
+  'bundle-gutter-leaves':()=>services.gutters(n('bundleGutterFeet'))+services.leaves(n('bundleGutterBags')),
+  'bundle-seasonal':()=>services.mow(n('bundleSeasonalArea'))+services.cleanup()+services.hedge(n('bundleSeasonalHedges')),
+  'bundle-hedges-leaves':()=>services.hedge(n('bundleHedgeCount'))+services.leaves(n('bundleHedgeBags')),
+  'bundle-exterior':()=>services.wash(n('bundleExteriorWashArea'))+services.windows(n('bundleExteriorWindows'))+services.gutters(n('bundleExteriorGutters')),
+  'bundle-fert-aeration':()=>services.fert(n('bundleFertArea'))+services.aeration(n('bundleFertArea')),
+  'bundle-drive-windows':()=>services.wash(n('bundleDriveArea'))+services.windows(n('bundleDriveWindows')),
+  'bundle-property':()=>services.cleanup()+services.hedge(n('bundlePropertyHedges'))+services.leaves(n('bundlePropertyBags'))
+ };
+ function labelValue(slider){
+  const v=Number(slider.value),id=slider.id.toLowerCase();
+  if(id.includes('area'))return v.toLocaleString()+' sq. ft.';
+  if(id.includes('feet')||id.includes('gutter'))return v.toLocaleString()+' linear ft.';
+  if(id.includes('window'))return v+' windows';
+  if(id.includes('bag'))return v+' bags';
+  if(id.includes('hedge'))return v+' hedges/shrubs';
+  if(id==='brusharea')return v===50?'Medium':v<50?'Small job':'Large job';
+  if(id==='cleanuplevel')return v===50?'Typical':v<50?'Light workload':'Heavy workload';
+  return v.toLocaleString();
  }
- document.querySelectorAll('.price-options input[type="range"].service-slider').forEach(slider=>{
-  slider.addEventListener('touchstart',event=>{
-   const touch=event.touches&&event.touches[0];if(!touch)return;
-   event.preventDefault();
-   updateFromTouch(slider,touch);
-  },{passive:false});
-  slider.addEventListener('touchmove',event=>{
-   const touch=event.touches&&event.touches[0];if(!touch)return;
-   event.preventDefault();
-   updateFromTouch(slider,touch);
-  },{passive:false});
-  slider.addEventListener('touchend',()=>{
-   slider.dispatchEvent(new Event('change',{bubbles:true}));
-  },{passive:true});
- });
+ function updateGroup(group){
+  const sliders=Array.from(group.querySelectorAll('input.service-slider[type="range"]'));
+  if(!sliders.length)return;
+  sliders.forEach(slider=>{
+   const label=group.querySelector('label[for="'+slider.id+'"]');
+   const output=label&&label.querySelector('output');
+   const text=labelValue(slider);
+   if(output)output.textContent=text;
+   slider.setAttribute('aria-valuetext',text);
+  });
+  const type=group.dataset.calculator;
+  const price=group.querySelector('.price');
+  if(!price)return;
+  if(type.startsWith('bundle-')){
+   const subtotal=bundleTotals[type]?bundleTotals[type]():0;
+   const discounted=subtotal*.85;
+   price.textContent=money(discounted)+' estimated total';
+   return;
+  }
+  const slider=sliders[0],v=Number(slider.value);
+  let total=null;
+  if(type==='area')total=Math.max(Number(group.dataset.minimum||0),Number(group.dataset.rate)*v/Number(group.dataset.reference));
+  else if(type==='quantity')total=v*Number(group.dataset.rate);
+  else if(type==='windows'){
+   const select=group.querySelector('.service-select');
+   const rate=select&&select.value==='both'?Number(group.dataset.both):Number(group.dataset.exterior);
+   total=v*rate;
+  }else if(type==='multiplier'||type==='brush'){
+   const factor=v<=50?.8+(v-1)/49*.2:1+(v-50)/50*.25;
+   total=Number(group.dataset.rate)*factor;
+  }
+  if(total!==null)price.textContent=money(total)+(type==='area'?' '+(group.dataset.unit||'estimated total'):' estimated total');
+ }
+ function updateFromEvent(event){
+  const target=event.target;
+  if(!target||!target.matches||!target.matches('input.service-slider[type="range"]'))return;
+  const group=target.closest('.price-options[data-calculator]');
+  if(group)updateGroup(group);
+ }
+ // Capture input/change from native iOS Safari range controls, as well as desktop controls.
+ document.addEventListener('input',updateFromEvent,true);
+ document.addEventListener('change',updateFromEvent,true);
+ // Initialize all outputs/prices using the same calculator used during interaction.
+ document.querySelectorAll('.price-options[data-calculator]').forEach(updateGroup);
 })();
 </script>
 </body></html>
