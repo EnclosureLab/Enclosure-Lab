@@ -136,6 +136,12 @@
 .leaf-bag-step{width:42px;height:42px;flex:0 0 42px;border:1px solid #b8d5cb;border-radius:9px;background:#e7f1ee;color:#24584b;font-size:1.4rem;font-weight:800;cursor:pointer}
 .leaf-bag-step:hover{background:#d8eae4}
 
+
+.service-slider{display:block;width:100%;margin:12px 0 5px;accent-color:#7c351e;cursor:pointer;min-height:28px}
+.service-slider:focus-visible,.service-select:focus-visible{outline:3px solid #d9a45e;outline-offset:3px}
+.service-select{display:block;width:100%;padding:10px 12px;border:1px solid #d8c4a9;border-radius:9px;background:#fff;color:var(--ink);font:600 .9rem "DM Sans",sans-serif;margin:6px 0 12px}
+.slider-ends{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.76rem}
+.price-options .price{display:block;font-size:1.35rem;margin:8px 0 5px}
 </style>
 </head>
 <body><div class="leaf-fall" aria-hidden="true"><span>❄</span><span>❅</span><span>❄</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span><span>❄</span></div>
@@ -157,31 +163,28 @@
 </div></div></div>
 </section>
 <section class="page" id="prices"><div class="section"><div class="wrap"><div class="section-heading"><p class="eyebrow">STRAIGHTFORWARD PRICING</p><h2>Services & prices</h2><p>Expand any service to see what's included and the estimated price range.</p></div><div class="price-intro">Prices depend on the size and shape of the area, the work requested, and other details noted below. A free property quote helps determine the final price.</div>
-<div class="pricing-columns"><div class="pricing-column"><h3 class="pricing-column-title">Individual services</h3><div class="price-list">
-<details class="faq"><summary>Mowing</summary><div class="faq-body"><p>Mowing includes mowing, weed eating, and leaf blowing.</p><div class="price-options" data-low="30" data-high="63" data-unit="per visit"><span class="option-label">Choose your yard size</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Small yard</button><button type="button" class="price-option active" data-tier="mid">Medium yard</button><button type="button" class="price-option" data-tier="high">Large yard</button></div><span class="price">$45 per visit</span><small class="price-note">Final price depends on yard size and shape.</small></div></div></details>
-<details class="faq"><summary>Fertilizer</summary><div class="faq-body"><p>Fertilization with the fertilizer of your choice.</p><div class="price-options" data-low="45" data-high="95" data-unit="per application"><span class="option-label">Choose your yard size</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Small yard</button><button type="button" class="price-option active" data-tier="mid">Medium yard</button><button type="button" class="price-option" data-tier="high">Large yard</button></div><span class="price">$28 per application</span><small class="price-note">Final price depends on area and product selected.</small></div></div></details>
-<details class="faq"><summary>Leaf Pickup</summary><div class="faq-body"><p>Bagged leaf pickup with straightforward per-bag pricing. Choose the number of bags and see your total before requesting service.</p><div class="price-options leaf-bag-pricing" data-price-per-bag="10"><label class="option-label" for="leafBagCount">Number of bags</label><div class="leaf-bag-controls"><button type="button" class="leaf-bag-step" data-step="-1" aria-label="Remove one bag">−</button><input id="leafBagCount" class="leaf-bag-count" type="number" min="1" max="500" step="1" value="1" inputmode="numeric" aria-label="Number of leaf bags"><button type="button" class="leaf-bag-step" data-step="1" aria-label="Add one bag">+</button></div><span class="price leaf-bag-total" aria-live="polite">$10.00 total</span><small class="price-note">$10.00 per bag. Total is calculated as bags × $10.00.</small></div></div></details>
-<details class="faq"><summary>Hedge Trimming</summary><div class="faq-body"><p>Trimming hedges based on their number and size.</p><div class="price-options" data-low="27" data-high="90" data-unit="per job"><span class="option-label">Choose the amount of trimming</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Small job</button><button type="button" class="price-option active" data-tier="mid">Medium job</button><button type="button" class="price-option" data-tier="high">Large job</button></div><span class="price">$50 per job</span><small class="price-note">Final price depends on hedge count and size.</small></div></div></details>
-<details class="faq"><summary>Pressure Washing</summary><div class="faq-body"><p>Pressure washing for driveways, sidewalks, and patios. Full house washes are not offered.</p><div class="price-options" data-low="74" data-high="222" data-unit="per job"><span class="option-label">Choose the area size</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Small area</button><button type="button" class="price-option active" data-tier="mid">Medium area</button><button type="button" class="price-option" data-tier="high">Large area</button></div><span class="price">$140 per job</span><small class="price-note">Final price depends on the area being washed.</small></div></div></details>
-<details class="faq"><summary>Window Cleaning</summary><div class="faq-body"><p>Window cleaning price depends on the size and number of windows.</p><div class="price-options" data-low="111" data-high="259" data-unit="per job"><span class="option-label">Choose the number of windows</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Few windows</button><button type="button" class="price-option active" data-tier="mid">Average number</button><button type="button" class="price-option" data-tier="high">Many windows</button></div><span class="price">$115 per job</span><small class="price-note">Final price depends on window count and size.</small></div></div></details>
-
-
-<details class="faq"><summary>Planting &amp; Landscape Updates</summary><div class="faq-body"><p>Plant flowers, shrubs, and small landscape additions in existing beds. Plant cost and soil preparation are included in the final estimate as specified.</p><div class="price-options" data-low="135" data-high="1050" data-unit="per project"><span class="option-label">Choose project size</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">A few plants</button><button type="button" class="price-option active" data-tier="mid">Several plants</button><button type="button" class="price-option" data-tier="high">Larger update</button></div><span class="price">$350 per project</span><small class="price-note">Estimate varies with plant selection, quantities, and labor.</small></div></div></details>
-<details class="faq"><summary>Spring &amp; Fall Yard Cleanup</summary><div class="faq-body"><p>Seasonal cleanup of leaves, dead annuals, small branches, and general yard debris. Haul-away can affect the price.</p><div class="price-options" data-low="122" data-high="324" data-unit="per cleanup"><span class="option-label">Choose cleanup size</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Light cleanup</button><button type="button" class="price-option active" data-tier="mid">Average cleanup</button><button type="button" class="price-option" data-tier="high">Heavy cleanup</button></div><span class="price">$240 per cleanup</span><small class="price-note">Typical estimate for yard cleanup; heavy debris and disposal may cost extra.</small></div></div></details>
-
-<details class="faq"><summary>Brush &amp; Overgrowth Removal</summary><div class="faq-body"><p>Remove weeds, vines, small brush, and manageable overgrowth from yard edges and landscape areas. Tree work and hazardous removals are excluded.</p><div class="price-options" data-low="113" data-high="405" data-unit="per job"><span class="option-label">Choose work level</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Light growth</button><button type="button" class="price-option active" data-tier="mid">Moderate growth</button><button type="button" class="price-option" data-tier="high">Heavy growth</button></div><span class="price">$290 per job</span><small class="price-note">Final price depends on density, access, and debris hauling.</small></div></div></details>
-<details class="faq"><summary>Gutter Cleaning</summary><div class="faq-body"><p>Remove leaves and debris from accessible gutters and tidy up the work area. Height, roof access, and gutter condition affect pricing.</p><div class="price-options" data-low="90" data-high="225" data-unit="per home"><span class="option-label">Choose home size</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Small home</button><button type="button" class="price-option active" data-tier="mid">Average home</button><button type="button" class="price-option" data-tier="high">Large home</button></div><span class="price">$175 per home</span><small class="price-note">Planning estimate only; tall or difficult-to-access gutters may cost more.</small></div></div></details>
-<details class="faq"><summary>Gravel Driveway Refresh</summary><div class="faq-body"><p>Refresh an existing gravel driveway with material spreading and light touch-up work. New gravel and delivery are priced according to quantity and distance.</p><div class="price-options" data-low="270" data-high="810" data-unit="per project"><span class="option-label">Choose driveway size</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Small driveway</button><button type="button" class="price-option active" data-tier="mid">Medium driveway</button><button type="button" class="price-option" data-tier="high">Large driveway</button></div><span class="price">$600 per project</span><small class="price-note">Material, delivery, and grading requirements can change the estimate.</small></div></div></details>
-
-<details class="faq"><summary>Holiday Light Installation</summary><div class="faq-body"><p>Seasonal installation and takedown of outdoor holiday lights on accessible rooflines and landscape features. Lighting/materials may be separate.</p><div class="price-options" data-low="225" data-high="585" data-unit="per project"><span class="option-label">Choose display size</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Simple display</button><button type="button" class="price-option active" data-tier="mid">Average display</button><button type="button" class="price-option" data-tier="high">Large display</button></div><span class="price">$450 per project</span><small class="price-note">Planning estimate; roof height, design, and lighting supplied affect the final cost.</small></div></div></details>
-</div></div><div class="pricing-column bundle-column"><h3 class="pricing-column-title">Service bundles</h3><div class="price-list">
-<details class="faq"><summary>Mulch &amp; Flower-Bed Refresh <span class="badge">Bundle</span></summary><div class="faq-body"><span class="badge">Bundle — 20% off combined service prices</span><p>Refresh existing beds with edging, light weed removal, and mulch installation. Material quantity and bed preparation affect the final quote.</p><div class="price-options" data-low="270" data-high="720" data-unit="per job"><span class="option-label">Choose project size</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Small beds</button><button type="button" class="price-option active" data-tier="mid">Average beds</button><button type="button" class="price-option" data-tier="high">Large beds</button></div><span class="price">$300 per job</span><small class="price-note">Planning range based on Chattanooga-area bed refresh estimates; mulch quantity and materials can change the price.</small></div></div></details>
-<details class="faq"><summary>Lawn Aeration &amp; Overseeding <span class="badge">Bundle</span></summary><div class="faq-body"><span class="badge">Bundle — 20% off combined service prices</span><p>Improve thin lawn areas with aeration and/or overseeding when seasonal conditions are suitable.</p><div class="price-options" data-low="167" data-high="266" data-unit="per service"><span class="option-label">Choose lawn size</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Small lawn</button><button type="button" class="price-option active" data-tier="mid">Medium lawn</button><button type="button" class="price-option" data-tier="high">Large lawn</button></div><span class="price">$150 per service</span><small class="price-note">Chattanooga estimates commonly fall around $95–$205 depending on service and lawn size.</small></div></div></details>
-<details class="faq"><summary>Commercial &amp; Rental Property Maintenance <span class="badge">Bundle</span></summary><div class="faq-body"><span class="badge">Bundle — 20% off combined service prices</span><p>Recurring mowing, trimming, and basic exterior upkeep for small commercial sites and rental properties.</p><div class="price-options" data-low="135" data-high="450" data-unit="per month starting estimate"><span class="option-label">Choose property size</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Small property</button><button type="button" class="price-option active" data-tier="mid">Medium property</button><button type="button" class="price-option" data-tier="high">Large property</button></div><span class="price">$325 per month starting estimate</span><small class="price-note">Monthly estimates assume routine maintenance; visit frequency and site size determine the written quote.</small></div></div></details>
-
-<details class="faq"><summary>Mowing + Fertilizer <span class="badge">Bundle</span></summary><div class="faq-body"><span class="badge">Bundle — 20% off combined service prices</span><p>Includes mowing, weed eating, leaf blowing, and fertilizer of your choice. Bundle price is the combined individual service price minus 20%.</p><div class="price-options" data-low="60" data-high="158" data-unit="per visit"><span class="option-label">Choose your yard size</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Small yard</button><button type="button" class="price-option active" data-tier="mid">Medium yard</button><button type="button" class="price-option" data-tier="high">Large yard</button></div><span class="price">$109 per visit</span><small class="price-note">Calculated from the selected mowing and fertilizer prices, with 20% off.</small></div></div></details>
-<details class="faq"><summary>Pressure Washing + Mulch &amp; Flower-Bed Refresh <span class="badge">Bundle</span></summary><div class="faq-body"><span class="badge">Bundle — 20% off combined service prices</span><p>Includes pressure washing and mulch/flower-bed refresh. Bundle price is the combined individual service price minus 20%.</p><div class="price-options" data-low="275" data-high="754" data-unit="per job"><span class="option-label">Choose the project size</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Small project</button><button type="button" class="price-option active" data-tier="mid">Medium project</button><button type="button" class="price-option" data-tier="high">Large project</button></div><span class="price">$514 per job</span><small class="price-note">Calculated from the selected pressure-washing and mulch-refresh prices, with 20% off.</small></div></div></details>
-<details class="faq"><summary>Hedge Trimming + Mulch &amp; Flower-Bed Refresh <span class="badge">Bundle</span></summary><div class="faq-body"><span class="badge">Bundle — 20% off combined service prices</span><p>Includes hedge trimming and mulch/flower-bed refresh. Bundle price is the combined individual service price minus 20%.</p><div class="price-options" data-low="238" data-high="648" data-unit="per job"><span class="option-label">Choose the project size</span><div class="option-buttons"><button type="button" class="price-option" data-tier="low">Small project</button><button type="button" class="price-option active" data-tier="mid">Medium project</button><button type="button" class="price-option" data-tier="high">Large project</button></div><span class="price">$324 per job</span><small class="price-note">Calculated from the selected hedge-trimming and mulch-refresh prices, with 20% off.</small></div></div></details>
+<div class="pricing-columns">
+<div class="pricing-column"><h3 class="pricing-column-title">Individual services</h3><div class="price-list">
+<details class="faq"><summary>Mowing</summary><div class="faq-body"><p>Mowing includes mowing, weed eating, and leaf blowing. Adjust the lawn area to see an estimated visit price.</p><div class="price-options" data-calculator="area" data-rate="42" data-reference="10890" data-minimum="30" data-unit="per visit"><label class="option-label" for="mowArea">Lawn area: <output>$\{(10890).toLocaleString()} sq. ft.</output></label><input id="mowArea" class="service-slider" type="range" min="3000" max="30000" step="500" value="10890"><div class="slider-ends"><span>3,000 sq. ft.</span><span>30,000 sq. ft.</span></div><span class="price" aria-live="polite">$42.00 per visit</span><small class="price-note">Uses $42 as the reference price for a ¼-acre lawn. Actual price may vary with slope, obstacles, and grass height.</small></div></div></details>
+<details class="faq"><summary>Fertilizer</summary><div class="faq-body"><p>Fertilization with the fertilizer of your choice. Select the lawn area for an estimated application price.</p><div class="price-options" data-calculator="area" data-rate="60" data-reference="10890" data-minimum="30" data-unit="per application"><label class="option-label" for="fertArea">Lawn area: <output>10,890 sq. ft.</output></label><input id="fertArea" class="service-slider" type="range" min="3000" max="30000" step="500" value="10890"><div class="slider-ends"><span>3,000 sq. ft.</span><span>30,000 sq. ft.</span></div><span class="price" aria-live="polite">$60.00 per application</span><small class="price-note">Uses $60 as the reference price for a ¼-acre lawn. Product choice and lawn condition can affect the final quote.</small></div></div></details>
+<details class="faq"><summary>Leaf Pickup</summary><div class="faq-body"><p>Bagged leaf pickup with straightforward per-bag pricing.</p><div class="price-options" data-calculator="quantity" data-rate="10" data-unit="total"><label class="option-label" for="leafCount">Number of bags: <output>1</output></label><input id="leafCount" class="service-slider" type="range" min="1" max="60" step="1" value="1"><div class="slider-ends"><span>1 bag</span><span>60 bags</span></div><span class="price" aria-live="polite">$10.00 total</span><small class="price-note">$10.00 per bag.</small></div></div></details>
+<details class="faq"><summary>Hedge Trimming</summary><div class="faq-body"><p>Trim hedges and shrubs based on the number selected. Oversized or heavily overgrown hedges may need a custom quote.</p><div class="price-options" data-calculator="quantity" data-rate="8" data-unit="estimated total"><label class="option-label" for="hedgeCount">Number of hedges/shrubs: <output>6</output></label><input id="hedgeCount" class="service-slider" type="range" min="1" max="40" value="6"><div class="slider-ends"><span>1 hedge</span><span>40 hedges</span></div><span class="price" aria-live="polite">$48.00 estimated total</span><small class="price-note">$8 per typical hedge/shrub. Large or difficult hedges may cost more.</small></div></div></details>
+<details class="faq"><summary>Pressure Washing</summary><div class="faq-body"><p>Pressure washing for driveways, sidewalks, and patios. Full house washes are not offered.</p><div class="price-options" data-calculator="area" data-rate="0.14" data-reference="1000" data-minimum="75" data-unit="estimated total"><label class="option-label" for="washArea">Surface area: <output>1,000 sq. ft.</output></label><input id="washArea" class="service-slider" type="range" min="250" max="5000" step="50" value="1000"><div class="slider-ends"><span>250 sq. ft.</span><span>5,000 sq. ft.</span></div><span class="price" aria-live="polite">$140.00 estimated total</span><small class="price-note">Suggested rate: $0.14 per sq. ft. Minimum estimate $75; heavy staining and surface type may affect price.</small></div></div></details>
+<details class="faq"><summary>Window Cleaning</summary><div class="faq-body"><p>Select the actual number of windows. Choose exterior-only or interior and exterior cleaning.</p><div class="price-options" data-calculator="windows" data-exterior="8.5" data-both="12"><label class="option-label" for="windowCount">Number of windows: <output>15</output></label><input id="windowCount" class="service-slider" type="range" min="1" max="60" value="15"><div class="slider-ends"><span>1 window</span><span>60 windows</span></div><label class="option-label" for="windowType">Cleaning type</label><select id="windowType" class="service-select"><option value="exterior">Exterior only — $8.50/window</option><option value="both">Interior and exterior — $12.00/window</option></select><span class="price" aria-live="polite">$127.50 estimated total</span><small class="price-note">Per-window estimates. Very large, high, or specialty windows may require a custom quote.</small></div></div></details>
+<details class="faq"><summary>Planting &amp; Landscape Updates</summary><div class="faq-body"><p>Plant flowers, shrubs, and small landscape additions in existing beds. Select the number of plants to help describe the project.</p><div class="price-options" data-calculator="quote"><label class="option-label" for="plantCount">Number of plants: <output>10</output></label><input id="plantCount" class="service-slider" type="range" min="1" max="100" value="10"><div class="slider-ends"><span>1 plant</span><span>100 plants</span></div><span class="price">Custom estimate</span><small class="price-note">Plant type, plant cost, soil preparation, and labor vary too much for a reliable automatic total. We'll use your selection when preparing a quote.</small></div></div></details>
+<details class="faq"><summary>Spring &amp; Fall Yard Cleanup</summary><div class="faq-body"><p>Seasonal cleanup of leaves, dead annuals, small branches, and general yard debris. Adjust the workload estimate.</p><div class="price-options" data-calculator="multiplier" data-rate="150" data-unit="estimated total"><label class="option-label" for="cleanupLevel">Cleanup workload: <output>Typical</output></label><input id="cleanupLevel" class="service-slider" type="range" min="1" max="3" step="1" value="2" data-labels="Light,Typical,Heavy"><div class="slider-ends"><span>Light</span><span>Heavy</span></div><span class="price" aria-live="polite">$150.00 estimated total</span><small class="price-note">$150 typical cleanup; light is estimated at 25% less and heavy at 40% more. Haul-away/disposal may add cost.</small></div></div></details>
+<details class="faq"><summary>Brush &amp; Overgrowth Removal</summary><div class="faq-body"><p>Select the approximate area with brush or overgrowth. Density and hauling requirements determine the final price.</p><div class="price-options" data-calculator="quote"><label class="option-label" for="brushArea">Affected area: <output>500 sq. ft.</output></label><input id="brushArea" class="service-slider" type="range" min="100" max="5000" step="100" value="500"><div class="slider-ends"><span>100 sq. ft.</span><span>5,000 sq. ft.</span></div><span class="price">Custom estimate</span><small class="price-note">The selected area helps scope the job; growth density, access, and debris hauling need to be assessed before pricing.</small></div></div></details>
+<details class="faq"><summary>Gutter Cleaning</summary><div class="faq-body"><p>Remove leaves and debris from accessible gutters and tidy up the work area. Select the approximate gutter length.</p><div class="price-options" data-calculator="quantity" data-rate="1" data-unit="estimated total"><label class="option-label" for="gutterLength">Gutter length: <output>150 linear ft.</output></label><input id="gutterLength" class="service-slider" type="range" min="50" max="400" step="10" value="150"><div class="slider-ends"><span>50 ft.</span><span>400 ft.</span></div><span class="price" aria-live="polite">$150.00 estimated total</span><small class="price-note">Suggested starting rate: $1 per linear foot. Height, roof access, and gutter condition can change the quote.</small></div></div></details>
+<details class="faq"><summary>Gravel Driveway Refresh</summary><div class="faq-body"><p>Refresh an existing gravel driveway with material spreading and light touch-up work. Select approximate driveway area.</p><div class="price-options" data-calculator="quote"><label class="option-label" for="driveArea">Driveway area: <output>2,000 sq. ft.</output></label><input id="driveArea" class="service-slider" type="range" min="500" max="12000" step="100" value="2000"><div class="slider-ends"><span>500 sq. ft.</span><span>12,000 sq. ft.</span></div><span class="price">Custom estimate</span><small class="price-note">Gravel quantity, delivery distance, grading, and driveway condition determine the final quote.</small></div></div></details>
+<details class="faq"><summary>Holiday Light Installation</summary><div class="faq-body"><p>Seasonal installation and takedown of outdoor holiday lights on accessible rooflines and landscape features. Select the approximate length.</p><div class="price-options" data-calculator="quote"><label class="option-label" for="lightLength">Roofline/display length: <output>100 linear ft.</output></label><input id="lightLength" class="service-slider" type="range" min="20" max="400" step="10" value="100"><div class="slider-ends"><span>20 ft.</span><span>400 ft.</span></div><span class="price">Custom estimate</span><small class="price-note">Roof height, design complexity, takedown, and whether lights are supplied determine the quote.</small></div></div></details>
+</div></div>
+<div class="pricing-column bundle-column"><h3 class="pricing-column-title">Service bundles</h3><div class="price-list">
+<details class="faq"><summary>Mulch &amp; Flower-Bed Refresh <span class="badge">Bundle</span></summary><div class="faq-body"><span class="badge">Bundle — 20% off eligible combined service prices</span><p>Refresh existing beds with edging, light weed removal, and mulch installation.</p><div class="price-options" data-calculator="quote"><label class="option-label" for="mulchArea">Bed area: <output>300 sq. ft.</output></label><input id="mulchArea" class="service-slider" type="range" min="50" max="2000" step="25" value="300"><div class="slider-ends"><span>50 sq. ft.</span><span>2,000 sq. ft.</span></div><span class="price">Custom estimate</span><small class="price-note">Mulch depth, material quantity, edging, and preparation are assessed for a written quote.</small></div></div></details>
+<details class="faq"><summary>Lawn Aeration &amp; Overseeding <span class="badge">Bundle</span></summary><div class="faq-body"><span class="badge">Bundle — 20% off eligible combined service prices</span><p>Improve thin lawn areas with aeration and/or overseeding when seasonal conditions are suitable.</p><div class="price-options" data-calculator="area" data-rate="150" data-reference="10890" data-minimum="95" data-unit="per service"><label class="option-label" for="aerationArea">Lawn area: <output>10,890 sq. ft.</output></label><input id="aerationArea" class="service-slider" type="range" min="3000" max="30000" step="500" value="10890"><div class="slider-ends"><span>3,000 sq. ft.</span><span>30,000 sq. ft.</span></div><span class="price" aria-live="polite">$150.00 per service</span><small class="price-note">Uses $150 as a ¼-acre reference estimate; seed/product quantities and whether one or both services are selected affect final pricing.</small></div></div></details>
+<details class="faq"><summary>Commercial &amp; Rental Property Maintenance <span class="badge">Bundle</span></summary><div class="faq-body"><span class="badge">Recurring service · custom quote</span><p>Recurring mowing, trimming, and basic exterior upkeep for small commercial sites and rental properties.</p><div class="price-options" data-calculator="quote"><label class="option-label" for="commercialVisits">Visits per month: <output>4</output></label><input id="commercialVisits" class="service-slider" type="range" min="1" max="12" value="4"><div class="slider-ends"><span>1 visit</span><span>12 visits</span></div><span class="price">Custom monthly estimate</span><small class="price-note">Property size, service mix, and visit frequency determine the monthly quote.</small></div></div></details>
+<details class="faq"><summary>Mowing + Fertilizer <span class="badge">Bundle</span></summary><div class="faq-body"><span class="badge">Bundle — 20% off combined service prices</span><p>Includes mowing and fertilizer. Choose lawn area; the estimate combines the individual rates with a 20% bundle discount.</p><div class="price-options" data-calculator="bundle-area" data-mow-rate="42" data-fert-rate="60" data-reference="10890" data-minimum="30" data-unit="per visit"><label class="option-label" for="bundleArea">Lawn area: <output>10,890 sq. ft.</output></label><input id="bundleArea" class="service-slider" type="range" min="3000" max="30000" step="500" value="10890"><div class="slider-ends"><span>3,000 sq. ft.</span><span>30,000 sq. ft.</span></div><span class="price" aria-live="polite">$81.60 per visit</span><small class="price-note">Calculated from mowing + fertilizer estimates, less 20%. Actual product and lawn conditions may affect the quote.</small></div></div></details>
+<details class="faq"><summary>Pressure Washing + Mulch &amp; Flower-Bed Refresh <span class="badge">Bundle</span></summary><div class="faq-body"><span class="badge">Bundle — 20% off eligible combined service prices</span><p>Includes pressure washing and mulch/flower-bed refresh.</p><div class="price-options" data-calculator="quote"><label class="option-label" for="washMulchArea">Wash area: <output>1,000 sq. ft.</output></label><input id="washMulchArea" class="service-slider" type="range" min="250" max="5000" step="50" value="1000"><div class="slider-ends"><span>250 sq. ft.</span><span>5,000 sq. ft.</span></div><span class="price">Custom estimate</span><small class="price-note">The mulch portion requires a material and bed-preparation estimate; the 20% discount is applied to eligible combined prices in the written quote.</small></div></div></details>
+<details class="faq"><summary>Hedge Trimming + Mulch &amp; Flower-Bed Refresh <span class="badge">Bundle</span></summary><div class="faq-body"><span class="badge">Bundle — 20% off eligible combined service prices</span><p>Includes hedge trimming and mulch/flower-bed refresh.</p><div class="price-options" data-calculator="quote"><label class="option-label" for="hedgeMulchCount">Number of hedges: <output>6</output></label><input id="hedgeMulchCount" class="service-slider" type="range" min="1" max="40" value="6"><div class="slider-ends"><span>1 hedge</span><span>40 hedges</span></div><span class="price">Custom estimate</span><small class="price-note">The mulch portion is quoted by bed area and materials; the 20% bundle discount applies to eligible combined service prices.</small></div></div></details>
 </div></div></div><div style="margin-top:28px"><a class="btn" href="tel:+14233558230">Request a Free Quote · (423)-355-8230</a></div></div></div></section>
 
 <section class="page" id="reviews"><div class="section"><div class="wrap"><div class="section-heading"><p class="eyebrow">CUSTOMER FEEDBACK</p><h2>Reviews</h2><p>Your feedback helps Lawsons Landscaping keep improving. If we’ve worked on your property, we’d appreciate hearing about your experience.</p></div><div class="price-intro"><strong>Have we worked on your yard?</strong><br>Share what went well or what we could do better. Share your experience and your review will appear in Customer Reviews after it is submitted.</div><div class="form-shell"><aside class="form-aside"><h3>Thank you for your feedback!</h3><p>Honest feedback helps us improve our lawn care and outdoor services.</p><p class="contact"><a href="tel:+14233558230">(423)-355-8230</a></p></aside><form class="application" id="reviewForm"><div class="form-grid"><label class="field">Your name *<input name="Reviewer name" autocomplete="name" required></label><label class="field">Service received *<select name="Service received" required><option value="">Choose a service</option><option>Mowing</option><option>Fertilizer</option><option>Raking / leaf cleanup</option><option>Hedge trimming</option><option>Pressure washing</option><option>Mulching</option><option>Window cleaning</option><option>Other</option></select></label><label class="field full">Your review *<textarea name="Review" rows="5" maxlength="2000" placeholder="Tell us about your experience..." required></textarea></label><fieldset class="field full rating-field"><legend>Rating *</legend><div class="star-rating" role="radiogroup" aria-label="Choose a rating from 1 to 5"><input type="radio" id="rating1" name="Rating" value="1 - ★☆☆☆☆" required><label for="rating1" aria-label="1 star">★</label><input type="radio" id="rating2" name="Rating" value="2 - ★★☆☆☆"><label for="rating2" aria-label="2 stars">★</label><input type="radio" id="rating3" name="Rating" value="3 - ★★★☆☆"><label for="rating3" aria-label="3 stars">★</label><input type="radio" id="rating4" name="Rating" value="4 - ★★★★☆"><label for="rating4" aria-label="4 stars">★</label><input type="radio" id="rating5" name="Rating" value="5 - ★★★★★"><label for="rating5" aria-label="5 stars">★</label></div><small>Click a star to select your rating. All stars up to that number will fill in.</small></fieldset></div><div class="submit-row"><span class="note">Your review will be posted to the Customer Reviews section below.</span><button class="btn" type="submit">Submit Review →</button></div><p class="form-status" id="reviewStatus" aria-live="polite"></p></form></div><div class="reviews-shelf"><div class="reviews-shelf-head"><div><h3>Customer reviews</h3><p>Swipe or scroll sideways to browse customer reviews.</p><div id="reviewOwnerTools" class="review-owner-tools"><button type="button" id="reviewOwnerLogin">Manager sign in</button><span id="reviewOwnerStatus" aria-live="polite"></span></div></div><div class="reviews-controls"><button type="button" id="reviewsLeft" aria-label="Scroll reviews left">‹</button><button type="button" id="reviewsRight" aria-label="Scroll reviews right">›</button></div></div><div class="reviews-track" id="reviewsTrack" tabindex="0" aria-label="Customer reviews carousel"><div class="review-empty"><strong>Reviews coming soon 🍂</strong><p>Customer reviews will appear here once they have been received and approved for publication.</p></div></div></div></div></div></section>
@@ -373,6 +376,231 @@
   if(!button)return;
   const group=button.closest('.price-options');
   if(group)updatePrice(group,button);
+ });
+})();
+</script>
+
+<script>
+(function(){
+ const money=n=>'</html>+(count*unit).toFixed(2)+' total';}
+ card.querySelectorAll('.leaf-bag-step').forEach(btn=>btn.addEventListener('click',()=>{input.value=(Number(input.value)||1)+Number(btn.dataset.step);render();}));
+ input.addEventListener('input',render);input.addEventListener('change',render);render();
+})();
+
+</script>
+<script>
+(() => {
+ const nav=document.getElementById('siteNav'), menu=document.getElementById('menuBtn');
+ function showPage(name,updateHash=true){
+  if(!['home','prices','reviews','clients','apply'].includes(name))name='home';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));
+  document.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===name));
+  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';menu.setAttribute('aria-label','Open navigation');
+  if(updateHash)history.replaceState(null,'','#'+name);
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.page)}));
+ menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Hide more navigation links':'More navigation links');menu.textContent=open?'× Close':'☰ More'});
+ window.addEventListener('hashchange',()=>showPage(location.hash.slice(1),false));
+ if(location.hash)showPage(location.hash.slice(1),false);
+ document.getElementById('year').textContent=new Date().getFullYear();
+ const reviewsTrack=document.getElementById('reviewsTrack');
+ document.getElementById('reviewsLeft').addEventListener('click',()=>reviewsTrack.scrollBy({left:-360,behavior:'smooth'}));
+ document.getElementById('reviewsRight').addEventListener('click',()=>reviewsTrack.scrollBy({left:360,behavior:'smooth'}));
+ const SUPABASE_URL='https://lblrmljsjimrrighqbdo.supabase.co';
+ const SUPABASE_ANON_KEY='sb_publishable_s2YnH1DT5diDmM781NXxqw_gIJVxPRx';
+ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const reviewStatus=document.getElementById('reviewStatus');
+ const ownerEmail='lawsonhughes53@gmail.com';
+ let isReviewOwner=false;
+ const ownerTools=document.getElementById('reviewOwnerTools');
+ const ownerStatus=document.getElementById('reviewOwnerStatus');
+ const ownerLogin=document.getElementById('reviewOwnerLogin');
+ function updateOwnerTools(session){
+  isReviewOwner=!!(session&&session.user&&session.user.email&&session.user.email.toLowerCase()===ownerEmail);
+  ownerTools.hidden=false;
+  ownerLogin.textContent=isReviewOwner?'Manager sign out':'Manager sign in';
+  ownerStatus.textContent=isReviewOwner?'Signed in as manager.':' ';
+ }
+ ownerLogin.addEventListener('click',async()=>{
+  if(isReviewOwner){
+   const {error}=await supabaseClient.auth.signOut();
+   if(error) ownerStatus.textContent='Could not sign out: '+error.message;
+   return;
+  }
+  ownerStatus.textContent='Sending a secure sign-in link…';
+  const {error}=await supabaseClient.auth.signInWithOtp({email:ownerEmail,options:{emailRedirectTo:window.location.href}});
+  ownerStatus.textContent=error?'Could not send sign-in link: '+error.message:'Check '+ownerEmail+' for your secure sign-in link.';
+ });
+ supabaseClient.auth.getSession().then(({data})=>updateOwnerTools(data.session));
+ supabaseClient.auth.onAuthStateChange((_event,session)=>{updateOwnerTools(session);loadCustomerReviews();});
+ function addReviewCard(review){
+  const card=document.createElement('article');
+  card.className='review-card';
+  if(review.is_pinned){const pinned=document.createElement('span');pinned.className='review-pinned-label';pinned.textContent='📌 Pinned';card.append(pinned);}
+  if(isReviewOwner){
+   const actions=document.createElement('div');actions.className='review-owner-actions';
+   const remove=document.createElement('button');remove.type='button';remove.className='review-delete';remove.textContent='×';remove.setAttribute('aria-label','Delete review');remove.title='Delete review';
+   remove.addEventListener('click',async()=>{if(!window.confirm('Delete this customer review? This cannot be undone.'))return;remove.disabled=true;const {error}=await supabaseClient.from('landscaping_reviews').delete().eq('id',review.id);if(error){ownerStatus.textContent='Could not delete review: '+error.message;remove.disabled=false;return;}await loadCustomerReviews();});
+   const pin=document.createElement('button');pin.type='button';pin.className='review-pin';pin.textContent=review.is_pinned?'📌':'📍';pin.setAttribute('aria-label',review.is_pinned?'Unpin review':'Pin review');pin.title=review.is_pinned?'Unpin review':'Pin review';
+   pin.addEventListener('click',async()=>{pin.disabled=true;const {error}=await supabaseClient.from('landscaping_reviews').update({is_pinned:!review.is_pinned}).eq('id',review.id);if(error){ownerStatus.textContent='Could not update pin: '+error.message;pin.disabled=false;return;}await loadCustomerReviews();});
+   actions.append(remove,pin);card.append(actions);
+  }
+  const rating=Math.max(0,Math.min(5,Number(review.rating)||0));
+  const stars=document.createElement('div');
+  stars.className='stars';
+  stars.setAttribute('aria-label',rating+' out of 5 stars');
+  stars.textContent='★'.repeat(rating)+'☆'.repeat(5-rating);
+  const quote=document.createElement('p');
+  quote.textContent=review.review;
+  const heading=document.createElement('h4');
+  heading.textContent=review.reviewer_name;
+  const details=document.createElement('p');
+  const date=review.created_at?new Date(review.created_at).toLocaleDateString(): '';
+  details.textContent=review.service_received+(date?' · '+date:'');
+  card.append(stars,quote,heading,details);
+  return card;
+ }
+ async function loadCustomerReviews(){
+  const {data,error}=await supabaseClient.from('landscaping_reviews').select('id,reviewer_name,service_received,review,rating,created_at,is_pinned').order('is_pinned',{ascending:false}).order('created_at',{ascending:false});
+  if(error){
+   reviewsTrack.innerHTML='';
+   const msg=document.createElement('div');
+   msg.className='review-empty';
+   const title=document.createElement('strong'); title.textContent='Customer reviews';
+   const desc=document.createElement('p'); desc.textContent='Reviews will appear here once the review service is connected.';
+   msg.append(title,desc); reviewsTrack.append(msg);
+   console.error('Could not load landscaping reviews:',error.message);
+   return;
+  }
+  reviewsTrack.innerHTML='';
+  if(!data||data.length===0){
+   const empty=document.createElement('div');
+   empty.className='review-empty';
+   const title=document.createElement('strong'); title.textContent='Be the first to leave a review 🍂';
+   const desc=document.createElement('p'); desc.textContent='Customer reviews submitted through this form will appear here.';
+   empty.append(title,desc); reviewsTrack.append(empty);
+   return;
+  }
+  data.forEach(review=>reviewsTrack.append(addReviewCard(review)));
+ }
+ loadCustomerReviews();
+ document.getElementById('reviewForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.currentTarget;
+  const data=new FormData(form);
+  const ratingMatch=String(data.get('Rating')||'').match(/^\d+/);
+  const payload={
+   reviewer_name:String(data.get('Reviewer name')||'').trim(),
+   service_received:String(data.get('Service received')||'').trim(),
+   review:String(data.get('Review')||'').trim(),
+   rating:ratingMatch?Number(ratingMatch[0]):0
+  };
+  if(!payload.reviewer_name||!payload.service_received||!payload.review||payload.rating<1||payload.rating>5){
+   reviewStatus.textContent='Please complete all required fields and choose a rating.';
+   return;
+  }
+  const button=form.querySelector('button[type="submit"]');
+  button.disabled=true;
+  reviewStatus.textContent='Submitting your review…';
+  const {error}=await supabaseClient.from('landscaping_reviews').insert(payload);
+  button.disabled=false;
+  if(error){
+   reviewStatus.textContent='Your review could not be posted: '+(error.message||'Unknown database error')+'.';
+   console.error('Could not submit landscaping review:',error.message);
+   return;
+  }
+  form.reset();
+  reviewStatus.textContent='Thank you! Your review has been added to Customer Reviews below.';
+  await loadCustomerReviews();
+  reviewsTrack.scrollTo({left:0,behavior:'smooth'});
+ });
+ document.getElementById('jobForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const data=new FormData(e.currentTarget);
+  const lines=['LAWSONS LANDSCAPING — EMPLOYMENT APPLICATION','',...Array.from(data.entries()).map(([k,v])=>k+': '+(String(v).trim()||'Not provided'))];
+  const subject='Lawsons Landscaping Employment Application — '+(data.get('Full name')||'New applicant');
+  const url='mailto:lawsonhughes53@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+  document.getElementById('jobStatus').textContent='Opening your email app with your completed application. Please review it and press Send.';
+  window.location.href=url;
+ });
+})();
+</script>
+<script>
+(function(){
+ function updatePrice(group,button){
+  const low=Number(group.dataset.low);
+  const high=Number(group.dataset.high);
+  const tier=button.dataset.tier;
+  const amount=tier==='low'?low:tier==='high'?high:(low+high)/2;
+  group.querySelectorAll('.price-option').forEach(function(item){
+   const active=item===button;
+   item.classList.toggle('active',active);
+   item.setAttribute('aria-pressed',active?'true':'false');
+  });
+  const price=group.querySelector('.price');
+  if(price)price.textContent='$'+Math.round(amount)+' '+group.dataset.unit;
+ }
+ document.querySelectorAll('.price-options').forEach(function(group){
+  const selected=group.querySelector('.price-option.active')||group.querySelector('.price-option[data-tier="mid"]');
+  if(selected)updatePrice(group,selected);
+ });
+ document.addEventListener('click',function(event){
+  const target=event.target;
+  if(!target||typeof target.closest!=='function')return;
+  const button=target.closest('.price-option');
+  if(!button)return;
+  const group=button.closest('.price-options');
+  if(group)updatePrice(group,button);
+ });
+})();
+</script>
+</body></html>+(Math.round((n+Number.EPSILON)*100)/100).toFixed(2);
+ document.querySelectorAll('.price-options[data-calculator]').forEach(group=>{
+  const slider=group.querySelector('.service-slider');
+  const output=group.querySelector('output');
+  const price=group.querySelector('.price');
+  const type=group.dataset.calculator;
+  const unit=group.dataset.unit||'estimated total';
+  if(!slider||!output||!price)return;
+  function render(){
+   const value=Number(slider.value);
+   let total=0, display=String(value), result='';
+   if(type==='area'){
+    total=Math.max(Number(group.dataset.minimum||0),Number(group.dataset.rate)*value/Number(group.dataset.reference));
+    display=value.toLocaleString()+' sq. ft.';
+    result=money(total)+' '+unit;
+   }else if(type==='quantity'){
+    total=value*Number(group.dataset.rate);
+    display=String(value);
+    result=money(total)+' '+unit;
+   }else if(type==='windows'){
+    const select=group.querySelector('.service-select');
+    const rate=select&&select.value==='both'?Number(group.dataset.both):Number(group.dataset.exterior);
+    total=value*rate;
+    display=String(value);
+    result=money(total)+' estimated total';
+   }else if(type==='multiplier'){
+    const factors={1:.75,2:1,3:1.4},labels={1:'Light',2:'Typical',3:'Heavy'};
+    total=Number(group.dataset.rate)*factors[value];
+    display=labels[value];
+    result=money(total)+' estimated total';
+   }else if(type==='bundle-area'){
+    total=(Number(group.dataset.mowRate)+Number(group.dataset.fertRate))*value/Number(group.dataset.reference)*.8;
+    total=Math.max(Number(group.dataset.minimum||0),total);
+    display=value.toLocaleString()+' sq. ft.';
+    result=money(total)+' '+unit;
+   }else{
+    display=slider.dataset.labels?slider.dataset.labels.split(',')[value-1]||String(value):value.toLocaleString()+(slider.id.toLowerCase().includes('area')?' sq. ft.':slider.id.toLowerCase().includes('length')?' linear ft.':slider.id.toLowerCase().includes('count')?'':'');
+   }
+   output.textContent=display;
+   if(type!=='quote')price.textContent=result;
+  }
+  slider.addEventListener('input',render);
+  slider.addEventListener('change',render);
+  const select=group.querySelector('.service-select');
+  if(select)select.addEventListener('change',render);
+  render();
  });
 })();
 </script>
