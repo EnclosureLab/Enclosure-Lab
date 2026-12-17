@@ -180,6 +180,22 @@
  .price-options .slider-ends{font-size:.67rem}
  .price-options .price{font-size:1.2rem}
 }
+
+/* Touch-first range slider support for iOS and Android */
+@media (hover:none) and (pointer:coarse){
+ .price-options input[type="range"].service-slider{
+  touch-action:none!important;
+  -webkit-user-select:none;
+  user-select:none;
+  pointer-events:auto!important;
+  position:relative;
+  z-index:5;
+  min-height:44px;
+  padding:10px 0!important;
+  margin:8px 0!important;
+ }
+ .price-options .slider-tier{pointer-events:none}
+}
 </style>
 </head>
 <body><div class="leaf-fall" aria-hidden="true"><span>❄</span><span>❅</span><span>❄</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span><span>❄</span></div>
@@ -1011,6 +1027,39 @@
   const group=event.target.closest&&event.target.closest('.bundle-column .price-options[data-calculator^="bundle-"]');
   if(group&&event.target.matches('input[type="range"]'))update(group);
  },true);
+})();
+</script>
+
+<script>
+(function(){
+ function updateFromTouch(slider,touch){
+  const rect=slider.getBoundingClientRect();
+  if(!rect.width)return;
+  const min=Number(slider.min||0),max=Number(slider.max||100);
+  const step=Number(slider.step||1);
+  const ratio=Math.max(0,Math.min(1,(touch.clientX-rect.left)/rect.width));
+  const raw=min+ratio*(max-min);
+  const value=Math.max(min,Math.min(max,min+Math.round((raw-min)/step)*step));
+  if(Number(slider.value)!==value){
+   slider.value=String(value);
+   slider.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+ }
+ document.querySelectorAll('.price-options input[type="range"].service-slider').forEach(slider=>{
+  slider.addEventListener('touchstart',event=>{
+   const touch=event.touches&&event.touches[0];if(!touch)return;
+   event.preventDefault();
+   updateFromTouch(slider,touch);
+  },{passive:false});
+  slider.addEventListener('touchmove',event=>{
+   const touch=event.touches&&event.touches[0];if(!touch)return;
+   event.preventDefault();
+   updateFromTouch(slider,touch);
+  },{passive:false});
+  slider.addEventListener('touchend',()=>{
+   slider.dispatchEvent(new Event('change',{bubbles:true}));
+  },{passive:true});
+ });
 })();
 </script>
 </body></html>
