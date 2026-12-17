@@ -405,90 +405,116 @@
 <script>
 (function(){
  const money=n=>'$'+(Math.round((n+Number.EPSILON)*100)/100).toFixed(2);
- const getSlider=id=>document.getElementById(id);
- const read=id=>Number(getSlider(id)?.value||0);
- const setOutput=(id,text)=>{const el=getSlider(id)?.closest('.price-options')?.querySelector('output');if(el)el.textContent=text};
- const area=id=>read(id);
- const fmtArea=id=>area(id).toLocaleString()+' sq. ft.';
- const fmtCount=(id,unit)=>read(id)+' '+unit;
- const calcBundles={
-  'bundle-combo':g=>read('bundleLawnArea')*102/10890+read('bundleLawnHedges')*8,
-  'bundle-mow-leaves':g=>Math.max(30,42*read('bundleMowLeafArea')/10890)+10*read('bundleMowLeafBags'),
-  'bundle-mow-hedges':g=>Math.max(30,42*read('bundleMowHedgeArea')/10890)+8*read('bundleMowHedgeCount'),
-  'bundle-wash-windows':g=>Math.max(75,140*read('bundleWashWindowArea')/1000)+8.5*read('bundleWashWindowCount'),
-  'bundle-gutter-leaves':g=>read('bundleGutterFeet')+10*read('bundleGutterBags'),
-  'bundle-seasonal':g=>Math.max(30,42*read('bundleSeasonalArea')/10890)+150+8*read('bundleSeasonalHedges'),
-  'bundle-hedges-leaves':g=>8*read('bundleHedgeCount')+10*read('bundleHedgeBags'),
-  'bundle-exterior':g=>Math.max(75,140*read('bundleExteriorWashArea')/1000)+8.5*read('bundleExteriorWindows')+read('bundleExteriorGutters'),
-  'bundle-fert-aeration':g=>60*read('bundleFertArea')/10890+150*read('bundleFertArea')/10890,
-  'bundle-drive-windows':g=>Math.max(75,140*read('bundleDriveArea')/1000)+8.5*read('bundleDriveWindows'),
-  'bundle-property':g=>150+8*read('bundlePropertyHedges')+10*read('bundlePropertyBags')
+ const byId=id=>document.getElementById(id);
+ const val=id=>{const el=byId(id);return el?Number(el.value):0};
+ const areaRate=(area,rate,reference,min=0)=>Math.max(min,area*rate/reference);
+ const services={
+  mowing:area=>areaRate(area,42,10890,30),
+  fertilizer:area=>areaRate(area,60,10890,30),
+  leafPickup:bags=>bags*10,
+  hedgeTrimming:count=>count*8,
+  pressureWashing:area=>areaRate(area,.14,1,75),
+  exteriorWindows:count=>count*8.5,
+  gutters:feet=>feet*1,
+  cleanup:()=>150,
+  aeration:area=>areaRate(area,150,10890,95)
  };
- const bundleLabels={
-  'bundleLawnArea':['Lawn area',fmtArea],'bundleLawnHedges':['Hedges/shrubs',id=>fmtCount(id,'hedges')],
-  'bundleMowLeafArea':['Lawn area',fmtArea],'bundleMowLeafBags':['Leaf bags',id=>fmtCount(id,'bags')],
-  'bundleMowHedgeArea':['Lawn area',fmtArea],'bundleMowHedgeCount':['Hedges/shrubs',id=>fmtCount(id,'hedges')],
-  'bundleWashWindowArea':['Surface area',fmtArea],'bundleWashWindowCount':['Windows',id=>fmtCount(id,'windows')],
-  'bundleGutterFeet':['Gutter length',id=>fmtCount(id,'linear ft.')],'bundleGutterBags':['Leaf bags',id=>fmtCount(id,'bags')],
-  'bundleSeasonalArea':['Lawn area',fmtArea],'bundleSeasonalHedges':['Hedges/shrubs',id=>fmtCount(id,'hedges')],
-  'bundleHedgeCount':['Hedges/shrubs',id=>fmtCount(id,'hedges')],'bundleHedgeBags':['Leaf bags',id=>fmtCount(id,'bags')],
-  'bundleExteriorWashArea':['Wash area',fmtArea],'bundleExteriorWindows':['Exterior windows',id=>fmtCount(id,'windows')],'bundleExteriorGutters':['Gutter length',id=>fmtCount(id,'linear ft.')],
-  'bundleFertArea':['Lawn area',fmtArea],'bundleDriveArea':['Surface area',fmtArea],'bundleDriveWindows':['Exterior windows',id=>fmtCount(id,'windows')],
-  'bundlePropertyHedges':['Hedges/shrubs',id=>fmtCount(id,'hedges')],'bundlePropertyBags':['Leaf bags',id=>fmtCount(id,'bags')]
+ const bundleMath={
+  'bundle-combo':()=>services.mowing(val('bundleLawnArea'))+services.fertilizer(val('bundleLawnArea'))+services.hedgeTrimming(val('bundleLawnHedges')),
+  'bundle-mow-leaves':()=>services.mowing(val('bundleMowLeafArea'))+services.leafPickup(val('bundleMowLeafBags')),
+  'bundle-mow-hedges':()=>services.mowing(val('bundleMowHedgeArea'))+services.hedgeTrimming(val('bundleMowHedgeCount')),
+  'bundle-wash-windows':()=>services.pressureWashing(val('bundleWashWindowArea'))+services.exteriorWindows(val('bundleWashWindowCount')),
+  'bundle-gutter-leaves':()=>services.gutters(val('bundleGutterFeet'))+services.leafPickup(val('bundleGutterBags')),
+  'bundle-seasonal':()=>services.mowing(val('bundleSeasonalArea'))+services.cleanup()+services.hedgeTrimming(val('bundleSeasonalHedges')),
+  'bundle-hedges-leaves':()=>services.hedgeTrimming(val('bundleHedgeCount'))+services.leafPickup(val('bundleHedgeBags')),
+  'bundle-exterior':()=>services.pressureWashing(val('bundleExteriorWashArea'))+services.exteriorWindows(val('bundleExteriorWindows'))+services.gutters(val('bundleExteriorGutters')),
+  'bundle-fert-aeration':()=>services.fertilizer(val('bundleFertArea'))+services.aeration(val('bundleFertArea')),
+  'bundle-drive-windows':()=>services.pressureWashing(val('bundleDriveArea'))+services.exteriorWindows(val('bundleDriveWindows')),
+  'bundle-property':()=>services.cleanup()+services.hedgeTrimming(val('bundlePropertyHedges'))+services.leafPickup(val('bundlePropertyBags'))
  };
- const renderBundle=g=>{
-  Object.entries(bundleLabels).forEach(([id,[label,formatter]])=>{if(getSlider(id)){const out=getSlider(id).parentElement.querySelector('output');if(out)out.textContent=formatter(id)}});
-  const raw=calcBundles[g.dataset.calculator]?.(g)||0,discount=Number(g.dataset.discount||.15);
-  const price=g.querySelector('.price');if(price)price.textContent=money(raw*(1-discount))+' estimated total (15% bundle discount)';
+ const pretty=id=>{
+  const n=val(id),key=id.toLowerCase();
+  if(key.includes('area'))return n.toLocaleString()+' sq. ft.';
+  if(key.includes('feet')||key.includes('gutters'))return n.toLocaleString()+' linear ft.';
+  if(key.includes('window'))return n+' windows';
+  if(key.includes('bag'))return n+' bags';
+  if(key.includes('hedge'))return n+' hedges/shrubs';
+  return n.toLocaleString();
  };
- document.querySelectorAll('.price-options[data-calculator]').forEach(group=>{
-  const sliders=[...group.querySelectorAll('.service-slider')],output=group.querySelector('output'),price=group.querySelector('.price');
-  const type=group.dataset.calculator,unit=group.dataset.unit||'estimated total';
-  if(!sliders.length||!output||!price)return;
-  sliders.forEach(slider=>{slider.step='1';slider.disabled=false;slider.style.pointerEvents='auto'});
-  const tier=document.createElement('div');tier.className='slider-tier';tier.setAttribute('aria-label','Selected job size');
-  const indicator=document.createElement('i');indicator.className='slider-tier-indicator';tier.append(indicator);
-  ['Small','Medium','Large'].forEach((name,index)=>{const label=document.createElement('span');label.textContent=name;tier.append(label)});
-  sliders[0].insertAdjacentElement('beforebegin',tier);
-  function render(){
-   if(type.startsWith('bundle-')){renderBundle(group);return}
-   const slider=sliders[0],value=Number(slider.value),min=Number(slider.min||0),max=Number(slider.max||100);
-   const fraction=max===min?0:(value-min)/(max-min),index=fraction<1/3?0:fraction<2/3?1:2;
-   indicator.style.setProperty('--tier-index',index);
+ function renderBundle(group){
+  group.querySelectorAll('.service-slider').forEach(slider=>{
+   const label=group.querySelector('label[for="'+slider.id+'"]');
+   const out=label&&label.querySelector('output');
+   if(out)out.textContent=pretty(slider.id);
+   slider.setAttribute('aria-valuetext',pretty(slider.id));
+  });
+  const subtotal=bundleMath[group.dataset.calculator]?.()??0;
+  const discounted=subtotal*.85;
+  const price=group.querySelector('.price');
+  if(price)price.textContent=money(discounted)+' estimated total';
+  const note=group.querySelector('.price-note');
+  if(note)note.textContent='Individual services subtotal: '+money(subtotal)+'. Bundle savings (15%): '+money(subtotal*.15)+'. Your bundle estimate: '+money(discounted)+'.';
+ }
+ function renderIndividual(group){
+  const slider=group.querySelector('.service-slider'),price=group.querySelector('.price');
+  if(!slider||!price)return;
+  const output=group.querySelector('label[for="'+slider.id+'"] output')||group.querySelector('output');
+  const value=Number(slider.value),min=Number(slider.min||0),max=Number(slider.max||100);
+  const fraction=max===min?0:(value-min)/(max-min),index=fraction<1/3?0:fraction<2/3?1:2;
+  const tier=group.querySelector('.slider-tier');
+  if(tier){
+   const indicator=tier.querySelector('.slider-tier-indicator');
+   if(indicator)indicator.style.setProperty('--tier-index',index);
    tier.querySelectorAll('span').forEach((label,i)=>{label.classList.toggle('active',i===index);label.setAttribute('aria-current',i===index?'true':'false')});
-   let total=0,result='',display=value.toLocaleString();
-   if(type==='area'){
-    total=Math.max(Number(group.dataset.minimum||0),Number(group.dataset.rate)*value/Number(group.dataset.reference));
-    display=value.toLocaleString()+' sq. ft.';result=money(total)+' '+unit;
-   }else if(type==='quantity'){
-    total=value*Number(group.dataset.rate);result=money(total)+' '+unit;
-    if(slider.id==='gutterLength')display=value+' linear ft.';
-    else if(slider.id==='leafCount')display=value+' bags';
-    else if(slider.id==='hedgeCount')display=value+' hedges';
-   }else if(type==='windows'){
-    const select=group.querySelector('.service-select'),rate=select&&select.value==='both'?Number(group.dataset.both):Number(group.dataset.exterior);
-    total=value*rate;display=value+' windows';result=money(total)+' estimated total';
-   }else if(type==='multiplier'){
-    const factor=value<=50?.8+(value-1)/49*.2:1+(value-50)/50*.25;
-    total=Number(group.dataset.rate)*factor;
-    display=value===50?'Medium':value<50?'Small job':'Large job';result=money(total)+' estimated total';
-   }else if(type==='brush'){
-    const factor=value<=50?.8+(value-1)/49*.2:1+(value-50)/50*.25;
-    total=Number(group.dataset.rate)*factor;display=value===50?'Medium':value<50?'Small workload':'Large workload';result=money(total)+' estimated total';
-    tier.querySelectorAll('span').forEach((label,i)=>{label.classList.toggle('active',i===index)});
-   }else if(type==='bundle-area'){
-    total=Math.max(Number(group.dataset.minimum||0),(Number(group.dataset.mowRate)+Number(group.dataset.fertRate))*value/Number(group.dataset.reference)*.85);
-    display=value.toLocaleString()+' sq. ft.';result=money(total)+' '+unit;
-   }else if(type==='quote'){
-    display=slider.id.toLowerCase().includes('area')?value.toLocaleString()+' sq. ft.':slider.id.toLowerCase().includes('length')?value+' linear ft.':value.toLocaleString();
-    result='Custom estimate';
-   }
-   output.textContent=display;slider.setAttribute('aria-valuetext',display);price.textContent=result;
   }
-  sliders.forEach(slider=>{slider.addEventListener('input',render);slider.addEventListener('change',render)});
-  const select=group.querySelector('.service-select');if(select)select.addEventListener('change',render);
-  render();
+  const type=group.dataset.calculator,unit=group.dataset.unit||'estimated total';
+  let total=0,display=pretty(slider.id),result='';
+  if(type==='area'){
+   total=Math.max(Number(group.dataset.minimum||0),Number(group.dataset.rate)*value/Number(group.dataset.reference));
+   result=money(total)+' '+unit;
+  }else if(type==='quantity'){
+   total=value*Number(group.dataset.rate);result=money(total)+' '+unit;
+  }else if(type==='windows'){
+   const select=group.querySelector('.service-select'),rate=select&&select.value==='both'?Number(group.dataset.both):Number(group.dataset.exterior);
+   total=value*rate;display=value+' windows';result=money(total)+' estimated total';
+  }else if(type==='multiplier'||type==='brush'){
+   const factor=value<=50?.8+(value-1)/49*.2:1+(value-50)/50*.25;
+   total=Number(group.dataset.rate)*factor;
+   display=value===50?'Medium':value<50?'Small job':'Large job';
+   result=money(total)+' estimated total';
+  }else if(type==='quote'){
+   result='Custom estimate';
+  }else if(type==='bundle-area'){
+   total=Math.max(Number(group.dataset.minimum||0),(Number(group.dataset.mowRate)+Number(group.dataset.fertRate))*value/Number(group.dataset.reference)*.85);
+   result=money(total)+' '+unit;
+  }
+  if(output)output.textContent=display;
+  slider.setAttribute('aria-valuetext',display);
+  price.textContent=result;
+ }
+ function renderAll(){
+  document.querySelectorAll('.price-options[data-calculator]').forEach(group=>{
+   if(group.dataset.calculator.startsWith('bundle-'))renderBundle(group);
+   else renderIndividual(group);
+  });
+ }
+ document.querySelectorAll('.price-options[data-calculator]').forEach(group=>{
+  const sliders=[...group.querySelectorAll('.service-slider')];
+  sliders.forEach(slider=>{
+   slider.step='1';slider.disabled=false;slider.removeAttribute('disabled');
+   slider.addEventListener('input',renderAll);
+   slider.addEventListener('change',renderAll);
+  });
+  if(group.dataset.calculator.startsWith('bundle-')){
+   const tier=document.createElement('div');tier.className='slider-tier';tier.setAttribute('aria-label','Bundle size range');
+   const indicator=document.createElement('i');indicator.className='slider-tier-indicator';tier.append(indicator);
+   ['Small','Medium','Large'].forEach((name,index)=>{const label=document.createElement('span');label.textContent=name;tier.append(label)});
+   if(sliders[0])sliders[0].insertAdjacentElement('beforebegin',tier);
+  }
+  const select=group.querySelector('.service-select');
+  if(select)select.addEventListener('change',renderAll);
  });
+ renderAll();
 </script>
 <script>
 (() => {
