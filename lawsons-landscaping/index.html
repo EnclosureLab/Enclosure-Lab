@@ -150,6 +150,36 @@
 .price-options .slider-tier{margin-top:5px}
 .price-options output{font-variant-numeric:tabular-nums}
 .price-options .price{font-variant-numeric:tabular-nums}
+
+/* Mobile-friendly service pricing cards and slider controls */
+.pricing-columns,.pricing-column,.price-list,.price-list .faq,.faq-body,.price-options{min-width:0}
+.price-options{width:100%;overflow:hidden}
+.price-options .option-label{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 8px;line-height:1.4}
+.price-options .option-label output{font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.price-options .service-slider{box-sizing:border-box;width:100%;min-width:0;min-height:38px;margin:8px 0 6px;touch-action:pan-y}
+.price-options .slider-ends{font-size:.72rem;line-height:1.35;flex-wrap:wrap}
+.price-options .price{overflow-wrap:anywhere;line-height:1.25}
+.price-options .bundle-calculation-note{display:block;overflow-wrap:anywhere;font-size:.78rem;line-height:1.4;color:var(--muted);margin-top:5px}
+@media(max-width:760px){
+ .pricing-columns{grid-template-columns:minmax(0,1fr);gap:20px}
+ .pricing-column .price-list{grid-template-columns:minmax(0,1fr)}
+ .pricing-column-title{font-size:1.15rem}
+ .price-list .faq,.pricing-column .faq{width:100%;min-width:0}
+ .faq summary{padding:16px;gap:10px;font-size:.96rem}
+ .faq-body{padding:0 14px 16px}
+ .price-options{padding:12px;border-radius:11px}
+ .price-options .option-label{font-size:.84rem}
+ .price-options .price{font-size:1.3rem}
+ .price-options .slider-tier span{font-size:.72rem;padding:8px 2px}
+ .price-options .service-slider{height:38px}
+}
+@media(max-width:380px){
+ .wrap{width:calc(100% - 24px)}
+ .faq summary{padding:14px;font-size:.9rem}
+ .price-options{padding:10px}
+ .price-options .slider-ends{font-size:.67rem}
+ .price-options .price{font-size:1.2rem}
+}
 </style>
 </head>
 <body><div class="leaf-fall" aria-hidden="true"><span>❄</span><span>❅</span><span>❄</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span><span>❄</span></div>
@@ -173,7 +203,7 @@
 <section class="page" id="prices"><div class="section"><div class="wrap"><div class="section-heading"><p class="eyebrow">STRAIGHTFORWARD PRICING</p><h2>Services & prices</h2><p>Expand any service to see what's included and the estimated price range.</p></div><div class="price-intro">Prices depend on the size and shape of the area, the work requested, and other details noted below. A free property quote helps determine the final price.</div>
 <div class="pricing-columns">
 <div class="pricing-column"><h3 class="pricing-column-title">Individual services</h3><div class="price-list">
-<details class="faq"><summary>Mowing</summary><div class="faq-body"><p>Mowing includes mowing, weed eating, and leaf blowing. Adjust the lawn area to see an estimated visit price.</p><div class="price-options" data-calculator="area" data-rate="42" data-reference="10890" data-minimum="30" data-unit="per visit"><label class="option-label" for="mowArea">Lawn area: <output>$\{(10890).toLocaleString()} sq. ft.</output></label><input id="mowArea" class="service-slider" type="range" min="3000" max="30000" step="1" value="10890"><div class="slider-ends"><span>3,000 sq. ft.</span><span>30,000 sq. ft.</span></div><span class="price" aria-live="polite">$42.00 per visit</span><small class="price-note">Uses $42 as the reference price for a ¼-acre lawn. Actual price may vary with slope, obstacles, and grass height.</small></div></div></details>
+<details class="faq"><summary>Mowing</summary><div class="faq-body"><p>Mowing includes mowing, weed eating, and leaf blowing. Adjust the lawn area to see an estimated visit price.</p><div class="price-options" data-calculator="area" data-rate="42" data-reference="10890" data-minimum="30" data-unit="per visit"><label class="option-label" for="mowArea">Lawn area: <output>10,890 sq. ft.</output></label><input id="mowArea" class="service-slider" type="range" min="3000" max="30000" step="1" value="10890"><div class="slider-ends"><span>3,000 sq. ft.</span><span>30,000 sq. ft.</span></div><span class="price" aria-live="polite">$42.00 per visit</span><small class="price-note">Uses $42 as the reference price for a ¼-acre lawn. Actual price may vary with slope, obstacles, and grass height.</small></div></div></details>
 <details class="faq"><summary>Fertilizer</summary><div class="faq-body"><p>Fertilization with the fertilizer of your choice. Select the lawn area for an estimated application price.</p><div class="price-options" data-calculator="area" data-rate="60" data-reference="10890" data-minimum="30" data-unit="per application"><label class="option-label" for="fertArea">Lawn area: <output>10,890 sq. ft.</output></label><input id="fertArea" class="service-slider" type="range" min="3000" max="30000" step="1" value="10890"><div class="slider-ends"><span>3,000 sq. ft.</span><span>30,000 sq. ft.</span></div><span class="price" aria-live="polite">$60.00 per application</span><small class="price-note">Uses $60 as the reference price for a ¼-acre lawn. Product choice and lawn condition can affect the final quote.</small></div></div></details>
 <details class="faq"><summary>Leaf Pickup</summary><div class="faq-body"><p>Bagged leaf pickup with straightforward per-bag pricing.</p><div class="price-options" data-calculator="quantity" data-rate="10" data-unit="total"><label class="option-label" for="leafCount">Number of bags: <output>1</output></label><input id="leafCount" class="service-slider" type="range" min="1" max="60" step="1" value="1"><div class="slider-ends"><span>1 bag</span><span>60 bags</span></div><span class="price" aria-live="polite">$10.00 total</span><small class="price-note">$10.00 per bag.</small></div></div></details>
 <details class="faq"><summary>Hedge Trimming</summary><div class="faq-body"><p>Trim hedges and shrubs based on the number selected. Oversized or heavily overgrown hedges may need a custom quote.</p><div class="price-options" data-calculator="quantity" data-rate="8" data-unit="estimated total"><label class="option-label" for="hedgeCount">Number of hedges/shrubs: <output>6</output></label><input id="hedgeCount" class="service-slider" type="range" min="1" max="40" value="6"><div class="slider-ends"><span>1 hedge</span><span>40 hedges</span></div><span class="price" aria-live="polite">$48.00 estimated total</span><small class="price-note">$8 per typical hedge/shrub. Large or difficult hedges may cost more.</small></div></div></details>
